@@ -1,0 +1,28 @@
+{
+  "limits": {
+    "minAreaM2": 30000,
+    "vibeMaxAreaM2": 200000000,
+    "officialMinRatio": 0.1,
+    "officialMaxRatio": 8,
+    "minRingPoints": 4,
+    "maxRingPoints": 400,
+    "maxCentroidDistM": { "official": 4000, "vibe": 9000 },
+    "bbox": { "minLat": 39.86, "maxLat": 40.14, "minLng": -75.29, "maxLng": -74.94 }
+  },
+  "vibeAreas": [
+    { "id": "center-city",    "label": "Center City",     "groups": ["Center City"],    "blurb": "Where does Center City really start and end?" },
+    { "id": "south-philly",   "label": "South Philly",    "groups": ["South Philly"],   "blurb": "How far does South Philly stretch?" },
+    { "id": "fishtown",       "label": "Fishtown",        "groups": ["Fishtown"],       "blurb": "Where does Fishtown give way to its neighbors?" },
+    { "id": "fairmount",      "label": "Fairmount",       "groups": ["Fairmount"],      "blurb": "Draw Fairmount the way you would explain it to a visitor." },
+    { "id": "kensington",     "label": "Kensington",      "groups": ["Kensington"],     "blurb": "Where does Kensington begin?" },
+    { "id": "port-richmond",  "label": "Port Richmond",   "groups": ["Port Richmond"],  "blurb": "Trace Port Richmond." },
+    { "id": "manayunk",       "label": "Manayunk",        "groups": ["Manayunk"],       "blurb": "Manayunk: just the main street area, or all the way up the hill?" },
+    { "id": "west-philly",    "label": "West Philly",     "groups": ["West Philly"],    "blurb": "Where are West Philly's edges?" },
+    { "id": "northeast-philly", "label": "Northeast Philly", "groups": ["Northeast Philly"], "blurb": "The Great Northeast: where does it start?" },
+    { "id": "north-philly",   "label": "North Philly",   "groups": null,                "blurb": "No official border here. Draw what North Philly means to you." },
+    { "id": "river-wards",    "label": "River Wards",     "groups": null,               "blurb": "The River Wards along the Delaware: how far in and how far up?" },
+    { "id": "gayborhood",     "label": "The Gayborhood",  "groups": null,               "blurb": "Draw the Gayborhood." },
+    { "id": "italian-market", "label": "Italian Market", "groups": null,                "blurb": "Draw the Italian Market area." },
+    { "id": "temple-area",    "label": "Temple area",     "groups": null,               "blurb": "Where does the Temple campus neighborhood begin and end?" }
+  ]
+}

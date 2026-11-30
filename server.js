@@ -1941,6 +1941,120 @@ app.post('/admin/add-sports-bar/:id', adminAuth, async (req, res) => {
   }
 });
 
+// ─── Draw Philly (neighborhood boundary game) ────────────────────────────────
+// Players trace where they think a neighborhood (scored against the official
+// map) or a looser "vibes" area starts and ends. Submissions are open to anyone,
+// signed in or not, so lib/drawing-validation.js is the gatekeeper: malformed,
+// too-tiny/too-huge, self-crossing, or nowhere-near-the-area outlines are
+// rejected before they can reach the crowd heat map.
+const drawingValidation = require('./lib/drawing-validation');
+let DRAW_INDEX = null;
+try {
+  DRAW_INDEX = drawingValidation.buildIndex({
+    geojsonPath: path.join(__dirname, 'public', 'assets', 'philadelphia-neighborhoods.geojson'),
+    configPath:  path.join(__dirname, 'public', 'assets', 'draw-config.json'),
+  });
+  console.log(`[Draw] ready (${DRAW_INDEX.official.size} neighborhoods, ${DRAW_INDEX.vibes.size} vibe areas)`);
+} catch (e) {
+  console.warn('[Draw] disabled, could not build reference index:', e.message);
+}
+
+const drawingSchema = new mongoose.Schema({
+  mode:       { type: String, enum: ['official', 'vibe'], required: true },
+  area_key:   { type: String, required: true },
+  player_key: { type: String, required: true },   // 'u:<firebase uid>' or 'a:<anonymous browser id>'
+  signed_in:  { type: Boolean, default: false },
+  geometry:   { type: mongoose.Schema.Types.Mixed, required: true }, // validated GeoJSON Polygon
+  area_m2:    Number,
+  vertices:   Number,
+}, { collection: 'neighborhood_drawings', timestamps: true });
+// One drawing per player per area: redrawing replaces the earlier attempt.
+drawingSchema.index({ mode: 1, area_key: 1, player_key: 1 }, { unique: true });
+const NeighborhoodDrawing = mappyHourDb.model('NeighborhoodDrawing', drawingSchema);
+
+// Per-route limiter with its own counters. The shared rateLimit() above keys on
+// req.ip, which behind Railway's proxy is the proxy itself rather than the
+// visitor, so it can't be used to throttle individual players. The last
+// X-Forwarded-For entry is the one the platform's edge appended (earlier
+// entries can be client-supplied).
+function makeDrawLimiter(maxPerMinute) {
+  const hits = new Map();
+  return function (req, res, next) {
+    const fwd = String(req.headers['x-forwarded-for'] || '').split(',').map(s => s.trim()).filter(Boolean);
+    const ip  = fwd.length ? fwd[fwd.length - 1] : (req.ip || 'unknown');
+    const now = Date.now();
+    const e   = hits.get(ip);
+    if (!e || now - e.start > 60_000) hits.set(ip, { count: 1, start: now });
+    else e.count++;
+    if (hits.size > 5000) for (const [k, v] of hits) if (now - v.start > 300_000) hits.delete(k);
+    if (hits.get(ip).count > maxPerMinute) return res.status(429).json({ error: 'Slow down a little and try again in a minute.' });
+    next();
+  };
+}
+const drawReadLimit  = makeDrawLimiter(60);
+const drawWriteLimit = makeDrawLimiter(12);
+
+// Optional identity: a valid Firebase token upgrades the submission to the
+// player's account; a missing/invalid token just means an anonymous player.
+async function optionalFirebaseUid(req) {
+  const header = req.headers.authorization || '';
+  if (!header.startsWith('Bearer ')) return null;
+  try { return (await admin.auth().verifyIdToken(header.slice(7))).uid; }
+  catch { return null; }
+}
+
+// Drawings per area (drives the counts in the heat map's area picker).
+app.get('/api/drawings/summary', drawReadLimit, async (req, res) => {
+  try {
+    const rows = await NeighborhoodDrawing.aggregate([
+      { $group: { _id: { mode: '$mode', area: '$area_key' }, n: { $sum: 1 } } },
+    ]);
+    const counts = {};
+    rows.forEach(r => { counts[`${r._id.mode}|${r._id.area}`] = r.n; });
+    res.set('Cache-Control', 'public, max-age=30');
+    res.json({ counts });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// All drawings for one area (newest 600), geometry only: player ids never leave the server.
+app.get('/api/drawings', drawReadLimit, async (req, res) => {
+  try {
+    const { mode, area } = req.query;
+    if (typeof mode !== 'string' || typeof area !== 'string' || !drawingValidation.isKnownArea(DRAW_INDEX, mode, area)) {
+      return res.status(400).json({ error: 'Unknown area.' });
+    }
+    const [docs, count] = await Promise.all([
+      NeighborhoodDrawing.find({ mode, area_key: area }, { geometry: 1, _id: 0 }).sort({ updatedAt: -1 }).limit(600).lean(),
+      NeighborhoodDrawing.countDocuments({ mode, area_key: area }),
+    ]);
+    res.json({ count, drawings: docs.map(d => d.geometry) });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/drawings', drawWriteLimit, async (req, res) => {
+  try {
+    const v = drawingValidation.validateSubmission(req.body, DRAW_INDEX);
+    if (!v.ok) return res.status(v.code === 'unavailable' ? 503 : 400).json({ error: v.error, code: v.code });
+
+    const uid = await optionalFirebaseUid(req);
+    const player_key = uid ? `u:${uid}` : `a:${v.player_key}`;
+
+    const prev = await NeighborhoodDrawing.findOneAndUpdate(
+      { mode: v.mode, area_key: v.area_key, player_key },
+      { $set: { geometry: v.geometry, area_m2: v.area_m2, vertices: v.vertices, signed_in: !!uid } },
+      { upsert: true, new: false }
+    );
+    const crowd = await NeighborhoodDrawing.countDocuments({ mode: v.mode, area_key: v.area_key });
+    res.json({ ok: true, crowd, replaced: !!prev });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // ─── Softball League ─────────────────────────────────────────────────────────
 
 const playerStatSchema = new mongoose.Schema({
