@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Draw Philly · Mappy Hour</title>
+  <meta name="description" content="Draw where you think Philadelphia's neighborhoods begin and end, then see how you compare to the official map and to everyone else." />
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link href="https://use.fontawesome.com/releases/v6.7.2/css/all.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="css/draw.css" rel="stylesheet" />
+</head>
+<body>
+<div class="dr-app" id="dr-app" data-tab="play" data-state="pick" data-tool="draw">
+
+  <header class="dr-top">
+    <a class="dr-home" href="index.html" aria-label="Back to Mappy Hour"><i class="fa-solid fa-arrow-left"></i><span>Mappy Hour</span></a>
+    <h1 class="dr-title">Draw <span>Philly</span></h1>
+    <div class="dr-auth">
+      <span id="auth-user-name" class="dr-user"></span>
+      <button id="auth-signin-btn" class="dr-btn dr-btn-ghost dr-btn-sm" onclick="window.openAuthModal && window.openAuthModal()">Sign in</button>
+      <button id="auth-signout-btn" class="dr-btn dr-btn-ghost dr-btn-sm" style="display:none" onclick="window.signOutUser && window.signOutUser()">Sign out</button>
+    </div>
+  </header>
+
+  <nav class="dr-tabs" role="tablist" aria-label="Draw Philly sections">
+    <button role="tab" class="active" data-tab="play" aria-selected="true"><i class="fa-solid fa-pencil"></i> Draw</button>
+    <button role="tab" data-tab="heat" aria-selected="false"><i class="fa-solid fa-fire"></i> Heat map</button>
+  </nav>
+
+  <main class="dr-main">
+    <div class="dr-mapwrap" id="dr-mapwrap">
+      <div id="dr-map"></div>
+
+      <div class="dr-hud" id="dr-hud" hidden><span id="dr-hud-text"></span></div>
+
+      <div class="dr-mapbtns">
+        <button id="dr-theme" class="dr-mapbtn" title="Switch between dark and light map" aria-label="Switch map theme"><i class="fa-solid fa-sun"></i></button>
+        <button id="dr-labels" class="dr-mapbtn active" title="Show or hide street and place labels" aria-label="Toggle map labels"><i class="fa-solid fa-font"></i></button>
+      </div>
+
+      <div class="dr-legend" id="dr-legend" hidden>
+        <div class="dr-legend-bar"></div>
+        <div class="dr-legend-scale"><span>A few</span><span>Everyone</span></div>
+        <div class="dr-legend-keys"><span><i class="k-cons"></i> Crowd consensus</span><span><i class="k-ref"></i> <b id="dr-legend-ref">Official</b></span></div>
+      </div>
+
+      <div class="dr-toolbar" id="dr-toolbar" role="toolbar" aria-label="Drawing tools">
+        <div class="dr-seg dr-seg-tool" id="dr-tool-seg">
+          <button data-tool="draw" class="active" aria-label="Draw"><i class="fa-solid fa-pencil"></i><span>Draw</span></button>
+          <button data-tool="move" aria-label="Move the map"><i class="fa-solid fa-hand"></i><span>Move</span></button>
+        </div>
+        <button class="dr-tbtn" id="dr-undo" aria-label="Undo last stroke"><i class="fa-solid fa-rotate-left"></i><span>Undo</span></button>
+        <button class="dr-tbtn" id="dr-clear" aria-label="Clear drawing"><i class="fa-regular fa-trash-can"></i><span>Clear</span></button>
+        <button class="dr-tbtn dr-tbtn-go" id="dr-done" aria-label="Finish outline"><i class="fa-solid fa-check"></i><span>Done</span></button>
+      </div>
+
+      <div class="dr-toast" id="dr-toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <aside class="dr-sheet" id="dr-sheet" aria-label="Game panel">
+      <button class="dr-sheet-handle" id="dr-sheet-handle" aria-label="Expand or collapse panel" aria-expanded="true">
+        <span class="dr-grip"></span>
+        <span class="dr-handle-label" id="dr-handle-label"></span>
+      </button>
+      <div class="dr-sheet-body" id="dr-sheet-body">
+
+        <!-- PICK: choose official vs vibes, and the area -->
+        <section class="dr-view" data-view="pick">
+          <div class="dr-seg dr-seg-lg" id="dr-mode-seg" role="tablist" aria-label="Game mode">
+            <button data-mode="official" class="active" role="tab"><b>Official map</b><small>Scored</small></button>
+            <button data-mode="vibe" role="tab"><b>Vibes</b><small>No right answer</small></button>
+          </div>
+          <p class="dr-explain" id="dr-explain"></p>
+
+          <div class="dr-prompt">
+            <div class="dr-prompt-label">Your area</div>
+            <div class="dr-prompt-name" id="dr-prompt-name">&nbsp;</div>
+            <div class="dr-prompt-sub" id="dr-prompt-sub"></div>
+            <button class="dr-iconbtn" id="dr-shuffle" aria-label="Give me a different area"><i class="fa-solid fa-shuffle"></i></button>
+          </div>
+
+          <label class="dr-field"><span>Or pick one yourself</span>
+            <select id="dr-area-select" class="dr-select"></select>
+          </label>
+
+          <button class="dr-btn dr-btn-primary dr-btn-block" id="dr-start"><i class="fa-solid fa-pencil"></i> Start drawing</button>
+          <p class="dr-fine" id="dr-progress"></p>
+        </section>
+
+        <!-- DRAW -->
+        <section class="dr-view" data-view="draw">
+          <div class="dr-prompt-label">Draw</div>
+          <div class="dr-prompt-name" id="dr-draw-name"></div>
+          <ul class="dr-tips">
+            <li><i class="fa-solid fa-hand-pointer"></i><span>Drag to draw freehand, or tap to drop points one at a time.</span></li>
+            <li><i class="fa-solid fa-magnifying-glass-plus"></i><span>Pinch or scroll to zoom. Switch to <b>Move</b> to pan around.</span></li>
+          </ul>
+          <div class="dr-live" id="dr-live">Start outlining on the map.</div>
+          <div class="dr-row">
+            <button class="dr-btn dr-btn-ghost" id="dr-hint"><i class="fa-regular fa-lightbulb"></i> Hint</button>
+            <button class="dr-btn dr-btn-ghost" id="dr-cancel">Change area</button>
+          </div>
+        </section>
+
+        <!-- REVIEW -->
+        <section class="dr-view" data-view="review">
+          <div class="dr-prompt-label">Check your outline</div>
+          <div class="dr-prompt-name" id="dr-review-name"></div>
+          <div class="dr-live" id="dr-review-info"></div>
+          <div class="dr-row">
+            <button class="dr-btn dr-btn-ghost" id="dr-edit"><i class="fa-solid fa-pen"></i> Keep editing</button>
+            <button class="dr-btn dr-btn-primary" id="dr-submit"><i class="fa-solid fa-flag-checkered"></i> Submit</button>
+          </div>
+        </section>
+
+        <!-- RESULT (filled in by draw.js) -->
+        <section class="dr-view" data-view="result" id="dr-result"></section>
+
+        <!-- HEAT MAP -->
+        <section class="dr-view" data-view="heat">
+          <div class="dr-seg" id="dr-heat-mode" role="tablist" aria-label="Which kind of area">
+            <button data-mode="official" class="active" role="tab">Official neighborhoods</button>
+            <button data-mode="vibe" role="tab">Vibes areas</button>
+          </div>
+          <label class="dr-field"><span>Area</span>
+            <select id="dr-heat-area" class="dr-select"></select>
+          </label>
+          <div class="dr-grid2">
+            <div>
+              <div class="dr-lab">Cell shape</div>
+              <div class="dr-seg dr-seg-sm" id="dr-shape-seg">
+                <button data-shape="grid" class="active">Grid</button>
+                <button data-shape="hex">Hex</button>
+              </div>
+            </div>
+            <div>
+              <div class="dr-lab">Detail</div>
+              <div class="dr-seg dr-seg-sm" id="dr-detail-seg">
+                <button data-detail="coarse">Low</button>
+                <button data-detail="medium" class="active">Med</button>
+                <button data-detail="fine">High</button>
+              </div>
+            </div>
+          </div>
+          <p class="dr-fine" id="dr-shape-note"></p>
+          <label class="dr-field"><span>Consensus line: where at least <b id="dr-cons-val">50%</b> of drawers agree</span>
+            <input type="range" id="dr-cons" min="20" max="90" step="5" value="50" />
+          </label>
+          <div class="dr-checks">
+            <label><input type="checkbox" id="dr-chk-ref" checked /> <span id="dr-chk-ref-label">Official outline</span></label>
+            <label><input type="checkbox" id="dr-chk-all" /> Every drawing</label>
+          </div>
+          <div class="dr-stats" id="dr-heat-stats"></div>
+          <button class="dr-btn dr-btn-primary dr-btn-block" id="dr-heat-draw"><i class="fa-solid fa-pencil"></i> Draw this one</button>
+        </section>
+
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
+<script src="js/basemap-tiles.js"></script>
+<script src="js/drawing-geometry.js"></script>
+<script type="module" src="js/auth.js"></script>
+<script src="js/draw.js"></script>
+</body>
+</html>
