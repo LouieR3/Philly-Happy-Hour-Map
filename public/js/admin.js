@@ -30,6 +30,15 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
+// Only http(s) links are allowed through: a "javascript:" Website would otherwise run on click.
+// Returns the URL (still needs esc() when placed in an attribute) or '' when it is not usable.
+const safeHref = window.mhHref || function (u) {
+  try {
+    const p = new URL(String(u || '').trim());
+    return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : '';
+  } catch (e) { return ''; }
+};
+
 // Check authentication on page load
 document.addEventListener("DOMContentLoaded", async () => {
   try {
@@ -615,28 +624,33 @@ function renderPoolTable(data) {
           ? `$${bar.Cost_Per_Game}/game`
           : "—";
 
+    // Every database value is escaped: names here come from user submissions that an admin
+    // approved, so they are untrusted. Buttons are wired with listeners below, never with
+    // inline onclick strings (a quote in a name would break out of those).
     tr.innerHTML = `
-      <td><strong>${bar.Name || "—"}</strong></td>
-      <td style="font-size:0.82rem;color:var(--muted);">${bar.Address || "—"}</td>
-      <td style="text-align:center;">${bar.Number_of_Tables ?? "—"}</td>
-      <td>${bar.Payment_Model ? bar.Payment_Model.replace(/_/g, " ") : "—"}</td>
-      <td>${cost}</td>
-      <td>${bar.Vibe || "—"}</td>
-      <td>${bar["Yelp Rating"] ?? "—"}</td>
+      <td><strong>${esc(bar.Name) || "—"}</strong></td>
+      <td style="font-size:0.82rem;color:var(--muted);">${esc(bar.Address) || "—"}</td>
+      <td style="text-align:center;">${esc(bar.Number_of_Tables ?? "—")}</td>
+      <td>${bar.Payment_Model ? esc(String(bar.Payment_Model).replace(/_/g, " ")) : "—"}</td>
+      <td>${esc(cost)}</td>
+      <td>${esc(bar.Vibe) || "—"}</td>
+      <td>${esc(bar["Yelp Rating"] ?? "—")}</td>
       <td>
         <span class="verified-badge ${bar.Verified ? "verified-yes" : "verified-no"}">
           ${bar.Verified ? "Yes" : "No"}
         </span>
       </td>
       <td>
-        <button class="btn-table-action btn-edit-pool" onclick="openPoolModal('${bar._id}')">
+        <button class="btn-table-action btn-edit-pool" type="button">
           <i class="fa fa-edit"></i> Edit
         </button>
-        <button class="btn-table-action btn-delete-pool" onclick="deletePoolBar('${bar._id}', '${(bar.Name || "").replace(/'/g, "\\'")}')">
+        <button class="btn-table-action btn-delete-pool" type="button">
           <i class="fa fa-trash"></i>
         </button>
       </td>
     `;
+    tr.querySelector(".btn-edit-pool").addEventListener("click", () => openPoolModal(bar._id));
+    tr.querySelector(".btn-delete-pool").addEventListener("click", () => deletePoolBar(bar._id, bar.Name || ""));
     tbody.appendChild(tr);
   });
 }
@@ -951,22 +965,24 @@ function renderQuizzoTable(data) {
     const row = document.createElement("tr");
     const prize1 = bar.PRIZE_1_TYPE ? `${bar.PRIZE_1_TYPE} — ${bar.PRIZE_1_AMOUNT || "?"}` : "—";
     row.innerHTML = `
-      <td><strong>${bar.BUSINESS || "—"}</strong></td>
-      <td>${bar.WEEKDAY || "—"}</td>
-      <td>${bar.TIME || "—"}</td>
-      <td>${bar.NEIGHBORHOOD || "—"}</td>
-      <td>${bar.ADDRESS_STREET || "—"}</td>
-      <td>${bar.HOST || "—"}</td>
-      <td>${prize1}</td>
+      <td><strong>${esc(bar.BUSINESS) || "—"}</strong></td>
+      <td>${esc(bar.WEEKDAY) || "—"}</td>
+      <td>${esc(bar.TIME) || "—"}</td>
+      <td>${esc(bar.NEIGHBORHOOD) || "—"}</td>
+      <td>${esc(bar.ADDRESS_STREET) || "—"}</td>
+      <td>${esc(bar.HOST) || "—"}</td>
+      <td>${esc(prize1)}</td>
       <td style="text-align:center;white-space:nowrap;">
-        <button class="btn-icon" onclick="openQuizzoModal('${bar._id}')" title="Edit">
+        <button class="btn-icon btn-edit-quizzo" type="button" title="Edit">
           <i class="fa fa-edit"></i>
         </button>
-        <button class="btn-icon btn-danger" onclick="deleteQuizzoBar('${bar._id}', '${(bar.BUSINESS || 'Bar').replace(/'/g, "\\'")}')" title="Delete">
+        <button class="btn-icon btn-danger btn-delete-quizzo" type="button" title="Delete">
           <i class="fa fa-trash"></i>
         </button>
       </td>
     `;
+    row.querySelector(".btn-edit-quizzo").addEventListener("click", () => openQuizzoModal(bar._id));
+    row.querySelector(".btn-delete-quizzo").addEventListener("click", () => deleteQuizzoBar(bar._id, bar.BUSINESS || "Bar"));
     tbody.appendChild(row);
   });
 }
@@ -1119,16 +1135,18 @@ function renderAllBarsTable(data) {
   }
   data.forEach((bar) => {
     const tr = document.createElement("tr");
-    const website = bar.Website
-      ? `<a href="${bar.Website}" target="_blank" style="color:var(--green);">Link</a>`
+    // safeHref() keeps only http(s) links, so a "javascript:" Website can't become a live link.
+    const link = safeHref(bar.Website);
+    const website = link
+      ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" style="color:var(--green);">Link</a>`
       : "—";
     tr.innerHTML = `
-      <td><strong>${bar.Name || "—"}</strong></td>
-      <td style="font-size:0.82rem;color:var(--muted);">${bar.Address || "—"}</td>
-      <td>${bar.Neighborhood || bar.Neighborhoods || "—"}</td>
-      <td>${bar.Phone || "—"}</td>
-      <td>${bar["Yelp Rating"] ?? "—"}</td>
-      <td>${bar.Price || "—"}</td>
+      <td><strong>${esc(bar.Name) || "—"}</strong></td>
+      <td style="font-size:0.82rem;color:var(--muted);">${esc(bar.Address) || "—"}</td>
+      <td>${esc(bar.Neighborhood || bar.Neighborhoods) || "—"}</td>
+      <td>${esc(bar.Phone) || "—"}</td>
+      <td>${esc(bar["Yelp Rating"] ?? "—")}</td>
+      <td>${esc(bar.Price) || "—"}</td>
       <td>${website}</td>
     `;
     tbody.appendChild(tr);
@@ -1199,11 +1217,11 @@ function renderYelpResults(businesses) {
     li.style.cssText = 'display:flex;align-items:center;justify-content:space-between;background:var(--card-bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;gap:12px;cursor:pointer;';
     li.innerHTML = `
       <div>
-        <strong>${biz.name}</strong>
-        <span style="color:var(--muted);font-size:0.82rem;margin-left:8px;">${(biz.location?.display_address || []).join(', ')}</span>
+        <strong>${esc(biz.name)}</strong>
+        <span style="color:var(--muted);font-size:0.82rem;margin-left:8px;">${esc((biz.location?.display_address || []).join(', '))}</span>
       </div>
       <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
-        <span style="color:var(--muted);font-size:0.82rem;">⭐ ${biz.rating ?? '—'}  ·  ${biz.price || '—'}  ·  ${biz.review_count ?? 0} reviews</span>
+        <span style="color:var(--muted);font-size:0.82rem;">⭐ ${esc(biz.rating ?? '—')}  ·  ${esc(biz.price || '—')}  ·  ${esc(biz.review_count ?? 0)} reviews</span>
         <button class="btn-table-action btn-edit-pool" style="white-space:nowrap;">View Details</button>
       </div>`;
     li.querySelector('button').addEventListener('click', () => yelpLoadDetails(biz.alias, biz.name));
@@ -1254,11 +1272,13 @@ async function yelpLoadDetails(alias, name) {
 
     const grid = document.getElementById('yelp-detail-grid');
     grid.innerHTML = '';
-    const fields = { 'Yelp Alias': alias, Address: addr, Latitude: lat, Longitude: lng,
-      Phone: phone, Rating: biz.rating, Price: biz.price, Categories: cats,
-      Website: website ? `<a href="${website}" target="_blank" style="color:var(--green);">Link</a>` : '—' };
+    // Values are escaped here; only the Website cell is HTML (already escaped, http(s) only).
+    const siteHref = safeHref(website);
+    const fields = { 'Yelp Alias': esc(alias), Address: esc(addr), Latitude: esc(lat), Longitude: esc(lng),
+      Phone: esc(phone), Rating: esc(biz.rating), Price: esc(biz.price), Categories: esc(cats),
+      Website: siteHref ? `<a href="${esc(siteHref)}" target="_blank" rel="noopener noreferrer" style="color:var(--green);">Link</a>` : '—' };
     Object.entries(fields).forEach(([k, v]) => {
-      grid.innerHTML += `<div style="font-size:0.82rem;"><span style="color:var(--muted);display:block;margin-bottom:2px;">${k}</span><strong>${v ?? '—'}</strong></div>`;
+      grid.innerHTML += `<div style="font-size:0.82rem;"><span style="color:var(--muted);display:block;margin-bottom:2px;">${k}</span><strong>${v || '—'}</strong></div>`;
     });
 
     const hgrid = document.getElementById('yelp-hours-grid');
@@ -1282,7 +1302,7 @@ async function yelpImport() {
     const res  = await adminFetch('/admin/yelp-import', 'POST', yelpCurrentBar);
     const data = await res.json();
     if (res.status === 409) {
-      statusEl.innerHTML = `<span style="color:#fbbf24;"><i class="fa fa-warning"></i> Already in collection (ID: ${data.id})</span>`;
+      statusEl.innerHTML = `<span style="color:#fbbf24;"><i class="fa fa-warning"></i> Already in collection (ID: ${esc(data.id)})</span>`;
       return;
     }
     if (!res.ok) throw new Error(data.error);
@@ -1291,7 +1311,7 @@ async function yelpImport() {
     const barName = yelpCurrentBar.Name;
     
     // Now fetch photos for the newly imported bar
-    statusEl.innerHTML = `<span style="color:var(--green);"><i class="fa fa-check"></i> Added successfully (ID: ${data.id})</span>`;
+    statusEl.innerHTML = `<span style="color:var(--green);"><i class="fa fa-check"></i> Added successfully (ID: ${esc(data.id)})</span>`;
     toast(`${barName} added to bars collection ✓`, 'success');
     
     // Fetch photos in background
@@ -1313,7 +1333,7 @@ async function yelpImport() {
     
     yelpCurrentBar = null;
   } catch(err) {
-    statusEl.innerHTML = `<span style="color:#f87171;"><i class="fa fa-times"></i> ${err.message}</span>`;
+    statusEl.innerHTML = `<span style="color:#f87171;"><i class="fa fa-times"></i> ${esc(err.message)}</span>`;
     toast('Import failed: ' + err.message, 'error');
   } finally { btn.disabled = false; btn.innerHTML = '<i class="fa fa-plus"></i> Add to Bars Collection'; }
 }
@@ -1524,18 +1544,15 @@ function renderUnmatchedTable(data) {
   data.forEach(bar => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><strong>${bar.BUSINESS || '—'}</strong></td>
-      <td>${bar.NEIGHBORHOOD || '—'}</td>
-      <td style="font-size:0.82rem;color:var(--muted);">${bar.ADDRESS_STREET || '—'}</td>
+      <td><strong>${esc(bar.BUSINESS) || '—'}</strong></td>
+      <td>${esc(bar.NEIGHBORHOOD) || '—'}</td>
+      <td style="font-size:0.82rem;color:var(--muted);">${esc(bar.ADDRESS_STREET) || '—'}</td>
       <td>
-        <button class="btn-table-action btn-approve"
-          data-id="${bar._id}"
-          data-name="${(bar.BUSINESS || '').replace(/"/g, '&quot;')}"
-          onclick="addQuizzoToMasterBars(this.dataset.id, this.dataset.name)"
-          title="Add to bars collection">
+        <button class="btn-table-action btn-approve" type="button" title="Add to bars collection">
           <i class="fa fa-plus"></i> Add to Bars
         </button>
       </td>`;
+    tr.querySelector('button').addEventListener('click', () => addQuizzoToMasterBars(bar._id, bar.BUSINESS || ''));
     tbody.appendChild(tr);
   });
 }
@@ -1609,20 +1626,22 @@ function renderSportsTable(data) {
     ].filter(Boolean).join(", ");
 
     row.innerHTML = `
-      <td>${bar.Name || "—"}</td>
-      <td>${bar.Address || "—"}</td>
-      <td>${bar.Neighborhood || "—"}</td>
-      <td><small>${phillyTeams || "—"}</small></td>
-      <td><small>${otherTeams || "—"}</small></td>
+      <td>${esc(bar.Name) || "—"}</td>
+      <td>${esc(bar.Address) || "—"}</td>
+      <td>${esc(bar.Neighborhood) || "—"}</td>
+      <td><small>${esc(phillyTeams) || "—"}</small></td>
+      <td><small>${esc(otherTeams) || "—"}</small></td>
       <td>
-        <button class="btn-icon" onclick="openSportsModal('${bar._id}')" title="Edit teams">
+        <button class="btn-icon btn-edit-sports" type="button" title="Edit teams">
           <i class="fa fa-edit"></i>
         </button>
-        <button class="btn-icon btn-danger" onclick="removeSportsBar('${bar._id}', '${(bar.Name || "").replace(/'/g, "\\'")}')" title="Remove from sports bars">
+        <button class="btn-icon btn-danger btn-remove-sports" type="button" title="Remove from sports bars">
           <i class="fa fa-trash"></i>
         </button>
       </td>
     `;
+    row.querySelector(".btn-edit-sports").addEventListener("click", () => openSportsModal(bar._id));
+    row.querySelector(".btn-remove-sports").addEventListener("click", () => removeSportsBar(bar._id, bar.Name || ""));
     tbody.appendChild(row);
   });
 }
@@ -1843,17 +1862,18 @@ function renderAvailableBarsTable(data) {
   data.forEach(bar => {
     const row = tbody.insertRow();
     row.innerHTML = `
-      <td>${bar.Name || "—"}</td>
-      <td>${bar.Address || "—"}</td>
-      <td>${bar.Neighborhood || "—"}</td>
-      <td>${bar.Phone || "—"}</td>
-      <td>${bar["Yelp Rating"] || "—"}</td>
+      <td>${esc(bar.Name) || "—"}</td>
+      <td>${esc(bar.Address) || "—"}</td>
+      <td>${esc(bar.Neighborhood) || "—"}</td>
+      <td>${esc(bar.Phone) || "—"}</td>
+      <td>${esc(bar["Yelp Rating"]) || "—"}</td>
       <td>
-        <button class="btn-table-action" onclick="addBarToSports('${bar._id}', '${(bar.Name || "").replace(/'/g, "\\'")}')">
+        <button class="btn-table-action" type="button">
           <i class="fa fa-plus"></i> Add
         </button>
       </td>
     `;
+    row.querySelector("button").addEventListener("click", () => addBarToSports(bar._id, bar.Name || ""));
   });
 }
 

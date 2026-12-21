@@ -1233,6 +1233,12 @@ app.get('/api/happy-hours', async (req, res) => {
         normalized_item: it.normalized_item,
         raw_item:        it.raw_item,
         hh_price:        it.hh_price,
+        // Pass 2 (2026-12) stores discounts too: "$1 off all drafts" has no price. Rows written
+        // by the older parser lack these fields, and the popup treats them as fixed prices.
+        deal_type:       it.deal_type || 'fixed_price',
+        amount:          it.amount != null ? it.amount : null,
+        applies_to:      it.applies_to || null,
+        note:            it.note || null,
       });
     });
 

@@ -94,6 +94,10 @@ function poolPriceBlock(row) {
     : { value: '—', sub: 'price' };
 }
 
+// Link targets: only http(s) survive, so a "javascript:" Website can't become a live link.
+// Defined in mh-escape.js; this fallback covers a cached older page without that tag.
+var mhHref = window.mhHref || function (u) { try { var p = new URL(String(u || '').trim()); return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : ''; } catch (e) { return ''; } };
+
 // Escape user-/DB-sourced strings before they enter popup innerHTML.
 function escPoolHtml(s) {
   if (s === undefined || s === null) return '';
@@ -141,6 +145,7 @@ function applyPoolFilters() {
       if (poolMap.hasLayer(marker)) poolMap.removeLayer(marker);
     }
   });
+  if (typeof updatePoolStatus === 'function' && poolMarkers.length) updatePoolStatus();
 }
 
 function setPoolFilterLabel(buttonId, text) {
@@ -153,9 +158,24 @@ function setPoolFilterActive(buttonId, isActive) {
 }
 
 // ─── Load data ────────────────────────────────────────────────────────────────
+// Loading / error / empty states and the "Showing X of Y" line (map-status.js). The no-op
+// fallback keeps the map working if a cached older index.html lacks the script tag.
+var poolStatus = (window.MappyStatus && window.MappyStatus.create({
+  noun: 'bars', mapColumnId: 'pool-map-column', listHeadingSelector: '#pool-bar-table-container h3',
+  listBtnId: 'pool-list-btn', filterBarSelector: '#pool-filters',
+  resetButtonIds: ['pool-mobile-filter-reset', 'pool-reset-button'],
+})) || { loading: function () {}, error: function () {}, update: function () {} };
+
+function updatePoolStatus() {
+  var all = poolMarkers.filter(function (m) { return m instanceof L.Marker; });
+  poolStatus.update({ shown: all.filter(function (m) { return poolMap.hasLayer(m); }).length, total: all.length });
+}
+
+poolStatus.loading();
 fetch(`${POOL_API_BASE}/api/pool-bars`)
-  .then((res) => res.json())
+  .then(window.MappyStatus ? window.MappyStatus.json : (res) => res.json())
   .then((data) => {
+    if (!Array.isArray(data)) throw new Error('unexpected response');
     poolAllData = data;
 
     // Populate Payment Model dropdown (coin-op intentionally excluded as an option)
@@ -201,7 +221,7 @@ fetch(`${POOL_API_BASE}/api/pool-bars`)
       // ── Popup: lead with the three decision-critical facts (tables, price,
       //    payment type) as an equal-weight stat row, then subordinate the rest.
       const price     = poolPriceBlock(row);
-      const tablesVal = row.Number_of_Tables ? `${row.Number_of_Tables}` : '—';
+      const tablesVal = row.Number_of_Tables ? escPoolHtml(row.Number_of_Tables) : '—';
       const payVal    = paymentLabel(row.Payment_Model);
 
       const statBlock = (value, label, size) => `
@@ -242,7 +262,7 @@ fetch(`${POOL_API_BASE}/api/pool-bars`)
             </div>
             ${vibeSection}
             ${chips.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">${chips.join('')}</div>` : ''}
-            ${row.Website ? `<a href="${escPoolHtml(row.Website)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:12px;color:#34d399;text-decoration:none;">Visit website →</a>` : ''}
+            ${mhHref(row.Website) ? `<a href="${escPoolHtml(mhHref(row.Website))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;font-size:12px;color:#34d399;text-decoration:none;">Visit website →</a>` : ''}
           </div>
         </div>`;
 
@@ -264,6 +284,7 @@ fetch(`${POOL_API_BASE}/api/pool-bars`)
 
     populatePoolTable(data);
     if (window._poolDrawerSetData) window._poolDrawerSetData(data);
+    updatePoolStatus();
 
     // ── Custom map search overlay ──────────────────────────────────────────
     const PoolSearchControl = L.Control.extend({
@@ -442,7 +463,7 @@ fetch(`${POOL_API_BASE}/api/pool-bars`)
         }
       });
   })
-  .catch((err) => console.error('Failed to load pool bars:', err));
+  .catch((err) => { console.error('Failed to load pool bars:', err); poolStatus.error(); });
 
 // ─── Card sidebar population ──────────────────────────────────────────────────
 function populatePoolTable(data) {
@@ -466,11 +487,12 @@ function populatePoolTable(data) {
     const payColor = paymentColor(row.Payment_Model);
     const payLabel = row.Payment_Model || '';
 
+    // Each tag ends up in innerHTML below, so every database value is escaped here.
     const tags = [
-      row.Number_of_Tables ? `🎱 ${row.Number_of_Tables} table${row.Number_of_Tables !== 1 ? 's' : ''}` : null,
-      payLabel ? `<span style="color:${payColor};font-weight:600;">${payLabel}${cost ? ' · ' + cost : ''}</span>` : null,
-      row['Yelp Rating'] ? `⭐ ${row['Yelp Rating']}` : null,
-      row.Price || null,
+      row.Number_of_Tables ? `🎱 ${escPoolHtml(row.Number_of_Tables)} table${row.Number_of_Tables !== 1 ? 's' : ''}` : null,
+      payLabel ? `<span style="color:${payColor};font-weight:600;">${escPoolHtml(payLabel)}${cost ? ' · ' + escPoolHtml(cost) : ''}</span>` : null,
+      row['Yelp Rating'] ? `⭐ ${escPoolHtml(row['Yelp Rating'])}` : null,
+      row.Price ? escPoolHtml(row.Price) : null,
     ].filter(Boolean);
 
     const card = document.createElement('div');
@@ -484,8 +506,8 @@ function populatePoolTable(data) {
     const body = document.createElement('div');
     body.className = 'bar-card-body';
     body.innerHTML = `
-      <div class="bar-card-name">${row.Name}</div>
-      <div class="bar-card-address">${row.Address || row.Neighborhood || ''}</div>
+      <div class="bar-card-name">${escPoolHtml(row.Name)}</div>
+      <div class="bar-card-address">${escPoolHtml(row.Address || row.Neighborhood || '')}</div>
       <div class="bar-card-tags">${tags.map(t => `<span class="bar-card-tag">${t}</span>`).join('')}</div>`;
 
     card.appendChild(placeholder);
@@ -547,7 +569,7 @@ if (poolSearchInput && poolSearchResultsList) {
               li.style.padding = '10px';
               li.style.cursor = 'pointer';
               li.style.borderBottom = '1px solid #334155';
-              li.innerHTML = `<strong>${bar.Name}</strong><br><small style="color:#94a3b8">${bar.Address || ''}</small>`;
+              li.innerHTML = `<strong>${escPoolHtml(bar.Name)}</strong><br><small style="color:#94a3b8">${escPoolHtml(bar.Address)}</small>`;
               
               li.onclick = () => {
                   document.getElementById('pool-business-name').value = bar.Name || '';
@@ -749,6 +771,33 @@ function createThrottledPoolSubmitter(cooldownMs = 1000) {
 
 const throttlePoolSubmit = createThrottledPoolSubmitter(1500); // 1.5 second cooldown
 
+// POSTs a submission and THROWS unless the server accepted it. A 400/401/429/500 still has a
+// JSON body, so `.then(r => r.json())` alone read it fine and the form reported success,
+// cleared itself and closed. Callers keep the form open on a throw.
+async function postPoolSubmission(url, payload) {
+  const response = await window.authedFetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  let data = null;
+  try { data = await response.json(); } catch (e) { /* non-JSON body, e.g. a proxy error page */ }
+  if (!response.ok) {
+    const err = new Error((data && data.error) || 'Server error (' + response.status + ')');
+    err.status = response.status;
+    throw err;
+  }
+  return data;
+}
+
+// What to tell the user when a submission was not accepted.
+function poolSubmissionErrorMessage(err, what) {
+  if (err && err.status === 401) return 'Your sign-in expired. Please sign in again and resubmit.';
+  if (err && err.status === 429) return 'Too many submissions. Please wait a minute and try again.';
+  if (err && err.status === 400 && err.message) return err.message;
+  return 'There was an error submitting your ' + what + '. Your entries are still here, so please try again.';
+}
+
 // Submit new pool bar
 const poolSubmissionForm = document.getElementById('pool-bar-submission-form');
 poolSubmissionForm.addEventListener('submit', throttlePoolSubmit(poolSubmissionForm, async function (e) {
@@ -802,20 +851,19 @@ poolSubmissionForm.addEventListener('submit', throttlePoolSubmit(poolSubmissionF
     notes:         document.getElementById('pool-sub-notes').value,
   };
 
-  window.authedFetch(`${POOL_API_BASE}/submit-pool-bar`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(submission),
-  })
-    .then((r) => r.json())
-    .then(() => {
-      siteToast('Your pool bar has been submitted for review — thanks!');
-      document.getElementById('pool-bar-submission-form').reset();
-      document.getElementById('pool-cost-game-field').style.display = 'none';
-      document.getElementById('pool-cost-hour-field').style.display = 'none';
-      bootstrap.Modal.getInstance(document.getElementById('addPoolBarModal')).hide();
-    })
-    .catch(() => siteToast('Error submitting. Please try again.', 'error'));
+  try {
+    await postPoolSubmission(`${POOL_API_BASE}/submit-pool-bar`, submission);
+  } catch (err) {
+    // Not accepted: say so and leave the form (and the user's typing) in place.
+    console.error('Submit pool bar failed:', err);
+    siteToast(poolSubmissionErrorMessage(err, 'pool bar'), 'error');
+    return;
+  }
+  siteToast('Your pool bar has been submitted for review. Thanks!');
+  document.getElementById('pool-bar-submission-form').reset();
+  document.getElementById('pool-cost-game-field').style.display = 'none';
+  document.getElementById('pool-cost-hour-field').style.display = 'none';
+  bootstrap.Modal.getInstance(document.getElementById('addPoolBarModal')).hide();
 }));
 
 // Edit pool bar — search
@@ -849,7 +897,7 @@ if (poolSearchBar) {
       const li = document.createElement('li');
       li.className = 'search-option';
       li.style.cssText = 'cursor:pointer;padding:8px 4px;border-bottom:1px solid #dee2e6;';
-      li.innerHTML = `<strong>${bar.Name}</strong><br><small style="color:#6c757d;">${bar.Address || ''}</small>`;
+      li.innerHTML = `<strong>${escPoolHtml(bar.Name)}</strong><br><small style="color:#6c757d;">${escPoolHtml(bar.Address)}</small>`;
       li.addEventListener('click', () => {
         document.getElementById('pool-edit-name').value          = bar.Name;
         document.getElementById('pool-edit-address').value       = bar.Address || '';
@@ -897,19 +945,17 @@ poolEditForm.addEventListener('submit', throttlePoolSubmit(poolEditForm, async f
   };
   const notes = document.getElementById('pool-edit-notes').value;
  
-  window.authedFetch(`${POOL_API_BASE}/submit-pool-bar-edit`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ originalId, originalName, changes, notes }),
-  })
-    .then((r) => r.json())
-    .then(() => {
-      siteToast('Edit submitted for review — thanks!');
-      document.getElementById('pool-edit-form').reset();
-      poolEditFields.style.display = 'none';
-      bootstrap.Modal.getInstance(document.getElementById('editPoolBarModal')).hide();
-    })
-    .catch(() => siteToast('Error submitting edit.', 'error'));
+  try {
+    await postPoolSubmission(`${POOL_API_BASE}/submit-pool-bar-edit`, { originalId, originalName, changes, notes });
+  } catch (err) {
+    console.error('Pool edit submission failed:', err);
+    siteToast(poolSubmissionErrorMessage(err, 'edit'), 'error');
+    return;
+  }
+  siteToast('Edit submitted for review. Thanks!');
+  document.getElementById('pool-edit-form').reset();
+  poolEditFields.style.display = 'none';
+  bootstrap.Modal.getInstance(document.getElementById('editPoolBarModal')).hide();
 }));
 // ── Pool bars mobile bottom drawer ─────────────────────────────────────────
 (function() {
@@ -967,10 +1013,10 @@ poolEditForm.addEventListener('submit', throttlePoolSubmit(poolEditForm, async f
       var body = document.createElement('div');
       body.className = 'drawer-card-body';
       body.innerHTML =
-          '<div class="drawer-card-name">' + (bar.Name || '') + '</div>' +
-          (bar.Neighborhood ? '<div class="drawer-card-meta">' + bar.Neighborhood + '</div>' : '') +
-          (cost ? '<div class="drawer-card-tags"><span class="drawer-card-tag">🎱 ' + cost + '</span></div>' : '') +
-          (bar.Vibe ? '<div class="drawer-card-tags"><span class="drawer-card-tag">' + bar.Vibe + '</span></div>' : '') +
+          '<div class="drawer-card-name">' + escPoolHtml(bar.Name) + '</div>' +
+          (bar.Neighborhood ? '<div class="drawer-card-meta">' + escPoolHtml(bar.Neighborhood) + '</div>' : '') +
+          (cost ? '<div class="drawer-card-tags"><span class="drawer-card-tag">🎱 ' + escPoolHtml(cost) + '</span></div>' : '') +
+          (bar.Vibe ? '<div class="drawer-card-tags"><span class="drawer-card-tag">' + escPoolHtml(bar.Vibe) + '</span></div>' : '') +
         '';
 
       card.appendChild(placeholder);

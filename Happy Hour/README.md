@@ -43,8 +43,11 @@ bars ──pass1──> happy_hours ──pass2──> happy_hour_items
 | `pass1_llm.py` | **Accurate pass 1 (recommended).** Render homepage → the LLM picks the HH link (or "none") → render it → the LLM extracts structured days/times. Stores confidence + provenance; reads few-shot `examples_pass1.jsonl`. |
 | `llm_client.py` | Provider-agnostic LLM call. **Defaults to a local Ollama model — free, private, no Anthropic tokens.** Switch with `LLM_PROVIDER` (`ollama` \| `openai` \| `anthropic`). |
 | `pass1_discover.py` | Heuristic pass 1 (requests + keywords). No LLM/Playwright needed; lower accuracy — kept as a fallback. |
-| `pass2_extract.py` | Read `happy_hours.menu_text` → items + prices → normalize → `happy_hour_items`. `--llm` for Claude extraction. |
-| `llm_extract.py` | Claude menu-item extractor used by `pass2_extract.py --llm`. |
+| `pass2_extract.py` | **Pass 2.** For each found bar: cut the page down to its happy-hour section → local model extracts typed deals → validate → replace the bar's items in `happy_hour_items`. Local model by default (`--no-llm` = rule-based, everything flagged for review). |
+| `hh_section.py` | Finds the happy-hour **section** inside page text. A mention only counts if a schedule and a deal sit next to it, so nav links and tab labels (Dizengoff) are ignored. Stops at the next regular-menu heading or the footer. |
+| `pdf_text.py` | Reads menu PDFs as **rows** (`LOADED NACHOS \| 14`) from text positions, skipping rotated margin text. Pass 2 re-reads PDF sources with this. |
+| `hh_deals.py` | Deal types, validation (every name and number must appear in the section), drink-type alignment, and the rule-based parser. |
+| `llm_extract.py` | The model prompt and JSON schema for deals. Receives only the scoped section. |
 | `drink_normalizer.py` | The stdlib type system for drink normalization (corpus + `difflib`; optional scikit-learn). |
 | `db.py` | Mongo connection (`mappy_hour`), reads `MONGODB_URI` from env or `../.env`. |
 
@@ -73,7 +76,30 @@ $env:LLM_PROVIDER="anthropic"                   # opt-in, COSTS TOKENS
 1. Install Ollama + `ollama pull llama3.1`; `pip install -r requirements.txt && python -m playwright install chromium`; set `MONGODB_URI`.
 2. **Small batch:** `python pass1_llm.py --limit 30` → review the results (esp. `needs_review`/`uncertain`) in the admin queue. Scope to one neighborhood with `--neighborhood Rittenhouse` (point-in-polygon against `philadelphia-neighborhoods.geojson`; the cap applies *after* the filter, so `--limit 30 --neighborhood Rittenhouse` = up to 30 Rittenhouse bars).
 3. **Correct + teach:** append each human correction as a line in `examples_pass1.jsonl` — those become few-shot examples that improve the next run (the learning loop).
-4. Once pass 1 is reliable on the batch, ship the **day/time map** (no menu items needed), then run `pass2_extract.py --llm` for items, and widen the batch.
+4. Once pass 1 is reliable on the batch, ship the **day/time map** (no menu items needed), then run pass 2 for items on the same neighborhood (below), and widen the batch.
+
+### Pass 2: deals from the happy-hour section only
+Pass 1 stores the whole page as `menu_text`. Pass 2 never reads all of it: `hh_section.isolate()`
+keeps only the happy-hour part, so a regular menu's $40 tequila can't become a "happy-hour item".
+
+```powershell
+python pass2_extract.py --self-test                                  # offline, no DB, no model
+python pass2_extract.py --bar "Fado" --dry-run --show-scope          # what the model would be given, plus its deals
+python pass2_extract.py --neighborhood Rittenhouse --limit 30 --dry-run
+python pass2_extract.py --neighborhood Rittenhouse --limit 30        # write (needs Louie's yes)
+python pass2_extract.py --stats                                      # coverage: bars with items, deal types, % "other"
+```
+
+- **Four deal types:** `fixed_price` ("$7 Well Drinks"), `dollars_off` ("$1 off all drafts"),
+  `percent_off` (half price = 50), `bogo`. Only `fixed_price` fills `hh_price`; the others fill `amount`.
+- **No scope, no extraction.** A bar whose page only mentions "happy hour" in a nav link or tab gets
+  `items_status: "no_section"`. Its old items are kept until you pass `--purge-unscoped`.
+- **Nothing invented.** Each deal's name and number must appear in the section text or it is dropped
+  (counted in the run summary). Prices outside sane ranges and drinks over $30 are flagged `needs_review`.
+- **Safe replace.** New items are written first, then the bar's older items are removed. A model error
+  leaves the old items alone and records `items_status: "error"`.
+- **Local model:** Ollama by default. Context is set with `OLLAMA_NUM_CTX` (default 8192); the stock
+  Ollama window is small enough to silently drop the instructions from a long prompt.
 
 ## Mongo collections written
 
@@ -85,9 +111,16 @@ $env:LLM_PROVIDER="anthropic"                   # opt-in, COSTS TOKENS
   hh_days, hh_days_list, hh_start, hh_end,   // legacy single-window = primary window
   menu_text, status: "found"|"uncertain"|"no_happy_hour"|"error", confidence, needs_review }
 
-// happy_hour_items  (one per extracted item)
+// happy_hour_items  (one per extracted deal)
 { bar_name, source_url, raw_item, normalized_item, category,
-  hh_price, time_window, confidence, needs_review }
+  deal_type: "fixed_price"|"dollars_off"|"percent_off"|"bogo",
+  hh_price,            // fixed_price only, else null
+  amount,              // dollars (dollars_off) or percent (percent_off), else null
+  applies_to: "item"|"category", note,   // e.g. "glass 10 / bottle 40", "Tuesday only"
+  time_window, confidence, needs_review, review_reason,
+  scope: "anchored"|"dedicated_whole", extracted_by: "llm:<model>"|"heuristic", batch, extracted_at }
+// happy_hours also gains: items_status (ok|empty|no_section|error), items_count, items_scope,
+//   items_needs_review, items_extracted_at, items_batch
 ```
 
 ## Run
@@ -103,8 +136,8 @@ python pass2_extract.py --self-test
 # real run (start small):
 python pass1_discover.py --limit 25 --dry-run     # preview discovery
 python pass1_discover.py --limit 25               # write happy_hours
-python pass2_extract.py --dry-run                 # preview items
-python pass2_extract.py                           # write happy_hour_items
+python pass2_extract.py --neighborhood Rittenhouse --limit 30 --dry-run   # preview deals
+python pass2_extract.py --neighborhood Rittenhouse --limit 30             # write happy_hour_items
 ```
 
 ## How normalization works

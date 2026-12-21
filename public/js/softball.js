@@ -1,5 +1,10 @@
 // API_BASE is defined inline in softball.html
 
+// Opponent names and game labels are typed in by an admin and land in innerHTML below, so
+// escape them there. (Plain textContent assignments don't need it.) mh-escape.js is not
+// loaded on this page, so this is a local copy.
+const sbEsc = s => s == null ? '' : String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 let isAdmin  = false;
 let seasonData = null;
 let gamesData  = [];
@@ -340,8 +345,8 @@ function buildGameTabs(games) {
     tab.className = 'tab game-tab';
     tab.dataset.panel = `game-${game._id}`;
     if (isResolved) {
-      tab.innerHTML = `<span style="font-size:0.75rem;margin-right:3px;" class="result-${game.result}">${game.result}</span> ${gameLabel(game)}`;
-    } else {
+      tab.innerHTML = `<span style="font-size:0.75rem;margin-right:3px;" class="result-${game.result}">${game.result}</span> ${sbEsc(gameLabel(game))}`;
+} else {
       tab.textContent = gameLabel(game);
     }
     tabBar.appendChild(tab);
@@ -382,7 +387,7 @@ function buildUpcomingHTML(game) {
   return `
     <div class="game-header">
       <div>
-        <div class="game-matchup" style="font-size:1.1rem;">${gameLabel(game)} &mdash; ${game.opponent}</div>
+        <div class="game-matchup" style="font-size:1.1rem;">${sbEsc(gameLabel(game))} &mdash; ${sbEsc(game.opponent)}</div>
         <div class="game-meta">${dateStr}</div>
         ${opponentStandingHTML(game.opponent)}
       </div>
@@ -414,9 +419,9 @@ function buildBoxScoreHTML(game) {
         <div>
           <div class="game-matchup" style="font-size:1.1rem;">
             <span class="result-${game.result}">${title}</span>
-            <span style="font-size:0.9rem;color:var(--sb-muted);">&nbsp;vs ${game.opponent}</span>
+            <span style="font-size:0.9rem;color:var(--sb-muted);">&nbsp;vs ${sbEsc(game.opponent)}</span>
           </div>
-          <div class="game-meta">${dateStr}${dateStr ? ' · ' : ''}${gameLabel(game)}</div>
+          <div class="game-meta">${dateStr}${dateStr ? ' · ' : ''}${sbEsc(gameLabel(game))}</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">${clearBtn}</div>
       </div>
@@ -464,7 +469,7 @@ function buildBoxScoreHTML(game) {
           <span class="score result-${game.result}">${game.our_score}</span>
           &ndash;
           <span class="score">${game.opponent_score}</span>
-          ${game.opponent}
+          ${sbEsc(game.opponent)}
           <span class="result-${game.result}" style="font-size:0.9rem">&nbsp;(${resultWord})</span>
         </div>
         <div class="game-meta">${dateStr}${dateStr ? ' · ' : ''}Game ${game.game_number}</div>
@@ -501,7 +506,7 @@ function buildStatsFormHTML(game) {
     <div class="game-header">
       <div>
         <div class="game-matchup" style="font-size:1.1rem;">
-          ${gameLabel(game)} &mdash; ${game.opponent}
+          ${sbEsc(gameLabel(game))} &mdash; ${sbEsc(game.opponent)}
         </div>
         <div class="game-meta">${dateStr}</div>
         ${opponentStandingHTML(game.opponent)}
@@ -785,7 +790,7 @@ async function submitStats(gameId) {
     if (panel) panel.innerHTML = buildBoxScoreHTML(data);
 
     const tab = document.querySelector(`[data-panel="game-${gameId}"]`);
-    if (tab) tab.innerHTML = `<span style="font-size:0.75rem;margin-right:3px;" class="result-${data.result}">${data.result}</span> ${gameLabel(data)}`;
+    if (tab) tab.innerHTML = `<span style="font-size:0.75rem;margin-right:3px;" class="result-${data.result}">${data.result}</span> ${sbEsc(gameLabel(data))}`;
 
     await loadSeason();
   } catch (err) {

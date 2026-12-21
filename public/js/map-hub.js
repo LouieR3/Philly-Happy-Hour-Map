@@ -87,7 +87,7 @@
       return;
     }
     var sec = btn.getAttribute('data-section');
-    if (sec) activate(sec);
+    if (sec) { activate(sec); writeHash(sec); }
   });
 
   // ── Navbar links ─────────────────────────────────────────────
@@ -114,6 +114,7 @@
         if (MAP_HASHES[href]) {
           e.preventDefault();
           activate(MAP_HASHES[href]);
+          writeHash(MAP_HASHES[href]);
         } else {
           exitHub();   // let the default anchor scroll to About / Bar Map
         }
@@ -122,10 +123,26 @@
     }
   );
 
+  // ── Deep links ───────────────────────────────────────────────
+  // 2026-12-18: a link to "#happy-hour" opened the Quizzo tab on phones because the hub
+  // always started on the first map. Open the tab named in the URL instead, follow later
+  // hash changes, and write the active tab into the URL so a phone link can be shared.
+  function sectionFromHash() { return MAP_HASHES[window.location.hash] || null; }
+  function writeHash(sec) {
+    var h = '#' + sec;
+    if (window.location.hash !== h && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', h);   // replaceState: no scroll jump, no extra Back entry
+    }
+  }
+  window.addEventListener('hashchange', function () {
+    var sec = sectionFromHash();
+    if (MOBILE_MQ.matches && sec && sec !== current) activate(sec);
+  });
+
   // ── Viewport sync ────────────────────────────────────────────
   function syncToViewport() {
     if (MOBILE_MQ.matches) {
-      if (!current) activate(SECTIONS[0].sec); // default: first map (Quizzo)
+      if (!current) activate(sectionFromHash() || SECTIONS[0].sec); // URL tab, else first map (Quizzo)
       else { setVars(); invalidate(current); }
     } else {
       exitHub();

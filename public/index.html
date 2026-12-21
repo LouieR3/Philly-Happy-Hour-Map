@@ -1429,6 +1429,10 @@
     <script src="js/location-services.js"></script>
     <!-- SHARED BASEMAP TILES — must load before the map scripts and the bar-map init below -->
     <script src="js/basemap-tiles.js"></script>
+    <!-- SHARED ESCAPING (mhEsc / mhHref) — must load before the map scripts and the bar-map init below -->
+    <script src="js/mh-escape.js"></script>
+    <!-- MAP STATUS (loading / error / empty / result count) — must load before the map scripts -->
+    <script src="js/map-status.js"></script>
     <!-- QUIZZO MAP -->
     <script src="js/new-quizzo-map.js"></script>
     <!-- POOL BARS MAP -->
@@ -1489,17 +1493,21 @@
             data.forEach(bar => {
               const lat = parseFloat(bar.Latitude), lng = parseFloat(bar.Longitude);
               if (isNaN(lat) || isNaN(lng)) return;
-              const rating = bar['Yelp Rating'] ? `⭐ ${bar['Yelp Rating']}` : '';
-              const price  = bar.Price ? ` · ${bar.Price}` : '';
+              // Bar data is user-influenced: escape text, and allow only http(s) links.
+              const esc  = window.mhEsc  || (s => s == null ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+              const href = window.mhHref || (u => { try { const p = new URL(String(u || '').trim()); return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : ''; } catch (e) { return ''; } });
+              const rating = bar['Yelp Rating'] ? `⭐ ${esc(bar['Yelp Rating'])}` : '';
+              const price  = bar.Price ? ` · ${esc(bar.Price)}` : '';
+              const site   = href(bar.Website);
               L.circleMarker([lat, lng], {
                 radius: 6, fillColor: '#10b981', color: '#065a20',
                 weight: 1, opacity: 1, fillOpacity: 0.85,
               }).bindPopup(`
                 <div style="font-family:'Red Hat Text',sans-serif;min-width:180px;">
-                  <b style="font-size:14px;">${bar.Name || '—'}</b>
-                  <div style="font-size:12px;color:#94a3b8;margin-top:4px;">${bar.Address || ''}</div>
+                  <b style="font-size:14px;">${esc(bar.Name || '—')}</b>
+                  <div style="font-size:12px;color:#94a3b8;margin-top:4px;">${esc(bar.Address)}</div>
                   <div style="font-size:12px;margin-top:6px;">${rating}${price}</div>
-                  ${bar.Website ? `<a href="${bar.Website}" target="_blank" style="font-size:12px;color:#34d399;">Website →</a>` : ''}
+                  ${site ? `<a href="${esc(site)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:#34d399;">Website →</a>` : ''}
                 </div>`).addTo(barMap);
             });
           })

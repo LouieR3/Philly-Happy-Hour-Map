@@ -844,6 +844,15 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 991.98px) {
   .mobile-filter-btn {
     display: flex !important;
+    /* 2026-12-18: this sat at top:60px / right:24px, exactly where the "Near Me" Leaflet
+       control sits, and Near Me (z-index 1000) covered it, so phone users could not open the
+       filters on any of the four maps. Top-left is free (the basemap toggle starts ~124px in).
+       44px is the minimum comfortable touch target. */
+    top: 10px;
+    left: 12px;
+    right: auto;
+    width: 44px;
+    height: 44px;
   }
   #pool-filters, #filters, #sports-filters, #hh-filters {
     display: none !important;
@@ -1181,4 +1190,88 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.7rem;
   font-weight: 700;
   vertical-align: middle;
+}
+
+/* ── Map status: loading / error / empty cards, hint banner, result counts ──────────────
+   2026-12-18 (site review #19): every map used to be a blank tile layer when the API was
+   cold or a filter matched nothing. Built by public/js/map-status.js. */
+.mappy-status-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 600;                 /* above map panes (<=700 inside the map), below modals */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;         /* only the card takes taps, so the map stays draggable */
+}
+.mappy-status-overlay[hidden], .mappy-status-hint[hidden] { display: none; }
+.mappy-status-card {
+  pointer-events: auto;
+  max-width: min(320px, 86%);
+  padding: 18px 22px;
+  text-align: center;
+  background: rgba(11, 15, 24, 0.95);
+  border: 1px solid var(--mh-border);
+  border-radius: 14px;
+  color: var(--mh-text);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.mappy-status-title { font-weight: 700; font-size: 1rem; }
+.mappy-status-body  { margin-top: 6px; font-size: 0.85rem; color: var(--mh-text-muted); }
+.mappy-status-error { border-color: #f87171; }
+.mappy-status-error .mappy-status-title { color: #fca5a5; }
+.mappy-status-btn {
+  margin-top: 14px;
+  min-height: 44px;             /* comfortable touch target */
+  padding: 10px 20px;
+  background: var(--mh-green);
+  color: #04140d;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.mappy-status-btn:hover, .mappy-status-btn:focus-visible { background: var(--mh-green-br); }
+.mappy-status-btn:focus-visible { outline: 2px solid var(--mh-text); outline-offset: 2px; }
+.mappy-spinner {
+  width: 28px; height: 28px; margin: 0 auto 10px;
+  border: 3px solid var(--mh-border);
+  border-top-color: var(--mh-green-br);
+  border-radius: 50%;
+  animation: mappy-spin 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .mappy-spinner { animation: none; } }
+
+.mappy-status-hint {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 600;
+  max-width: min(420px, calc(100% - 24px));
+  padding: 8px 14px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mh-text);
+  background: rgba(11, 15, 24, 0.92);
+  border: 1px solid var(--mh-border);
+  border-radius: 1.2rem;
+  pointer-events: none;
+}
+
+.mappy-count {
+  margin: -4px 0 10px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--mh-text-muted);
+  min-height: 1.2em;
+}
+.mappy-list-count { font-weight: 700; }
+
+/* On phones the filter button (top-left) and Near Me (top-right, ~61px down) share the top
+   edge, so the hint drops below both instead of colliding with Near Me. */
+@media (max-width: 991.98px) {
+  .mappy-status-hint { top: 108px; max-width: calc(100% - 24px); }
 }

@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check *)",
+      "PowerShell(node --check *)",
+      "Bash(python pass1_llm.py --self-test)",
+      "Bash(python pass2_extract.py --self-test)",
+      "Bash(python normalize_times.py --self-test)",
+      "Bash(python3 pass1_llm.py --self-test)",
+      "Bash(python3 pass2_extract.py --self-test)",
+      "Bash(python3 normalize_times.py --self-test)",
+      "Bash(python pass1_llm.py --stats)",
+      "Bash(python pass1_llm.py --check-llm)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/serviceAccountKey.json)",
+      "Read(**/firebase-debug.log)",
+      "Edit(**/node_modules/**)",
+      "Write(**/node_modules/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/after_config_edit.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

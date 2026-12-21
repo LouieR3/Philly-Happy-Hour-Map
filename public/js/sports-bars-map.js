@@ -2,6 +2,11 @@ const SPORTS_API_BASE = window.location.hostname === 'localhost'
   ? 'http://localhost:3000'
   : 'https://philly-happy-hour-map-production.up.railway.app';
 
+// Escape every database value before it goes into popup/card HTML, and keep only http(s)
+// links. Defined in mh-escape.js; these fallbacks cover a cached older page without that tag.
+var mhEsc = window.mhEsc || function (s) { return s == null ? '' : String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var mhHref = window.mhHref || function (u) { try { var p = new URL(String(u || '').trim()); return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : ''; } catch (e) { return ''; } };
+
 // ─── Map init ─────────────────────────────────────────────────────────────────
 var sportsMap = L.map('sports-leaflet-map').setView([39.951, -75.163], 12);
 sportsMap.zoomControl.setPosition('bottomright');
@@ -186,6 +191,46 @@ function applySportsFilters() {
   }
   populateSportsSidebar(filtered);
   if (window._sportsDrawerSetData) window._sportsDrawerSetData(filtered);
+  updateSportsStatus();
+}
+
+// Loading / error / empty states and the "Showing X of Y" line (map-status.js). The no-op
+// fallback keeps the map working if a cached older index.html lacks the script tag.
+var sportsStatus = (window.MappyStatus && window.MappyStatus.create({
+  noun: 'bars', mapColumnId: 'sports-map-column', listHeadingSelector: '#sports-bar-table-container h3',
+  listBtnId: 'sports-list-btn', filterBarSelector: '#sports-filters',
+  onClear: clearSportsFilters,
+})) || { loading: function () {}, error: function () {}, update: function () {} };
+
+// "Clear filters" on the empty card. The page's own Reset button is not a true clear here: it
+// puts the league back to "Premier League" and leaves World Cup on, so using it from the empty
+// card would leave the user on a different empty result. This turns every filter off.
+function clearSportsFilters() {
+  var mobileReset = document.getElementById('sports-mobile-filter-reset');
+  if (mobileReset) mobileReset.click();                 // clears the phone sheet's own copy first
+  sportsActiveFilters.league = null;
+  sportsActiveFilters.team = null;
+  sportsActiveFilters.phillyOnly = false;
+  sportsActiveFilters.worldCup = false;
+  sportsActiveFilters.neighborhood = null;
+  sportsActiveFilters.region = null;
+  setSportsFilterLabel('sports-league-button', 'League');
+  setSportsFilterActive('sports-league-button', false);
+  setSportsFilterLabel('sports-team-button', 'Team');
+  setSportsFilterActive('sports-team-button', false);
+  setSportsFilterActive('sports-philly-button', false);
+  setSportsFilterActive('sports-worldcup-button', false);
+  setSportsFilterLabel('sports-region-button', 'Philly Region');
+  setSportsFilterActive('sports-region-button', false);
+  setSportsFilterLabel('sports-neighborhood-button', 'Neighborhood');
+  setSportsFilterActive('sports-neighborhood-button', false);
+  clearSportsTeamDropdown();
+  applySportsFilters();
+}
+
+function updateSportsStatus() {
+  var all = sportsMarkers.filter(function (m) { return m instanceof L.Marker; });
+  sportsStatus.update({ shown: all.filter(function (m) { return sportsMap.hasLayer(m); }).length, total: all.length });
 }
 
 // ─── Filter UI helpers ────────────────────────────────────────────────────────
@@ -220,12 +265,12 @@ function buildSportsPopup(bar) {
   if (bar.is_fan_fest) {
     return '<div style="font-family:\'Red Hat Text\',sans-serif;width:240px;border-radius:8px;overflow:hidden;">' +
       '<div style="background:#5b21b6;padding:12px 16px;">' +
-        '<p style="margin:0;font-size:15px;font-weight:600;color:#fff;">🏆 ' + (bar.Name || 'Fan Fest') + '</p>' +
-        (bar.Address ? '<p style="margin:3px 0 0;font-size:12px;color:rgba(255,255,255,0.8);">' + bar.Address + '</p>' : '') +
+        '<p style="margin:0;font-size:15px;font-weight:600;color:#fff;">🏆 ' + mhEsc(bar.Name || 'Fan Fest') + '</p>' +
+        (bar.Address ? '<p style="margin:3px 0 0;font-size:12px;color:rgba(255,255,255,0.8);">' + mhEsc(bar.Address) + '</p>' : '') +
       '</div>' +
       '<div style="padding:12px 14px;background:#1a2332;color:#e2e8f0;">' +
         '<p style="margin:0 0 10px;font-size:12px;color:rgba(255,255,255,0.75);">Official FIFA World Cup 2026 fan festival in Philadelphia.</p>' +
-        (bar.register_url ? '<a href="' + bar.register_url + '" target="_blank" rel="noopener" ' +
+        (mhHref(bar.register_url) ? '<a href="' + mhEsc(mhHref(bar.register_url)) + '" target="_blank" rel="noopener noreferrer" ' +
           'style="display:block;text-align:center;background:#5b21b6;color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:9px 12px;border-radius:8px;">Register →</a>' : '') +
       '</div></div>';
   }
@@ -240,11 +285,11 @@ function buildSportsPopup(bar) {
   function teamChip(team, size) {
     var logo = sportsTeamLogoMap[team];
     if (logo) {
-      return '<img src="' + logo + '" alt="' + team + '" title="' + team +
+      return '<img src="' + mhEsc(logo) + '" alt="' + mhEsc(team) + '" title="' + mhEsc(team) +
              '" style="height:' + size + 'px;width:' + size + 'px;object-fit:contain;border-radius:2px;"' +
              ' onerror="this.style.display=\'none\'"/>';
     }
-    return '<span style="font-size:11px;background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:10px;">' + team + '</span>';
+    return '<span style="font-size:11px;background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:10px;">' + mhEsc(team) + '</span>';
   }
 
   var phillyHtml = phillyTeams.map(function(t) { return teamChip(t, 24); }).join('');
@@ -266,19 +311,19 @@ function buildSportsPopup(bar) {
   }
 
   var badges = '';
-  if (bar['Yelp Rating']) badges += '<span style="background:rgba(251,191,36,0.12);color:#fbbf24;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;">⭐ ' + bar['Yelp Rating'] + '</span>';
-  if (bar.Price)          badges += '<span style="background:rgba(74,150,93,0.82);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;">' + bar.Price + '</span>';
+  if (bar['Yelp Rating']) badges += '<span style="background:rgba(251,191,36,0.12);color:#fbbf24;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;">⭐ ' + mhEsc(bar['Yelp Rating']) + '</span>';
+  if (bar.Price)          badges += '<span style="background:rgba(74,150,93,0.82);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;">' + mhEsc(bar.Price) + '</span>';
 
   return '<div style="font-family:\'Red Hat Text\',sans-serif;width:240px;border-radius:8px;overflow:hidden;">' +
     '<div style="background:#7c2d12;padding:14px 16px 10px;">' +
-      '<p style="margin:0;font-size:15px;font-weight:600;color:#fff;">📺 ' + (bar.Name || '—') + '</p>' +
-      '<p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,0.7);">' + (bar.Address || '') + '</p>' +
-      (bar.Neighborhood ? '<p style="margin:4px 0 0;font-size:13px;color:#fff;">' + bar.Neighborhood + '</p>' : '') +
+      '<p style="margin:0;font-size:15px;font-weight:600;color:#fff;">📺 ' + mhEsc(bar.Name || '—') + '</p>' +
+      '<p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,0.7);">' + mhEsc(bar.Address) + '</p>' +
+      (bar.Neighborhood ? '<p style="margin:4px 0 0;font-size:13px;color:#fff;">' + mhEsc(bar.Neighborhood) + '</p>' : '') +
     '</div>' +
     '<div style="padding:12px 16px;display:flex;flex-direction:column;gap:2px;background:#1a2332;color:#e2e8f0;">' +
       teamsSection +
       (badges ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">' + badges + '</div>' : '') +
-      (bar.Website ? '<a href="' + bar.Website + '" target="_blank" style="font-size:14px;color:#f59e0b;text-decoration:none;margin-top:6px;">Visit Website →</a>' : '') +
+      (mhHref(bar.Website) ? '<a href="' + mhEsc(mhHref(bar.Website)) + '" target="_blank" rel="noopener noreferrer" style="font-size:14px;color:#f59e0b;text-decoration:none;margin-top:6px;">Visit Website →</a>' : '') +
     '</div></div>';
 }
 
@@ -302,9 +347,10 @@ function populateSportsSidebar(data) {
 
     var phillyTeams = (row.philly_affiliates || []).filter(Boolean);
     var tags = [];
-    if (phillyTeams.length) tags.push('🦅 ' + phillyTeams.slice(0, 2).join(', '));
-    if (row['Yelp Rating'])  tags.push('⭐ ' + row['Yelp Rating']);
-    if (row.Price)           tags.push(row.Price);
+    // Tags go into innerHTML below, so they are escaped here.
+    if (phillyTeams.length) tags.push('🦅 ' + mhEsc(phillyTeams.slice(0, 2).join(', ')));
+    if (row['Yelp Rating'])  tags.push('⭐ ' + mhEsc(row['Yelp Rating']));
+    if (row.Price)           tags.push(mhEsc(row.Price));
 
     var card = document.createElement('div');
     card.className = 'bar-card';
@@ -317,8 +363,8 @@ function populateSportsSidebar(data) {
     var body = document.createElement('div');
     body.className = 'bar-card-body';
     body.innerHTML =
-      '<div class="bar-card-name">' + row.Name + '</div>' +
-      '<div class="bar-card-address">' + (row.Address || row.Neighborhood || '') + '</div>' +
+      '<div class="bar-card-name">' + mhEsc(row.Name) + '</div>' +
+      '<div class="bar-card-address">' + mhEsc(row.Address || row.Neighborhood || '') + '</div>' +
       '<div class="bar-card-tags">' + tags.map(function(t) { return '<span class="bar-card-tag">' + t + '</span>'; }).join('') + '</div>';
 
     card.appendChild(placeholder);
@@ -697,9 +743,11 @@ function setupSportsDropdown(buttonId, dropdownId) {
 
 // ─── Main data load ───────────────────────────────────────────────────────────
 async function loadSportsData() {
+  sportsStatus.loading();
   // Step 1: load teams for logo/league lookups and dropdown population
   try {
     var teamsRes = await fetch(SPORTS_API_BASE + '/api/sports-teams');
+    if (!teamsRes.ok) throw new Error('HTTP ' + teamsRes.status);
     var teams    = await teamsRes.json();
     sportsAllTeams = teams;
     teams.forEach(function(t) {
@@ -717,7 +765,9 @@ async function loadSportsData() {
   // Step 2: load sports bars and build markers
   try {
     var barsRes = await fetch(SPORTS_API_BASE + '/api/sports-bars');
+    if (!barsRes.ok) throw new Error('HTTP ' + barsRes.status);
     var bars    = await barsRes.json();
+    if (!Array.isArray(bars)) throw new Error('unexpected response');
     sportsAllData = bars;
 
     bars.forEach(function(row, i) {
@@ -798,6 +848,7 @@ async function loadSportsData() {
 
   } catch (e) {
     console.error('[sports] Failed to load bars:', e.message);
+    sportsStatus.error();
   }
 }
 
@@ -966,9 +1017,9 @@ if (sportsBarSearchInput) {
       var body = document.createElement('div');
       body.className = 'drawer-card-body';
       body.innerHTML =
-        '<div class="drawer-card-name">' + (bar.Name || '') + '</div>' +
-        (bar.Neighborhood ? '<div class="drawer-card-meta">' + bar.Neighborhood + '</div>' : '') +
-        (phillyTeams.length ? '<div class="drawer-card-tags"><span class="drawer-card-tag">🦅 ' + phillyTeams.slice(0, 2).join(', ') + '</span></div>' : '');
+        '<div class="drawer-card-name">' + mhEsc(bar.Name) + '</div>' +
+        (bar.Neighborhood ? '<div class="drawer-card-meta">' + mhEsc(bar.Neighborhood) + '</div>' : '') +
+        (phillyTeams.length ? '<div class="drawer-card-tags"><span class="drawer-card-tag">🦅 ' + mhEsc(phillyTeams.slice(0, 2).join(', ')) + '</span></div>' : '');
 
       card.appendChild(placeholder);
       card.appendChild(body);

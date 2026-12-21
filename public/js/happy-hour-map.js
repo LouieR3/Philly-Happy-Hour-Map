@@ -60,12 +60,23 @@ function createHHIcon() {
   });
 }
 
+// What to show on the right of a deal row. Older rows have no deal_type: they are fixed prices.
+function hhDealLabel(i) {
+  var t = i.deal_type || 'fixed_price';
+  if (t === 'dollars_off') return i.amount != null ? '$' + i.amount + ' off' : 'discount';
+  if (t === 'percent_off') return i.amount === 50 ? 'half off' : (i.amount != null ? i.amount + '% off' : 'discount');
+  if (t === 'bogo') return '2 for 1';
+  return i.hh_price != null ? '$' + i.hh_price : '';
+}
+
 function buildHHPopup(bar) {
   var items = (bar.items || []).slice(0, 10).map(function (i) {
-    var label = i.normalized_item || i.raw_item || '';
-    return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;">' +
+    var label = i.applies_to === 'category' ? (i.raw_item || i.normalized_item || '')
+                                            : (i.normalized_item || i.raw_item || '');
+    return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;"' +
+           (i.note ? ' title="' + hhEsc(i.note) + '"' : '') + '>' +
            '<span style="color:#e2e8f0;">' + hhEsc(label) + '</span>' +
-           '<span style="color:#fbbf24;font-weight:600;">' + (i.hh_price != null ? '$' + i.hh_price : '') + '</span></div>';
+           '<span style="color:#fbbf24;font-weight:600;white-space:nowrap;">' + hhEsc(hhDealLabel(i)) + '</span></div>';
   }).join('');
   return '<div style="font-family:\'Red Hat Text\',sans-serif;width:240px;border-radius:8px;overflow:hidden;">' +
     '<div style="background:#7c2d12;padding:12px 16px;">' +
@@ -144,6 +155,47 @@ function renderHHView() {
   }
   populateHHSidebar(ordered);
   if (window._hhDrawerSetData) window._hhDrawerSetData(ordered);
+  updateHHStatus(visible);
+}
+
+// ── Status: loading / error / empty / counts (map-status.js) ─────────────────
+// The no-op fallback keeps the map working if a cached older index.html lacks the script.
+var hhStatus = (window.MappyStatus && window.MappyStatus.create({
+  noun: 'happy hours', mapColumnId: 'hh-map-column', listHeadingSelector: '#hh-table-column h3',
+  listBtnId: 'hh-list-btn',
+  resetButtonIds: ['hh-mobile-filter-reset', 'hh-reset-button'],
+})) || { loading: function () {}, error: function () {}, update: function () {} };
+
+// Wording for the filters currently applied, e.g. "Fri · Beer · 4:00 PM – 7:00 PM · Fishtown".
+function hhFilterSummary() {
+  var parts = [];
+  if (selectedHoods.size) {
+    var hoods = Array.from(selectedHoods);
+    parts.push(hoods.length <= 2 ? hoods.join(', ') : hoods.length + ' neighborhoods');
+  }
+  if (hhFilters.day) parts.push(hhFilters.day.charAt(0).toUpperCase() + hhFilters.day.slice(1, 3));
+  if (hhFilters.drink) parts.push(hhFilters.drink.charAt(0).toUpperCase() + hhFilters.drink.slice(1));
+  if (!(hhFilters.timeLo <= HH_TIME_MIN && hhFilters.timeHi >= HH_TIME_MAX)) {
+    parts.push(hhFmt12(hhFilters.timeLo) + ' \u2013 ' + hhFmt12(hhFilters.timeHi));
+  }
+  if (hhSearch) parts.push('\u201c' + hhSearch + '\u201d');
+  return parts.join(' \u00b7 ');
+}
+
+function updateHHStatus(visible) {
+  var total = hhAllData.length;
+  if (!total) return;                                   // load failed/empty: handled by the loader
+  if (!selectedHoods.size) {
+    // 2026-12-18 (site review #9): the map starts empty until a neighborhood is picked, so
+    // the day/time/drink filters looked broken. Say what to do instead of showing nothing.
+    hhStatus.update({
+      shown: 0, total: total,
+      line: total + ' happy hours citywide. Pick a neighborhood to see them.',
+      hint: 'Tap a neighborhood on the map to see its happy hours',
+    });
+    return;
+  }
+  hhStatus.update({ shown: visible.length, total: total, summary: hhFilterSummary() });
 }
 
 function hhCard(bar) {
@@ -246,10 +298,18 @@ function populateHHNeighborhoods() {
 }
 
 // ── Load data + overlay together ────────────────────────────────────────────
+// A failed API call used to become an empty list, which looked exactly like "no happy hours".
+// Track the failure instead so the map can say "couldn't load" and offer a retry.
+var hhLoadFailed = false;
+hhStatus.loading();
 Promise.all([
-  fetch(HH_API_BASE + '/api/happy-hours').then(function (r) { return r.json(); }).catch(function () { return []; }),
+  fetch(HH_API_BASE + '/api/happy-hours')
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) { if (!Array.isArray(d)) throw new Error('unexpected response'); return d; })
+    .catch(function (e) { console.error('[happy-hour] API failed:', e); hhLoadFailed = true; return []; }),
   fetch('assets/philadelphia-neighborhoods.geojson').then(function (r) { return r.json(); }).catch(function () { return null; }),
 ]).then(function (res) {
+  if (hhLoadFailed) { hhStatus.error(); return; }
   var data = Array.isArray(res[0]) ? res[0] : [];
   var geo = res[1];
   data = data.filter(function (b) { return b.lat != null && b.lng != null; });
@@ -265,7 +325,8 @@ Promise.all([
   }
   populateHHNeighborhoods();
   renderHHView();
-}).catch(function (err) { console.error('[happy-hour] load failed:', err); });
+  if (!hhAllData.length) hhStatus.update({ shown: 0, total: 0 });   // loaded fine, but nothing to show
+}).catch(function (err) { console.error('[happy-hour] load failed:', err); hhStatus.error(); });
 
 // ── Filter wiring ───────────────────────────────────────────────────────────
 var hhDayEl = document.getElementById('hh-day-filter');

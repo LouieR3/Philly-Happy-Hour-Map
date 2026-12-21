@@ -35,6 +35,15 @@ import os
 PROVIDER = os.environ.get('LLM_PROVIDER', 'ollama').lower()
 
 
+def model_name():
+    """Just the model id for the configured provider, for stamping extracted rows."""
+    if PROVIDER == 'ollama':
+        return os.environ.get('OLLAMA_MODEL', 'llama3.1')
+    if PROVIDER == 'anthropic':
+        return os.environ.get('ANTHROPIC_MODEL', 'claude-opus-4-8')
+    return os.environ.get('OPENAI_MODEL', 'local-model')
+
+
 def provider_info():
     """Human-readable 'who am I using' string for startup logging."""
     if PROVIDER == 'ollama':
@@ -93,7 +102,11 @@ def _ollama(system, user, schema, max_tokens):
                      {'role': 'user', 'content': user}],
         'stream': False,
         'format': schema,            # JSON-schema structured output (Ollama >= 0.5)
-        'options': {'temperature': 0, 'num_predict': max_tokens},
+        # num_ctx is set explicitly: Ollama's default window is small (2048-4096 tokens depending
+        # on version) and it silently drops the START of an over-long prompt, which is the
+        # system prompt and the instructions. 8192 holds a whole happy-hour section comfortably.
+        'options': {'temperature': 0, 'num_predict': max_tokens,
+                    'num_ctx': int(os.environ.get('OLLAMA_NUM_CTX', '8192'))},
     })
     r.raise_for_status()
     return json.loads(r.json()['message']['content'])
