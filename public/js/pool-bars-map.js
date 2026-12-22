@@ -906,7 +906,10 @@ if (poolSearchBar) {
         document.getElementById('pool-edit-cost-per-game').value = bar.Cost_Per_Game || '';
         document.getElementById('pool-edit-cost-per-hour').value = bar.Cost_Per_Hour || '';
         document.getElementById('pool-edit-original-id').value   = bar._id || '';
+        // Keep the bar's real name: the name box is editable (see the Quizzo edit form).
+        document.getElementById('pool-edit-original-name').value = bar.Name || '';
         updateEditCostFields(bar.Payment_Model || '');
+        poolEditSnapshot = readPoolEditFields();
         poolEditFields.style.display = 'block';
         poolEditResultsEl.innerHTML  = '';
         poolSearchBar.value = bar.Name;
@@ -928,23 +931,43 @@ document.getElementById('pool-edit-payment-model').addEventListener('change', fu
 });
 
 // Submit pool bar edit
+// What the form held when the bar was picked, so submit can send only real changes.
+let poolEditSnapshot = null;
+function readPoolEditFields() {
+  const val = (id) => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
+  return {
+    Name:             val('pool-edit-name'),
+    Address:          val('pool-edit-address'),
+    Number_of_Tables: val('pool-edit-num-tables'),
+    Payment_Model:    val('pool-edit-payment-model'),
+    Cost_Per_Game:    val('pool-edit-cost-per-game'),
+    Cost_Per_Hour:    val('pool-edit-cost-per-hour'),
+  };
+}
 const poolEditForm = document.getElementById('pool-edit-form');
 poolEditForm.addEventListener('submit', throttlePoolSubmit(poolEditForm, async function (e) {
   e.preventDefault();
   // Submission gating (SCOPE Phase 2): only authenticated users can contribute.
   if (typeof window.requireSignIn === 'function' && !window.requireSignIn('Please sign in to suggest an edit.')) return;
   const originalId   = document.getElementById('pool-edit-original-id').value;
-  const originalName = document.getElementById('pool-edit-name').value;
-  const changes = {
-    Name:             document.getElementById('pool-edit-name').value,
-    Address:          document.getElementById('pool-edit-address').value,
-    Number_of_Tables: document.getElementById('pool-edit-num-tables').value    || undefined,
-    Payment_Model:    document.getElementById('pool-edit-payment-model').value  || undefined,
-    Cost_Per_Game:    document.getElementById('pool-edit-cost-per-game').value  || undefined,
-    Cost_Per_Hour:    document.getElementById('pool-edit-cost-per-hour').value  || undefined,
-  };
+  const originalName = document.getElementById('pool-edit-original-name').value
+    || document.getElementById('pool-edit-name').value;
+
+  // Send only what changed since the bar was picked (it used to send every field, so an
+  // approval rewrote the whole bar with whatever the form held).
+  const now = readPoolEditFields();
+  const was = poolEditSnapshot || {};
+  const changes = {};
+  Object.keys(now).forEach((key) => {
+    if (now[key] !== '' && now[key] !== was[key]) changes[key] = now[key];
+  });
   const notes = document.getElementById('pool-edit-notes').value;
- 
+
+  if (!Object.keys(changes).length && !notes.trim()) {
+    siteToast("You haven't changed anything yet. Edit a field or add a note, then submit.", 'error');
+    return;
+  }
+
   try {
     await postPoolSubmission(`${POOL_API_BASE}/submit-pool-bar-edit`, { originalId, originalName, changes, notes });
   } catch (err) {
@@ -953,6 +976,7 @@ poolEditForm.addEventListener('submit', throttlePoolSubmit(poolEditForm, async f
     return;
   }
   siteToast('Edit submitted for review. Thanks!');
+  poolEditSnapshot = null;
   document.getElementById('pool-edit-form').reset();
   poolEditFields.style.display = 'none';
   bootstrap.Modal.getInstance(document.getElementById('editPoolBarModal')).hide();

@@ -69,3 +69,10 @@ node_modules/
 serviceAccountKey.json
 *.pyc
 __pycache__/
+
+# Bake-off harness (Happy Hour/bakeoff.py): scraped inputs, model cache and runs stay local.
+# Happy Hour/bakeoff/gold.jsonl (your hand-checked answers) is the one file worth committing.
+Happy Hour/bakeoff/sample.jsonl
+Happy Hour/bakeoff/sample_meta.json
+Happy Hour/bakeoff/cache/
+Happy Hour/bakeoff/runs/

@@ -130,10 +130,15 @@ def _chunks(text, size=CHUNK_CHARS):
     return out
 
 
-def extract_deals(section_text, bar_name="", schedule_hint=""):
+def extract_deals(section_text, bar_name="", schedule_hint="", complete=None):
     """Raw model deals for one section: [{name, deal_type, price, amount, ...}].
-    Raises on a hard backend/parse failure so the caller can record the error and move on."""
-    from llm_client import complete_json
+    Raises on a hard backend/parse failure so the caller can record the error and move on.
+
+    `complete` swaps the model call (signature of llm_client.complete_json). Production passes
+    nothing; bakeoff.py passes one per candidate model so every model gets these exact prompts."""
+    if complete is None:
+        from llm_client import complete_json as complete
+    complete_json = complete
     bar = f"Bar: {bar_name}\n" if bar_name else ""
     sched = (f"Known schedule (captured separately, do not extract times): {schedule_hint}\n"
              if schedule_hint else "")

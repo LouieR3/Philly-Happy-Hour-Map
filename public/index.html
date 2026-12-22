@@ -523,6 +523,7 @@
               <div class="modal-body">
                 <form id="edit-bar-form">
                   <input type="hidden" id="edit-original-id" />
+                  <input type="hidden" id="edit-original-name" />
                   <div class="mb-3">
                     <label for="search-bar" class="form-label">Search Bar</label>
                     <input type="text" class="form-control" id="search-bar" placeholder="Search for a bar by name" />
@@ -875,6 +876,7 @@
                   </div>
                   <div id="pool-edit-fields" style="display:none;">
                     <input type="hidden" id="pool-edit-original-id" />
+                    <input type="hidden" id="pool-edit-original-name" />
                     <div class="mb-3">
                       <label for="pool-edit-name" class="form-label">Bar Name</label>
                       <input type="text" class="form-control" id="pool-edit-name" required />
@@ -1413,6 +1415,8 @@
             <form id="auth-email-form">
               <input type="email" id="auth-email" class="form-control mb-2" placeholder="Email" autocomplete="email" required />
               <input type="password" id="auth-password" class="form-control mb-2" placeholder="Password" autocomplete="current-password" required />
+              <p id="auth-forgot" class="text-end mb-2" style="font-size:0.8rem;"><a href="#" role="button">Forgot password?</a></p>
+              <div id="auth-info" role="status" style="color:#6ee7b7;font-size:0.82rem;margin-bottom:6px;"></div>
               <div id="auth-error" role="alert" style="color:#fca5a5;font-size:0.82rem;min-height:1rem;margin-bottom:8px;"></div>
               <button type="submit" id="auth-submit-btn" class="btn btn-primary w-100">Sign in</button>
             </form>
@@ -1421,7 +1425,7 @@
         </div>
       </div>
     </div>
-    <style>#auth-toggle-mode a { color: #34d399; text-decoration: none; } #auth-toggle-mode a:hover { text-decoration: underline; }</style>
+    <style>#auth-toggle-mode a, #auth-forgot a { color: #34d399; text-decoration: none; } #auth-toggle-mode a:hover, #auth-forgot a:hover { text-decoration: underline; }</style>
 
     <!-- FIREBASE AUTH -->
     <script type="module" src="js/auth.js"></script>

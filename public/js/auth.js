@@ -11,6 +11,7 @@ import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  sendPasswordResetEmail,
 } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 
 // ── Replace these values with your Firebase project's web app config ──────────
@@ -39,6 +40,24 @@ window.signInWithGoogle = async () => {
     await signInWithPopup(auth, provider);
   } catch (e) {
     console.error('[Auth] sign-in error:', e.message);
+    // 2026-12-21: this used to only log. A blocked pop-up or a dropped connection looked
+    // like the button did nothing. Closing the pop-up yourself is not an error.
+    const msg = _friendlyAuthError(e && e.code, 'google');
+    if (!msg) return;
+    const modalOpen = document.getElementById('authModal')?.classList.contains('show');
+    if (modalOpen) _setAuthError(msg);
+    else if (typeof window.siteToast === 'function') window.siteToast(msg, 'error');
+  }
+};
+
+// Sends Firebase's password-reset email. Resolves either way for an unknown address so
+// the form cannot be used to find out which emails have accounts.
+window.sendPasswordReset = async (email) => {
+  try {
+    await sendPasswordResetEmail(auth, email);
+  } catch (e) {
+    if (e && e.code === 'auth/user-not-found') return;
+    throw e;
   }
 };
 
@@ -97,16 +116,32 @@ function _setAuthError(msg) {
   const e = document.getElementById('auth-error');
   if (e) e.textContent = msg || '';
 }
-function _friendlyAuthError(code) {
+function _setAuthInfo(msg) {
+  const e = document.getElementById('auth-info');
+  if (e) e.textContent = msg || '';
+}
+// Returns the message to show, or '' when nothing should be shown (the person simply
+// closed the sign-in pop-up themselves).
+function _friendlyAuthError(code, source) {
   switch (code) {
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request': return '';
+    case 'auth/popup-blocked':        return 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.';
+    case 'auth/network-request-failed': return 'Could not reach the sign-in service. Check your connection and try again.';
+    case 'auth/too-many-requests':    return 'Too many attempts. Please wait a few minutes and try again.';
+    case 'auth/user-disabled':        return 'This account has been disabled.';
+    case 'auth/account-exists-with-different-credential': return 'An account already exists for that email with a different sign-in method. Try signing in with your email and password.';
+    case 'auth/unauthorized-domain':  return 'Sign-in is not enabled for this web address.';
     case 'auth/invalid-email':        return 'That email address looks invalid.';
     case 'auth/missing-password':     return 'Please enter a password.';
     case 'auth/weak-password':        return 'Password should be at least 6 characters.';
-    case 'auth/email-already-in-use': return 'An account already exists for that email — try signing in.';
+    case 'auth/email-already-in-use': return 'An account already exists for that email. Try signing in.';
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':       return 'Email or password is incorrect.';
-    default:                          return 'Something went wrong. Please try again.';
+    default:                          return source === 'google'
+                                        ? 'Google sign-in did not work. Please try again.'
+                                        : 'Something went wrong. Please try again.';
   }
 }
 function initAuthModal() {
@@ -124,9 +159,30 @@ function initAuthModal() {
     if (toggle)    toggle.innerHTML = signup
       ? 'Already have an account? <a href="#" role="button">Sign in</a>'
       : 'New here? <a href="#" role="button">Create an account</a>';
+    // "Forgot password?" only makes sense when signing in to an existing account.
+    const forgot = document.getElementById('auth-forgot');
+    if (forgot) forgot.style.display = signup ? 'none' : '';
     _setAuthError('');
+    _setAuthInfo('');
   }
   applyMode();
+
+  const forgotLink = document.getElementById('auth-forgot');
+  if (forgotLink) forgotLink.addEventListener('click', async (e) => {
+    if (e.target.tagName !== 'A') return;
+    e.preventDefault();
+    _setAuthError('');
+    _setAuthInfo('');
+    const email = document.getElementById('auth-email').value.trim();
+    if (!email) { _setAuthError('Enter your email above, then tap "Forgot password?" again.'); return; }
+    try {
+      await window.sendPasswordReset(email);
+      // Same wording whether or not the address has an account.
+      _setAuthInfo('If an account exists for ' + email + ', a password reset link is on its way. Check your inbox and spam folder.');
+    } catch (err) {
+      _setAuthError(_friendlyAuthError(err && err.code));
+    }
+  });
 
   if (toggle) toggle.addEventListener('click', (e) => {
     if (e.target.tagName === 'A') { e.preventDefault(); _authMode = _authMode === 'signup' ? 'signin' : 'signup'; applyMode(); }
@@ -136,6 +192,7 @@ function initAuthModal() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     _setAuthError('');
+    _setAuthInfo('');
     const email = document.getElementById('auth-email').value.trim();
     const pw    = document.getElementById('auth-password').value;
     if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset._t = submitBtn.textContent; submitBtn.textContent = 'Please wait…'; }

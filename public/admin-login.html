@@ -338,10 +338,24 @@
         console.log('[Login] Cookie verification:', checkRes.status, checkRes.ok ? '✓' : '✗');
         window.location.href = 'admin.html';
       } else {
-        const data = await res.json();
+        let data = {};
+        try { data = await res.json(); } catch (e) { /* non-JSON error body */ }
         console.log('[Login] ✗ Error response:', data);
-        errorEl.textContent = data.error || "Login failed.";
         document.getElementById('admin-password').value = "";
+        if (res.status === 429) {
+          errorEl.textContent = data.error || "Too many attempts. Please wait a few minutes.";
+        } else if (data.needsCaptcha) {
+          // The server spends the captcha token on every attempt, so after a wrong
+          // password (or an expired token) the captcha has to be solved again.
+          captchaToken = null;
+          selectedIndices = [];
+          document.querySelectorAll('.tile').forEach(t => t.classList.remove('selected'));
+          document.getElementById('stage-password').classList.remove('active');
+          document.getElementById('stage-captcha').classList.add('active');
+          errorEl.textContent = (data.error || "Login failed.") + " Please complete the captcha again.";
+        } else {
+          errorEl.textContent = data.error || "Login failed.";
+        }
       }
     } catch (err) {
       console.error('[Login] Exception:', err);

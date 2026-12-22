@@ -1,0 +1,55 @@
+{
+  "_readme": [
+    "Candidate models for bakeoff.py. Add or remove entries freely.",
+    "provider 'ollama': a local model. Pull it first:  ollama pull <model>",
+    "provider 'openai': ANY OpenAI-compatible endpoint (OpenAI, Gemini's compatibility endpoint, Groq, LM Studio...).",
+    "  api_key_env is the NAME of an environment variable that holds the key. Never put a key in this file.",
+    "  A model whose key variable is not set is skipped, with a message.",
+    "There is deliberately no Anthropic provider here: the pipeline must not spend Anthropic tokens.",
+    "price_in / price_out are USD per 1M tokens, used only for the cost projection. null means 'not set, shows n/a'.",
+    "  I left hosted prices unset where sources disagreed. Copy the current numbers from the vendor's pricing page.",
+    "temperature: 0 by default. Some hosted reasoning models only accept their default: set it to null to omit it.",
+    "token_param: 'max_tokens' (default) or 'max_completion_tokens' (newer OpenAI models).",
+    "max_output_tokens: raise it for reasoning models, which spend part of the budget thinking.",
+    "num_ctx (ollama only): context window. 8192 matches the pipeline default."
+  ],
+  "models": [
+    {
+      "name": "local-3b",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "price_in": 0,
+      "price_out": 0
+    },
+    {
+      "name": "local-8b",
+      "provider": "ollama",
+      "model": "llama3.1:8b",
+      "price_in": 0,
+      "price_out": 0
+    },
+    {
+      "name": "gemini-flash",
+      "provider": "openai",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "model": "gemini-flash-latest",
+      "api_key_env": "GEMINI_API_KEY",
+      "json_mode": "schema",
+      "price_in": null,
+      "price_out": null
+    },
+    {
+      "name": "gpt-5-mini",
+      "provider": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-5-mini",
+      "api_key_env": "OPENAI_API_KEY",
+      "json_mode": "schema",
+      "temperature": null,
+      "token_param": "max_completion_tokens",
+      "max_output_tokens": 8000,
+      "price_in": 0.25,
+      "price_out": 2.0
+    }
+  ]
+}

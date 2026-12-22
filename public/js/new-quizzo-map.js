@@ -777,6 +777,10 @@ searchBar.addEventListener("input", () => {
         document.getElementById("edit-business-name").value = marker.businessName;
         document.getElementById("edit-address").value = marker.address;
         document.getElementById("edit-original-id").value = marker.mongoId || '';
+        // The name box is editable, so keep the bar's real name separately. Reading it from
+        // the box at submit time sent the NEW name as "the bar being edited", which the
+        // server could not find (2026-12-21).
+        document.getElementById("edit-original-name").value = marker.businessName;
 
         // Populate Weekday dropdown
         const weekdayDropdown = document.getElementById("edit-weekday");
@@ -822,6 +826,8 @@ searchBar.addEventListener("input", () => {
         document.getElementById("edit-host").value = marker.host || "";
 
         document.getElementById("edit-time").value = marker.time;
+
+        editSnapshot = readEditFields(); // what the bar looks like now, to detect what the user changes
 
         editFields.style.display = "block"; // Show the edit fields
         searchResults.innerHTML = ""; // Clear search results
@@ -1096,31 +1102,52 @@ document.getElementById("bar-search").addEventListener("input", (event) => {
 // Table is populated inside the main quizzo fetch above
 
 // ── Quizzo edit form submission ────────────────────────────────────────────
+// What the edit form held when the user picked the bar, so submit can send only real changes.
+let editSnapshot = null;
+function readEditFields() {
+  const val = (id) => { const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+  return {
+    name:    val("edit-business-name"),
+    address: val("edit-address"),
+    weekday: val("edit-weekday"),
+    time:    val("edit-time"),
+    prize1:  val("edit-first-prize"),
+    prize2:  val("edit-second-prize"),
+    host:    val("edit-host"),
+  };
+}
+
 const editBarForm = document.getElementById("edit-bar-form");
 editBarForm.addEventListener("submit", throttleSubmit(editBarForm, async function (event) {
     // Submission gating (SCOPE Phase 2): only authenticated users can contribute.
     if (typeof window.requireSignIn === "function" && !window.requireSignIn("Please sign in to suggest an edit.")) return;
 
     const originalId   = document.getElementById("edit-original-id").value;
-    const originalName = document.getElementById("edit-business-name").value;
+    // The bar's real name, saved when it was picked. The name box is editable, so reading
+    // it here sent the NEW name as "the bar being edited" and a rename could not be found.
+    const originalName = document.getElementById("edit-original-name").value
+      || document.getElementById("edit-business-name").value;
 
+    // Send only what the user actually changed (compared with the bar as it was when
+    // picked). It used to send every field, so approving a one-word fix rewrote the
+    // whole bar with whatever the form held.
+    const now = readEditFields();
+    const was = editSnapshot || {};
+    const changed = (key) => now[key] && now[key] !== was[key];
     const changes = {};
-    const newName    = document.getElementById("edit-business-name").value.trim();
-    const newAddress = document.getElementById("edit-address").value.trim();
-    const newWeekday = document.getElementById("edit-weekday").value;
-    const newTime    = document.getElementById("edit-time").value;
-    const newPrize1  = document.getElementById("edit-first-prize").value.trim();
-    const newPrize2  = document.getElementById("edit-second-prize").value.trim();
-    const newHost    = document.getElementById("edit-host").value.trim();
-    const notes      = document.getElementById("edit-notes") ? document.getElementById("edit-notes").value.trim() : "";
+    if (changed("name"))    changes.BUSINESS     = now.name.toUpperCase();
+    if (changed("address")) changes.Full_Address = now.address;
+    if (changed("weekday")) changes.WEEKDAY      = now.weekday;
+    if (changed("time"))    changes.TIME         = now.time;
+    if (changed("prize1"))  changes.PRIZE_1_TYPE = now.prize1.toUpperCase().replace(/ /g, '_');
+    if (changed("prize2"))  changes.PRIZE_2_TYPE = now.prize2.toUpperCase().replace(/ /g, '_');
+    if (changed("host"))    changes.HOST         = now.host.toUpperCase();
+    const notes = document.getElementById("edit-notes") ? document.getElementById("edit-notes").value.trim() : "";
 
-    if (newName)    changes.BUSINESS        = newName.toUpperCase();
-    if (newAddress) changes.Full_Address    = newAddress;
-    if (newWeekday) changes.WEEKDAY         = newWeekday;
-    if (newTime)    changes.TIME            = newTime;
-    if (newPrize1)  changes.PRIZE_1_TYPE    = newPrize1.toUpperCase().replace(/ /g, '_');
-    if (newPrize2)  changes.PRIZE_2_TYPE    = newPrize2.toUpperCase().replace(/ /g, '_');
-    if (newHost)    changes.HOST            = newHost.toUpperCase();
+    if (!Object.keys(changes).length && !notes) {
+      siteToast("You haven't changed anything yet. Edit a field or add a note, then submit.", "error");
+      return;
+    }
 
     try {
       await postSubmission(`${API_BASE}/submit-edit`, { originalBusiness: originalName, originalId, changes, notes });
@@ -1130,6 +1157,7 @@ editBarForm.addEventListener("submit", throttleSubmit(editBarForm, async functio
       return;
     }
     siteToast("Your edit has been submitted for review. Thanks!");
+    editSnapshot = null;
     document.getElementById("edit-bar-form").reset();
     document.getElementById("edit-fields").style.display = "none";
     bootstrap.Modal.getInstance(document.getElementById("editBarModal")).hide();

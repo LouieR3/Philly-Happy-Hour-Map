@@ -50,6 +50,7 @@ bars ──pass1──> happy_hours ──pass2──> happy_hour_items
 | `llm_extract.py` | The model prompt and JSON schema for deals. Receives only the scoped section. |
 | `drink_normalizer.py` | The stdlib type system for drink normalization (corpus + `difflib`; optional scikit-learn). |
 | `db.py` | Mongo connection (`mappy_hour`), reads `MONGODB_URI` from env or `../.env`. |
+| `bakeoff.py`, `bakeoff_models.json` | **Model bake-off.** Draw a fixed sample, label it by hand, run candidate models on identical inputs, score them. Read-only on Mongo. See the Bake-off section. |
 
 ### LLM backend (local by default — no Anthropic cost)
 `pass1_llm.py` calls whatever `llm_client.py` is pointed at. The default is a
@@ -100,6 +101,37 @@ python pass2_extract.py --stats                                      # coverage:
   leaves the old items alone and records `items_status: "error"`.
 - **Local model:** Ollama by default. Context is set with `OLLAMA_NUM_CTX` (default 8192); the stock
   Ollama window is small enough to silently drop the instructions from a long prompt.
+
+### Bake-off: which model should read happy hours (`bakeoff.py`)
+Picks the model with numbers instead of a hunch. Every candidate gets the **identical stored inputs**, the
+**production prompts** (`pass1_llm.py`, `llm_extract.py`) and the **production validator** (`hh_deals.py`), and is
+graded against answers you checked by hand. It never writes to Mongo (`sample` only reads).
+
+```powershell
+$env:PYTHONIOENCODING='utf-8'
+python bakeoff.py --self-test            # offline checks of the scoring math (stub models, temp folder)
+python bakeoff.py sample --fetch         # 1. draw ~50 bars across found/uncertain/no_happy_hour/error, freeze their pages. Needs MONGODB_URI (Railway value)
+python bakeoff.py label                  # 2. local page at http://127.0.0.1:8765 : check each bar against the real site
+python bakeoff.py run --dry-run          # 3. calls, tokens and cost per model. Calls nothing.
+python bakeoff.py run --models local-8b  # 4. real run (resumable: finished calls are cached; --refresh to redo)
+python bakeoff.py score                  # 5. reports/YYYY-MM-DD/bakeoff/summary.md, results.csv, diffs_<model>.md
+```
+
+- **Three jobs are scored:** *source* (does the bar have a happy hour, and which link: homepage + links in),
+  *windows* (days and hours from the page text), *deals* (item, price, type from the isolated section).
+- **Headline number is strict deal F1:** a deal counts only if its name, type AND price are right. A wrong price
+  is worse than a missing deal for a search-by-price product, so loose F1 is shown but not the headline.
+- **Also answers "how many bars really have one?"** The summary's ceiling table estimates it per database group
+  from your labels (with a 95% range). Labeling bars in `no_happy_hour` is what tightens it.
+- **Fair by construction:** a bar whose captured page never showed the happy hour (untick "text shows it") is left
+  out of reading scores, since that is a fetch problem, not a model problem. Unchecked labels count for nothing.
+  The DB prefill in the labeler was written by the current model, so verify every line instead of accepting it.
+- **Models live in `bakeoff_models.json`:** local Ollama models and any OpenAI-compatible endpoint (Gemini,
+  OpenAI, Groq...). It holds the *names* of key env vars (`GEMINI_API_KEY`, `OPENAI_API_KEY`), never keys. A model
+  with no key or no pulled weights is skipped with the reason. There is deliberately no Anthropic option. Hosted
+  prices are `null` where I could not confirm them: fill in `price_in`/`price_out` (USD per 1M tokens) from the vendor.
+- **Cost control:** `run --dry-run` first. Hosted runs cost real money; a re-run costs nothing because calls are cached.
+- **Files:** `bakeoff/gold.jsonl` (your labels, commit it) and the git-ignored `sample.jsonl`, `cache/`, `runs/`.
 
 ## Mongo collections written
 
