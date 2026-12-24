@@ -184,7 +184,7 @@
   }
 
   const themeRow = () => `<label class="check"><input type="checkbox" data-theme-toggle ${document.body.dataset.theme === 'elline' ? 'checked' : ''}> Daylight colors</label>`;
-  const links = '<p class="soft"><a href="index.html">Classic site</a> &nbsp; <a href="draw.html">Draw Philly</a> &nbsp; <a href="softball.html">Softball</a></p>';
+  const links = '<p class="soft"><a href="index.html">Classic site</a> &nbsp; <a href="draw.html">Draw Philly</a> &nbsp; <a href="softball.html">Softball</a> &nbsp; <a href="bki.html">BKI</a></p>';
 
   function youTab() {
     if (!S.user || !S.me) {

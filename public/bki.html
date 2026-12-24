@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101812">
+  <title>BKI Challenge | Brendan Kain Invitational</title>
+  <link rel="icon" href="assets/img/bki-logo.png">
+  <link rel="stylesheet" href="css/bki.css">
+</head>
+<body>
+  <nav class="mh-topbar" aria-label="Mappy Hour"><a href="index.html">&larr;&nbsp; Mappy Hour</a></nav>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/img/bki-logo.png" alt="BKI Brendan Kain Invitational crest" class="brand-logo">
+      <div><div class="eyebrow">Super Smash Bros. Ultimate</div><h1>Brendan Kain Invitational</h1><p>The BKI lives on.</p></div>
+    </div>
+    <div class="header-right"><span class="live-dot"></span><span id="headerStatus">Tournament desk</span></div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <button class="nav-btn active" data-tab="tournament"><span>⚔</span> Tournament</button>
+      <button class="nav-btn" data-tab="history"><span>▤</span> History</button>
+      <button class="nav-btn" data-tab="leaderboard"><span>♜</span> All-time leaderboard</button>
+      <button class="nav-btn" data-tab="settings"><span>⚙</span> Settings</button>
+      <div class="sidebar-bottom"><span class="mini-crest">BKI</span><small>A Louie & Ava production</small></div>
+    </aside>
+
+    <main>
+      <section id="tab-tournament" class="tab-panel active">
+        <div class="page-heading"><div><div class="eyebrow">The main event</div><h2 id="eventTitle">BKI Smash Challenge</h2><p class="muted">Double-elimination Swiss · Two losses and you're out</p></div><span class="status-pill" id="tournamentStatus">Ready to start</span></div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span>Players active</span><strong id="activeCount">10</strong></article>
+          <article class="stat-card"><span>Round</span><strong id="roundNumber">—</strong></article>
+          <article class="stat-card"><span>Matches logged</span><strong id="matchesPlayed">0</strong></article>
+          <article class="stat-card"><span>Current leader</span><strong id="leader">—</strong></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel roster-panel">
+            <div class="panel-head"><div><div class="eyebrow">Entrants</div><h3>Player roster</h3></div><button class="button button-quiet" id="addPlayerBtn">＋ Add player</button></div>
+            <p class="helper">Drag <span aria-hidden="true">⠿</span> to change the seeding. The numbers update themselves and changes save automatically.</p>
+            <div id="rosterList" class="roster-list"></div>
+            <div class="roster-actions"><button class="text-button" id="restoreRosterBtn">Restore original seeds</button></div>
+          </section>
+
+          <section class="panel standings-panel">
+            <div class="panel-head"><div><div class="eyebrow">Live results</div><h3>Standings</h3></div><span class="tiny-pill">Live</span></div>
+            <div class="table-wrap"><table><thead><tr><th>#</th><th>Player</th><th>W–L</th><th>Status</th></tr></thead><tbody id="standingsBody"></tbody></table></div>
+            <p class="helper">Tiebreak order: wins, losses, opponent wins, then seed.</p>
+          </section>
+        </div>
+
+        <section class="panel rounds-panel">
+          <div class="panel-head"><div><div class="eyebrow">Pairings & match desk</div><h3 id="roundHeading">Round 1</h3></div><div class="head-actions"><span class="tiny-pill" id="roundProgress">Not started</span><button class="button button-primary" id="generateRoundBtn">Generate round 1</button></div></div>
+          <div id="roundIntro" class="helper"></div>
+          <div id="matchList" class="match-list empty-state">Generate the opening round when the roster is ready.</div>
+          <div class="round-footer"><button class="button button-secondary" id="finishTournamentBtn">Finish & save tournament</button><span class="helper">Finishing archives the standings and today's date in History.</span></div>
+        </section>
+      </section>
+
+      <section id="tab-history" class="tab-panel">
+        <div class="page-heading"><div><div class="eyebrow">The record book</div><h2>Tournament history</h2><p class="muted">From the original BKI to the prize pot era and beyond.</p></div><span class="status-pill">Archive</span></div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section id="tab-leaderboard" class="tab-panel">
+        <div class="page-heading"><div><div class="eyebrow">Legacy</div><h2>All-time leaderboard</h2><p class="muted">Placements across archived and completed BKI events.</p></div></div>
+        <section class="panel"><div class="table-wrap"><table><thead><tr><th>#</th><th>Player</th><th>Titles</th><th>Podiums</th><th>Events</th></tr></thead><tbody id="leaderboardBody"></tbody></table></div><p class="helper">Historical placements are counted as recorded in the archive. Future completed tournaments are added automatically.</p></section>
+      </section>
+
+      <section id="tab-settings" class="tab-panel">
+        <div class="page-heading"><div><div class="eyebrow">Tournament controls</div><h2>Settings & data</h2><p class="muted">Configure the current BKI event and manage backups.</p></div></div>
+        <section class="panel settings-panel">
+          <label>Event name<input id="eventNameInput" type="text" value="BKI Smash Challenge"></label>
+          <label>Match format<select id="matchFormat"><option value="bo1">Best of 1 (all rounds)</option><option value="bo3">Best of 3 (all rounds)</option><option value="early-bo1">Best of 1, then Best of 3 for final 4 active players</option></select></label>
+          <label>Game rules<input type="text" value="3 stocks · 6 minutes · Smash Ultimate" readonly></label>
+          <div class="settings-actions"><button class="button button-primary" id="saveSettingsBtn">Save settings</button><button class="button button-secondary" id="exportBtn">Export backup (.json)</button><label class="button button-secondary file-button">Import backup<input type="file" id="importInput" accept="application/json"></label></div>
+          <div class="callout"><strong>How this format works</strong><p>Players are paired in record groups where possible. A loss moves a player to the one-loss pool; a second loss eliminates them. Odd player counts receive a bye, avoiding repeat byes where possible. This is a two-loss Swiss-style format, not a conventional fixed double-elimination bracket tree.</p></div>
+          <div class="settings-actions"><button class="button button-danger" id="newEventBtn">Start a new event (keep history)</button><button class="text-button" id="clearLocalBtn">Clear saved data from this browser</button></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <footer><span class="mini-crest">BKI</span> Brendan Kain Invitational <span class="footer-sep">•</span> Good games. Great company.</footer>
+
+  <dialog id="playerDialog" class="modal">
+    <form method="dialog" id="playerForm">
+      <div class="modal-head"><div><div class="eyebrow">New entrant</div><h3>Add a player</h3></div><button type="button" class="icon-button" data-close aria-label="Close">×</button></div>
+      <label>Player name<input id="newPlayerName" type="text" placeholder="Enter player name" required></label>
+      <p class="helper">New players join as the last seed. Drag them up the list to change that.</p>
+      <div class="modal-actions"><button type="button" class="button button-secondary" data-close>Cancel</button><button class="button button-primary" id="confirmAddPlayer">Add player</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirmDialog" class="modal"><form method="dialog"><div class="modal-head"><h3 id="confirmTitle">Confirm</h3></div><p id="confirmText" class="helper"></p><div class="modal-actions"><button type="button" class="button button-secondary" data-close>Cancel</button><button type="button" class="button button-primary" id="confirmAction">Confirm</button></div></form></dialog>
+  <script src="js/bki.js"></script>
+</body>
+</html>
