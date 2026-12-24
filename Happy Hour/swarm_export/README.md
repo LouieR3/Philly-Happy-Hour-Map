@@ -1,96 +1,171 @@
-# Mega swarm export (2026-12-23)
+# Mega swarm export: run order for the main computer
 
-Everything needed to continue the Ollama part of the swarm on another computer.
-Nothing here writes to Mongo or calls a hosted model. The model is local Ollama.
+Updated 2026-12-24. Steps 1 to 5 write nothing to Mongo and call no hosted model.
 
 At its core: **Ollama does not learn between runs. What moves is the files around it** (prompt, rules,
-cached answers, drafts, scripts). The other machine reads the same bars with the same prompt, so the cache
-carries over, and a different or bigger model simply re-reads them and gets scored the same way.
+cached answers, your corrections). A bigger model simply re-reads the same bars and is scored the same way.
+
+All commands are PowerShell, run from the repo's `Happy Hour` folder.
+
+## 1. One-time setup
+
+Pull the repo. Copy these two files over by hand from the laptop's `Happy Hour/bakeoff/` (git ignores them,
+and re-drawing the sample would break the link to your labels):
+
+- `sample.jsonl`
+- `sample_meta.json`
+
+Install Ollama from https://ollama.com, then:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+```powershell
+ollama pull llama3.1:8b
+```
+
+See what the graphics card can hold, then pull one bigger model. Rough guide by card memory:
+8 GB stays at 7B or 8B, 12 to 16 GB fits 14B, 24 GB fits about 32B.
+
+```powershell
+nvidia-smi
+```
+
+```powershell
+ollama pull qwen2.5:14b
+```
+
+## 2. Check the setup (every new PowerShell window)
+
+```powershell
+$env:PYTHONIOENCODING='utf-8'; $env:OLLAMA_TIMEOUT='1500'; $hh=(Get-Location).Path
+```
+
+```powershell
+python pass2_extract.py --self-test
+```
+
+```powershell
+python pass1_llm.py --check-llm
+```
+
+## 3. Choose the model on your corrected deals
+
+This is the quickest real comparison: 9 corrected bars, 88 deals. Run the current model first to get the
+number to beat on this machine.
+
+```powershell
+$env:OLLAMA_MODEL='llama3.1:8b'; python swarm_export\p2_eval2.py $hh "$hh\swarm_export" live
+```
+
+```powershell
+$env:OLLAMA_MODEL='qwen2.5:14b'; python swarm_export\p2_eval2.py $hh "$hh\swarm_export" live
+```
+
+Read the `live+refine` row. Precision is how much of what it listed is right, recall is how much of the
+menu it found.
+
+## 4. Bake-off (also scores finding the link and reading days and hours)
+
+`bakeoff.py score` counts only bars saved with "I checked this against the real site". That is 3 today,
+too few to decide anything. Grade more first, aiming for 15 to 20 across several kinds of page:
+
+```powershell
+python review.py
+```
+
+Then add the bigger model to `bakeoff_models.json`:
+
+```json
+{ "name": "local-big", "provider": "ollama", "model": "qwen2.5:14b", "price_in": 0, "price_out": 0 }
+```
+
+```powershell
+python bakeoff.py run --models "local-8b,local-big" --dry-run
+```
+
+```powershell
+python bakeoff.py run --models "local-8b,local-big"
+```
+
+```powershell
+python bakeoff.py score
+```
+
+The report is `reports/<date>/bakeoff/summary.md`.
+
+## 5. Run the winner over all 90 swarm bars
+
+The `llama3.1:8b` pass is already done (87 of 90), so there is nothing to resume for it. Use a new tag per
+model so nothing is overwritten.
+
+```powershell
+$env:OLLAMA_MODEL='qwen2.5:14b'; python swarm_export\p2_student.py $hh "$hh\swarm_export" --tag p3.0-big
+```
+
+```powershell
+python swarm_export\p2_compare.py $hh "$hh\swarm_export" p3.0-big
+```
+
+```powershell
+python swarm_export\p2_packs.py $hh "$hh\swarm_export" --student p3.0-big
+```
+
+```powershell
+python review.py --data-dir bakeoff_swarm_rittenhouse --port 8771
+```
+
+## 6. Production (writes to the live database)
+
+Only after a model has won. Needs the current `MONGODB_URI` from Railway (the one in `.env` is stale).
+Type it at the prompt so it stays out of files and command history:
+
+```powershell
+$env:MONGODB_URI = Read-Host 'Mongo URI'
+```
+
+Pass 1 finds the link and times and needs the browser once: `python -m playwright install chromium`.
+Do one neighborhood, dry run first, read the output, and only then run the same command without
+`--dry-run`. Pass 1 goes before pass 2.
+
+```powershell
+python pass1_llm.py --neighborhood Rittenhouse --dry-run
+```
+
+```powershell
+python pass2_extract.py --neighborhood Rittenhouse --dry-run
+```
+
+Keep `OLLAMA_MODEL` set to the winner in that window, or change `DEFAULT_OLLAMA_MODEL` in `llm_client.py`.
+
+## Rules that still apply
+
+- Never run `pass1_llm.py` or `pass2_extract.py` without `--dry-run` until you have read a dry run.
+- No `LLM_PROVIDER=anthropic`. Local Ollama only.
+- A different machine can give slightly different wording from the same model. Compare numbers, not exact text.
+- When you finish grading, commit `bakeoff/review.jsonl`, `gold.jsonl` and `lessons.md`.
+- Don't run `review.py` and `bakeoff.py label` at the same time: both write `gold.jsonl`.
 
 ## What is in this folder
 
 | Path | What |
 |---|---|
-| `swarm/` | `inputs.jsonl` (one row per bar: stored page text, section, existing items), `teacher_merged.json` (Claude drafts A, B and the 64 audited bars), `student_p3.0.json` (Ollama results so far), `compare_*` files if the compare was run |
-| `p2cache/` | Raw Ollama answers, one file per bar. Key = prompt version + model + text, so identical runs are instant |
+| `swarm/` | `inputs.jsonl` (one row per bar: stored page text, section, existing items), `teacher_merged.json` (Claude drafts A, B and the 64 audited bars), `student_p3.0.json` (llama3.1:8b results), `compare_*` |
+| `p2cache/` | Raw model answers, one file per bar, so identical runs are instant |
 | `p2_student.py` | The Ollama pass. Resumes: finished bars are skipped |
-| `p2_compare.py` | Teacher vs Ollama, groups the differences into failure patterns |
+| `p2_compare.py` | Teacher vs Ollama, grouped into failure patterns |
 | `p2_packs.py`, `p2_pack.py` | Build the review packs that open in `review.py` |
-| `p2_eval.py`, `p2_eval2.py` | Score a prompt on your corrected bars (`bakeoff/review.jsonl`). Look for `llm_extract_v*.py` here |
-| `p2_prepare.py`, `p2_chunks.py`, `p2_merge.py` | Rebuild inputs, split work for the teacher agents, merge their answers. Only needed to start over |
-| `llm_extract_v1..v5.py` | The prompt versions that were scored (`v2_live_backup` is the 2.0 prompt, `v5` became the live 3.0) |
+| `p2_eval2.py` | Scores a prompt and model on your corrected bars (`p2_eval.py` is the older version) |
+| `p2_prepare.py`, `p2_chunks.py`, `p2_merge.py` | Rebuild inputs and teacher answers. Only needed to start over (`p2_prepare.py` reads Mongo once) |
+| `llm_extract_v1..v5.py` | Scored prompt versions (`v2_live_backup` is 2.0, `v5` became the live 3.0) |
 
-The live prompt is `llm_extract.py` in `Happy Hour/` (PROMPT_VERSION 3.0). It is a normal repo file.
+The live prompt is `../llm_extract.py` (PROMPT_VERSION 3.0).
 
-**State at export:** the student pass finished: 87 of 90 bars answered and 3 failed (White Dog Cafe twice and
-MilkBoy: the answer was cut off at the output limit, so re-running without a fix will fail again). The two Urban
-Village bars are not in the run (the section finder was fixed after it started). `fetch_probe/` holds the
-evidence behind `../FETCHER_DESIGN.md`.
+## Known gaps (none block the runs above)
 
-## What else the other machine needs
-
-These are in the repo folder but **not committed**, so get them there with a commit and pull, or OneDrive sync:
-the edited `hh_deals.py`, `hh_section.py`, `llm_client.py`, `llm_extract.py`, `pass2_extract.py`, `bakeoff.py`,
-plus `hh_knowledge.md`, `review.py`, `examples_pass*.jsonl`, and the `bakeoff/` folder (your corrected bars).
-Check with `git status` on the other machine: if `hh_deals.py` is not shown as up to date with this one,
-the results will not match.
-
-## On the other machine: where to run what
-
-Open a PowerShell terminal (VS Code's terminal is fine). **`ollama pull` works from any folder.** Every
-`python` command below runs from the `Happy Hour` folder of the repo, so `cd` there first.
-
-1. Install Ollama from https://ollama.com and make sure it is running (the tray icon, or `ollama serve`).
-2. Pull the model, from any folder:
-
-   ```powershell
-   ollama pull llama3.1:8b
-   ```
-
-3. Install the Python packages once, from `Happy Hour`:
-
-   ```powershell
-   python -m pip install requests beautifulsoup4 PyMuPDF pymongo
-   ```
-
-4. Check the model answers (from `Happy Hour`):
-
-   ```powershell
-   $env:PYTHONIOENCODING='utf-8'
-   python pass1_llm.py --check-llm
-   ```
-
-5. Continue the student pass. It skips the bars already done and re-uses the cache:
-
-   ```powershell
-   $hh = (Get-Location).Path
-   $env:OLLAMA_TIMEOUT = '1500'
-   python "$hh\swarm_export\p2_student.py" $hh "$hh\swarm_export" --tag p3.0
-   ```
-
-6. When it finishes, compare and rebuild the review packs:
-
-   ```powershell
-   python "$hh\swarm_export\p2_compare.py" $hh "$hh\swarm_export" p3.0
-   python "$hh\swarm_export\p2_packs.py" $hh "$hh\swarm_export" --student p3.0
-   ```
-
-7. To try a stronger model on the same bars, set the model and use a NEW tag so nothing is overwritten.
-   The cache key includes the model name, so every bar is read again by the new model:
-
-   ```powershell
-   $env:OLLAMA_MODEL = 'the-model-name-you-pulled'
-   python "$hh\swarm_export\p2_student.py" $hh "$hh\swarm_export" --tag p3.0-bigger
-   python "$hh\swarm_export\p2_compare.py" $hh "$hh\swarm_export" p3.0-bigger
-   ```
-
-   Then run `p2_eval2.py` against your corrected bars to see whether it beats `llama3.1:8b`
-   (precision 69, recall 82 on the six bars that hold their deals).
-
-## Rules that still apply
-
-- Read-only on Mongo. `p2_prepare.py` reads it once to build `inputs.jsonl`; you do not need it to continue.
-  The `.env` `MONGODB_URI` is stale, so the real value comes from Railway if you ever do re-run it.
-- Never run `pass2_extract.py` without `--dry-run`, and not without Louie's yes.
-- No `LLM_PROVIDER=anthropic`. Local Ollama only.
-- A different machine can give slightly different wording from the same model. Compare numbers, not exact text.
+- 3 bars fail on `llama3.1:8b` (White Dog Cafe twice, MilkBoy): the answer is cut off at the output limit.
+- Most bars with no deals were never fetched (menu behind a click or image). `../FETCHER_DESIGN.md`
+  is designed, not built. This is the biggest gain left, more than a bigger model.
+- Open decisions for you: `../hh_knowledge.md` sections 6 and 8.5.
+- The two Urban Village bars are not in the swarm run.

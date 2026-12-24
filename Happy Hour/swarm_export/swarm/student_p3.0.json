@@ -13,7 +13,7 @@
     "price": null,
     "amount": 1.0,
     "category": "beer",
-    "normalized_item": "All Draft And Bottled Beer",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -427,7 +427,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Lychee Cosmo",
+    "normalized_item": "Cosmopolitan",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -437,7 +437,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Fish House Punch",
+    "normalized_item": "Punch",
     "needs_review": false,
     "review_reason": ""
    },
@@ -447,7 +447,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "UFO White",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "category_disagrees_with_normalizer"
    },
@@ -457,7 +457,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Oxbow Farmhouse",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -487,7 +487,7 @@
     "price": 7.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Brut",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -497,7 +497,7 @@
     "price": 7.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Brut Rosé",
+    "normalized_item": "Rose",
     "needs_review": false,
     "review_reason": ""
    },
@@ -721,7 +721,7 @@
     "price": 15.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Make",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -801,7 +801,7 @@
     "price": 11.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Cocktail Del Dia",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -811,7 +811,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Select Beer",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    }
@@ -1048,7 +1048,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Aperol Spritz",
+    "normalized_item": "Spritz",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1078,7 +1078,7 @@
     "price": 7.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "White",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1302,7 +1302,7 @@
     "price": null,
     "amount": 10.0,
     "category": "spirit",
-    "normalized_item": "Walnut Street Theatre & Lantern Theatre Subscribers",
+    "normalized_item": "Spirit",
     "needs_review": false,
     "review_reason": ""
    }
@@ -1406,7 +1406,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Miller Lite",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -1446,7 +1446,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Aperol Spritz",
+    "normalized_item": "Spritz",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1456,7 +1456,7 @@
     "price": 9.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Gin Fizz",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1466,7 +1466,7 @@
     "price": 10.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Forza Azzurri…",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    }
@@ -1690,7 +1690,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Light Lager",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -1700,7 +1700,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Samuel Adams Seasonal Beers",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1710,7 +1710,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Coors Light",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1720,7 +1720,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Angry Orchard",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1730,7 +1730,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Yuengling",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1740,7 +1740,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Blue Moon",
+    "normalized_item": "Wheat Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1760,7 +1760,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Hazy IPA",
+    "normalized_item": "IPA",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1790,7 +1790,7 @@
     "price": 5.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Sparkling Wine",
+    "normalized_item": "Sparkling",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1800,7 +1800,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Strawberry Daquiri",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1820,7 +1820,7 @@
     "price": 6.0,
     "amount": null,
     "category": "spirit",
-    "normalized_item": "Whiskey Ginger",
+    "normalized_item": "Whiskey",
     "needs_review": false,
     "review_reason": ""
    },
@@ -1840,7 +1840,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Wheat",
+    "normalized_item": "Wheat Beer",
     "needs_review": false,
     "review_reason": ""
    }
@@ -2344,7 +2344,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Cocktails",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -2364,7 +2364,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Rye And Sugar And Angostura",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -2384,7 +2384,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Moscow Mule",
+    "normalized_item": "Mule",
     "needs_review": false,
     "review_reason": ""
    },
@@ -2394,7 +2394,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Vodka And Ginger Beer And Lime",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -2404,7 +2404,7 @@
     "price": 6.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Rosé",
+    "normalized_item": "Rose",
     "needs_review": false,
     "review_reason": ""
    },
@@ -2424,7 +2424,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Vanilla Vodka And Cold Brew And Coffee Liqueur",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -2444,7 +2444,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Blanco Tequila And Triple Sec And Lime",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -2454,7 +2454,7 @@
     "price": null,
     "amount": 3.0,
     "category": "beer",
-    "normalized_item": "Drafts",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    }
@@ -2858,7 +2858,7 @@
     "price": 7.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "House Red",
+    "normalized_item": "Red",
     "needs_review": false,
     "review_reason": ""
    },
@@ -2878,7 +2878,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Spring Mule",
+    "normalized_item": "Mule",
     "needs_review": false,
     "review_reason": ""
    },
@@ -2898,7 +2898,7 @@
     "price": 10.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Cocktail Pouch Of The Day",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    }
@@ -3073,7 +3073,7 @@
     "price": 7.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Bitburger Pilsner",
+    "normalized_item": "Pilsner",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -3083,7 +3083,7 @@
     "price": 7.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Lager",
+    "normalized_item": "Dark Lager",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -3366,7 +3366,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Titos Cocktail",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -3386,7 +3386,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Draft",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -3580,7 +3580,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Well Lemonades",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -3892,7 +3892,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Cocktails",
+    "normalized_item": "Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -3912,7 +3912,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Midtown Mule",
+    "normalized_item": "Mule",
     "needs_review": false,
     "review_reason": ""
    },
@@ -3922,7 +3922,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Aperol Spritz",
+    "normalized_item": "Spritz",
     "needs_review": false,
     "review_reason": ""
    },
@@ -3952,7 +3952,7 @@
     "price": 7.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "White",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -4206,7 +4206,7 @@
     "price": 4.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Select Beers",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -4216,7 +4216,7 @@
     "price": 6.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Wines",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -4400,7 +4400,7 @@
     "price": 13.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Blame It On Mexico",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -4440,7 +4440,7 @@
     "price": 13.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Alchemy G&T",
+    "normalized_item": "Gin & Tonic",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -4470,7 +4470,7 @@
     "price": 13.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Beast of Bourbon",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -4480,7 +4480,7 @@
     "price": 15.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Bottled Craft Beer & Seltzers",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -4823,7 +4823,7 @@
     "price": 10.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Mango #5",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -4853,7 +4853,7 @@
     "price": 9.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Grati Chianti",
+    "normalized_item": "Chianti",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -4863,7 +4863,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Peroni Draft",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading"
    }
@@ -4997,7 +4997,7 @@
     "price": 3.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Beers",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -5017,7 +5017,7 @@
     "price": 3.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Beers",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -5226,7 +5226,7 @@
     "price": 4.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Tecate Cans",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -5236,7 +5236,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Modelo Especial Draft",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -5452,7 +5452,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Select Beer",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -5462,7 +5462,7 @@
     "price": 7.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "House Wine",
+    "normalized_item": "Wine",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -5548,7 +5548,7 @@
     "price": 6.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Vino Bianco",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -5558,7 +5558,7 @@
     "price": 6.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Vino Rosso",
+    "normalized_item": "Wine",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -5568,7 +5568,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Cocktails",
+    "normalized_item": "Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -5578,7 +5578,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Lend Lease",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -5588,7 +5588,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Vodka, pomegranate, soda",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -5598,7 +5598,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Limonata",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -5608,7 +5608,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Vodka, limoncello, basil",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -5618,7 +5618,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Hotel Nacional",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -5628,7 +5628,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Rum, pineapple, apricot",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -5648,7 +5648,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Rotating",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -5658,7 +5658,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Draft",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -5992,7 +5992,7 @@
     "price": 9.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Grandma’s Lychee",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -6002,7 +6002,7 @@
     "price": 9.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Grandma’s Old Fashion",
+    "normalized_item": "Old Fashioned",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -6022,7 +6022,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Singha",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -6032,7 +6032,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Heineken",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -6320,7 +6320,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Cocktails",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -6360,7 +6360,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Mocktails",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -6844,7 +6844,7 @@
     "price": null,
     "amount": 1.0,
     "category": "beer",
-    "normalized_item": "Draft",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -6854,7 +6854,7 @@
     "price": null,
     "amount": 5.0,
     "category": "beer",
-    "normalized_item": "Draft",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -7300,7 +7300,7 @@
     "price": 7.0,
     "amount": null,
     "category": "spirit",
-    "normalized_item": "Cazadores Tequila Shot",
+    "normalized_item": "Shot",
     "needs_review": false,
     "review_reason": ""
    },
@@ -7310,7 +7310,7 @@
     "price": 20.26,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Margaritas",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    }
@@ -7419,7 +7419,7 @@
     "price": null,
     "amount": 1.0,
     "category": "beer",
-    "normalized_item": "Draft Beer",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -7429,7 +7429,7 @@
     "price": null,
     "amount": 2.0,
     "category": "wine",
-    "normalized_item": "all Wine",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    }
@@ -7483,7 +7483,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Rocks",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -7493,7 +7493,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Salt",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -7503,7 +7503,7 @@
     "price": 9.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Bartender’s Choice",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -7523,7 +7523,7 @@
     "price": 7.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Hibiscus",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -7533,7 +7533,7 @@
     "price": 7.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Fresh Fruit",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -7543,7 +7543,7 @@
     "price": 5.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Victoria",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -8299,7 +8299,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Beers",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "price_from_heading,whole_page_scope"
    },
@@ -8309,7 +8309,7 @@
     "price": 10.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Wines By the Glass",
+    "normalized_item": "Wine",
     "needs_review": true,
     "review_reason": "price_from_heading,whole_page_scope"
    },
@@ -8319,7 +8319,7 @@
     "price": 10.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Signature Cocktails",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading,whole_page_scope"
    }
@@ -8453,7 +8453,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Moscow Mule",
+    "normalized_item": "Mule",
     "needs_review": false,
     "review_reason": ""
    },
@@ -8483,7 +8483,7 @@
     "price": null,
     "amount": 1.0,
     "category": "beer",
-    "normalized_item": "Drafts",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -8493,7 +8493,7 @@
     "price": null,
     "amount": 1.0,
     "category": "beer",
-    "normalized_item": "Lloyd Citywide",
+    "normalized_item": "Beer & Shot",
     "needs_review": false,
     "review_reason": ""
    }
@@ -8924,7 +8924,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "2SP Beers",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -8964,7 +8964,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "All Craft Beers",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    }
@@ -9038,7 +9038,7 @@
     "price": 5.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Draft Cocktail",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -9048,7 +9048,7 @@
     "price": null,
     "amount": 50.0,
     "category": "beer",
-    "normalized_item": "Drafts",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -9058,7 +9058,7 @@
     "price": null,
     "amount": 2.0,
     "category": "cocktail",
-    "normalized_item": "Specialty Cocktails",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -9068,7 +9068,7 @@
     "price": null,
     "amount": 2.0,
     "category": "wine",
-    "normalized_item": "Wines By The Glass",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -9118,7 +9118,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Select Draft",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -10130,7 +10130,7 @@
     "price": 9.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Lo-Life",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -10140,7 +10140,7 @@
     "price": 9.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Bianco Spritz",
+    "normalized_item": "Spritz",
     "needs_review": false,
     "review_reason": ""
    },
@@ -11162,7 +11162,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Slushie",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -11172,7 +11172,7 @@
     "price": 3.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Domestic Draft",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "price_from_heading"
    }
@@ -11236,7 +11236,7 @@
     "price": 4.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Select Drafts",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "whole_page_scope"
    },
@@ -11246,7 +11246,7 @@
     "price": 8.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "House Wine Red",
+    "normalized_item": "Red",
     "needs_review": true,
     "review_reason": "whole_page_scope"
    },
@@ -11266,7 +11266,7 @@
     "price": 10.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Select Signature Cocktails",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "whole_page_scope"
    }
@@ -11330,7 +11330,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Negra Modelo",
+    "normalized_item": "Dark Lager",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -11340,7 +11340,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Pacifico",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -11350,7 +11350,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Modelo Especial",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -11370,7 +11370,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Pils",
+    "normalized_item": "Pilsner",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -11941,7 +11941,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Cocktails",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -11951,7 +11951,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Hornitos Tequila",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -11971,7 +11971,7 @@
     "price": 7.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Kim Crawford",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12090,7 +12090,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Drafts",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12100,7 +12100,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Margaritas",
+    "normalized_item": "Margarita",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12110,7 +12110,7 @@
     "price": null,
     "amount": 10.0,
     "category": "cocktail",
-    "normalized_item": "Margaritas",
+    "normalized_item": "Margarita",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12244,7 +12244,7 @@
     "price": null,
     "amount": 2.0,
     "category": "beer",
-    "normalized_item": "All Beer",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12254,7 +12254,7 @@
     "price": null,
     "amount": 2.0,
     "category": "wine",
-    "normalized_item": "All Wine",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12264,7 +12264,7 @@
     "price": null,
     "amount": 2.0,
     "category": "cocktail",
-    "normalized_item": "All Signature Cocktails",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12304,7 +12304,7 @@
     "price": 3.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Green Tea Shots",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12324,7 +12324,7 @@
     "price": 5.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Broad Street Tea",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12334,7 +12334,7 @@
     "price": 6.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "House Wine",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12344,7 +12344,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "City Wide",
+    "normalized_item": "Beer & Shot",
     "needs_review": false,
     "review_reason": ""
    },
@@ -12575,7 +12575,7 @@
     "price": 12.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Palermo Old Fashion",
+    "normalized_item": "Old Fashioned",
     "needs_review": true,
     "review_reason": "price_from_heading,scope_capped"
    },
@@ -12585,7 +12585,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Allagash White",
+    "normalized_item": "Wheat Beer",
     "needs_review": true,
     "review_reason": "category_disagrees_with_normalizer,price_from_heading,scope_capped"
    },
@@ -12595,7 +12595,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Amstel Light",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading,scope_capped"
    },
@@ -12615,7 +12615,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Heineken",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading,scope_capped"
    },
@@ -12625,7 +12625,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Pacifica",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading,scope_capped"
    },
@@ -12635,7 +12635,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Peroni",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading,scope_capped"
    },
@@ -12665,7 +12665,7 @@
     "price": 9.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Rosé",
+    "normalized_item": "Rose",
     "needs_review": true,
     "review_reason": "price_from_heading,scope_capped"
    },
@@ -13202,7 +13202,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Happy Hour Beer",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -13569,7 +13569,7 @@
     "price": 5.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Purple Rain",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -13589,7 +13589,7 @@
     "price": 6.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Wines",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -13599,7 +13599,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Select Draft Beer",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    }
@@ -13723,7 +13723,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "City Wide Special",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -13763,7 +13763,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Cerveza",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -13773,7 +13773,7 @@
     "price": 8.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "House Vino",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    }
@@ -13867,7 +13867,7 @@
     "price": null,
     "amount": 1.0,
     "category": "beer",
-    "normalized_item": "Drafts",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    }
@@ -14195,7 +14195,7 @@
     "price": null,
     "amount": 2.0,
     "category": "cocktail",
-    "normalized_item": "Cocktail Menu Cocktails And/Or Wine",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -14205,7 +14205,7 @@
     "price": null,
     "amount": 1.0,
     "category": "beer",
-    "normalized_item": "All Drafts",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    }
@@ -14735,7 +14735,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Coors Light",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -14745,7 +14745,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Budwieser",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -14755,7 +14755,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Bud Light",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -14765,7 +14765,7 @@
     "price": 4.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Mimosas",
+    "normalized_item": "Mimosa",
     "needs_review": false,
     "review_reason": ""
    },
@@ -14775,7 +14775,7 @@
     "price": 5.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Bloodys",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -14785,7 +14785,7 @@
     "price": 25.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Mimosa Carafes",
+    "normalized_item": "Mimosa",
     "needs_review": false,
     "review_reason": ""
    },
@@ -14795,7 +14795,7 @@
     "price": 5.5,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Miller Lite",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -14805,7 +14805,7 @@
     "price": 4.0,
     "amount": null,
     "category": "spirit",
-    "normalized_item": "Jello Shots",
+    "normalized_item": "Shot",
     "needs_review": false,
     "review_reason": ""
    },
@@ -14815,7 +14815,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Bud Light Drafts",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -14825,7 +14825,7 @@
     "price": 6.0,
     "amount": null,
     "category": "spirit",
-    "normalized_item": "Citywides",
+    "normalized_item": "Spirit",
     "needs_review": false,
     "review_reason": ""
    },
@@ -14835,7 +14835,7 @@
     "price": 3.5,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Narragansett Lagers",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -14845,7 +14845,7 @@
     "price": 10.0,
     "amount": null,
     "category": "spirit",
-    "normalized_item": "Shots",
+    "normalized_item": "Shot",
     "needs_review": false,
     "review_reason": ""
    },
@@ -15699,7 +15699,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Rye, Sugar, Angostura",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -15709,7 +15709,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Moscow Mule",
+    "normalized_item": "Mule",
     "needs_review": false,
     "review_reason": ""
    },
@@ -15719,7 +15719,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Vodka, Ginger Beer, Lime",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -15739,7 +15739,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Vanilla Vodka, Cold Brew, Coﬀee Liqueur",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -15759,7 +15759,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Blanco Tequila, Triple Sec, Lime",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -15769,7 +15769,7 @@
     "price": null,
     "amount": 3.0,
     "category": "beer",
-    "normalized_item": "$3 Oﬀ Drafts",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    }
@@ -16477,7 +16477,7 @@
     "price": 10.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Sour Cherry Sour",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "category_disagrees_with_normalizer"
    },
@@ -16497,7 +16497,7 @@
     "price": 5.0,
     "amount": null,
     "category": "seltzer",
-    "normalized_item": "Creme Soda",
+    "normalized_item": "Hard Seltzer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -16527,7 +16527,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Kölsch",
+    "normalized_item": "Kolsch",
     "needs_review": false,
     "review_reason": ""
    }
@@ -16675,7 +16675,7 @@
     "price": 9.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Smoke & Mirrors",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading,whole_page_scope"
    },
@@ -16685,7 +16685,7 @@
     "price": 9.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Tom Collins",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading,whole_page_scope"
    },
@@ -16695,7 +16695,7 @@
     "price": 5.0,
     "amount": null,
     "category": "spirit",
-    "normalized_item": "Prickly Pear Kombucha",
+    "normalized_item": "Spirit",
     "needs_review": true,
     "review_reason": "whole_page_scope"
    },
@@ -16705,7 +16705,7 @@
     "price": 5.0,
     "amount": null,
     "category": "spirit",
-    "normalized_item": "Pathfinder",
+    "normalized_item": "Spirit",
     "needs_review": true,
     "review_reason": "whole_page_scope"
    },
@@ -16715,7 +16715,7 @@
     "price": 7.0,
     "amount": null,
     "category": "spirit",
-    "normalized_item": "Weekly Amaro Spotlight",
+    "normalized_item": "Amaro",
     "needs_review": true,
     "review_reason": "whole_page_scope"
    },
@@ -16725,7 +16725,7 @@
     "price": 4.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Light Lager",
+    "normalized_item": "Lager",
     "needs_review": true,
     "review_reason": "whole_page_scope"
    },
@@ -16735,7 +16735,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Talea Fresh Coast",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "price_from_heading,whole_page_scope"
    },
@@ -16765,7 +16765,7 @@
     "price": 8.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Orange Blend",
+    "normalized_item": "Wine",
     "needs_review": true,
     "review_reason": "price_from_heading,whole_page_scope"
    },
@@ -16775,7 +16775,7 @@
     "price": 8.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Prosecco",
+    "normalized_item": "Rose",
     "needs_review": true,
     "review_reason": "price_from_heading,whole_page_scope"
    },
@@ -16785,7 +16785,7 @@
     "price": 35.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Any Bottle of Happy Hour Wine",
+    "normalized_item": "Wine",
     "needs_review": true,
     "review_reason": "unusual_price,whole_page_scope"
    },
@@ -17148,7 +17148,7 @@
     "price": 6.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Cinsault Blend Rosé - Draft",
+    "normalized_item": "Rose",
     "needs_review": false,
     "review_reason": ""
    },
@@ -17158,7 +17158,7 @@
     "price": 7.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Bees Knees",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -17452,7 +17452,7 @@
     "price": 8.0,
     "amount": null,
     "category": "spirit",
-    "normalized_item": "Chai Rye",
+    "normalized_item": "Rye",
     "needs_review": false,
     "review_reason": ""
    },
@@ -17462,7 +17462,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "The Elevated G&T",
+    "normalized_item": "Gin & Tonic",
     "needs_review": false,
     "review_reason": ""
    },
@@ -17472,7 +17472,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Endless Summer",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -17502,7 +17502,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "All Draft Beers",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -17512,7 +17512,7 @@
     "price": 5.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Tap Wines",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    }
@@ -17686,7 +17686,7 @@
     "price": 6.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "House Red",
+    "normalized_item": "Red",
     "needs_review": false,
     "review_reason": ""
    },
@@ -17696,7 +17696,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Cloudy & Cumbersome (PA)",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -17706,7 +17706,7 @@
     "price": 3.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Miller Lite",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -17716,7 +17716,7 @@
     "price": 6.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "House Wine",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -17927,7 +17927,7 @@
     "price": 4.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Craft Drafts",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -17991,7 +17991,7 @@
     "price": 3.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Domestic Long Necks",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18001,7 +18001,7 @@
     "price": 5.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Wines",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18021,7 +18021,7 @@
     "price": 4.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Domestic Long Necks",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18031,7 +18031,7 @@
     "price": 5.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "U Call It Tito’s",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18041,7 +18041,7 @@
     "price": 6.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "U Call It Bombs",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18051,7 +18051,7 @@
     "price": 7.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Pineapple NÜTRLs",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18061,7 +18061,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Orange Crushes & Mimosas",
+    "normalized_item": "Mimosa",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18101,7 +18101,7 @@
     "price": 3.5,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Domestic Long Necks",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "price_from_heading"
    },
@@ -18121,7 +18121,7 @@
     "price": 2.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Miller Lite Drafts",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18141,7 +18141,7 @@
     "price": 3.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Michelob Ultra Drafts",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18151,7 +18151,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Staff Funtinis",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18171,7 +18171,7 @@
     "price": 3.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Domestic Long Necks",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18181,7 +18181,7 @@
     "price": 5.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Wines",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18465,7 +18465,7 @@
     "price": 12.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Champagne And The Stars",
+    "normalized_item": "Signature Cocktail",
     "needs_review": true,
     "review_reason": "category_disagrees_with_normalizer"
    },
@@ -18475,7 +18475,7 @@
     "price": 12.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Pearl & Petal",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18525,7 +18525,7 @@
     "price": 8.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Lambrusco Russo Amabile",
+    "normalized_item": "Lambrusco",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18545,7 +18545,7 @@
     "price": 8.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Rosé",
+    "normalized_item": "Rose",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18565,7 +18565,7 @@
     "price": 8.0,
     "amount": null,
     "category": "wine",
-    "normalized_item": "Prosecco",
+    "normalized_item": "Rose",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18585,7 +18585,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Amstel",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18595,7 +18595,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Blue Moon",
+    "normalized_item": "Wheat Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18605,7 +18605,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Corona",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18615,7 +18615,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Modelo",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18625,7 +18625,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Heineken",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18635,7 +18635,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Stella Artois",
+    "normalized_item": "Pilsner",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18655,7 +18655,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Yuengling",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18665,7 +18665,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Heineken 0.0",
+    "normalized_item": "Lager",
     "needs_review": false,
     "review_reason": ""
    }
@@ -18933,7 +18933,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Seasonal Draft",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18943,7 +18943,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Kane Head High Drafts",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18953,7 +18953,7 @@
     "price": null,
     "amount": 2.0,
     "category": "wine",
-    "normalized_item": "Glass of Wine",
+    "normalized_item": "Wine",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18963,7 +18963,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Cider Drafts",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "category_disagrees_with_normalizer"
    },
@@ -18973,7 +18973,7 @@
     "price": 8.0,
     "amount": null,
     "category": "cocktail",
-    "normalized_item": "Mules",
+    "normalized_item": "Signature Cocktail",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18983,7 +18983,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Tonewood Fuego Drafts",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -18993,7 +18993,7 @@
     "price": 5.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Tonewood Freshies Cans",
+    "normalized_item": "Beer",
     "needs_review": false,
     "review_reason": ""
    },
@@ -19013,7 +19013,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "Stateside & Surfside Cans",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "category_disagrees_with_normalizer"
    },
@@ -19033,7 +19033,7 @@
     "price": 6.0,
     "amount": null,
     "category": "beer",
-    "normalized_item": "High Noon Cans",
+    "normalized_item": "Beer",
     "needs_review": true,
     "review_reason": "category_disagrees_with_normalizer"
    }

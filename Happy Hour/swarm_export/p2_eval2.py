@@ -1,8 +1,13 @@
-﻿"""
+"""
 p2_eval.py - score pass-2 prompt versions against Louie's corrected deals. Read-only: no Mongo, no writes
 outside the scratchpad. Raw model answers are cached, so changing validate/canonicalize/refine re-scores instantly.
 
-  python p2_eval.py <HappyHourDir> <scratchpad> <versions: v1,v2> [--bars id1,id2]
+  python p2_eval2.py <HappyHourDir> <scratchpad> <versions: live,v2,v5> [--bars id1,id2]
+
+"live" is the prompt the pipeline uses now (Happy Hour/llm_extract.py); v1-v5 are the saved copies in this folder.
+The model comes from OLLAMA_MODEL. The cache is keyed on the model, the prompt file's contents and the section text.
+(2026-12-24: it was keyed on the prompt's path, so it served 2.0 answers for the 3.0 prompt, and any model's answers
+for any other model.)
 """
 import collections
 import hashlib
@@ -24,6 +29,7 @@ os.environ.setdefault("PYTHONIOENCODING", "utf-8")
 import bakeoff as B          # noqa: E402
 import hh_deals              # noqa: E402
 import hh_section            # noqa: E402
+import llm_client            # noqa: E402
 from drink_normalizer import DrinkNormalizer  # noqa: E402
 
 CACHE = os.path.join(SP, "p2cache")
@@ -38,7 +44,8 @@ def load_mod(path, name):
     return m
 
 
-MODS = {"v1": os.path.join(SP, "llm_extract_v1.py"), "v2": os.path.join(HH, "llm_extract.py")}
+MODS = {"live": os.path.join(HH, "llm_extract.py"),
+        "v1": os.path.join(SP, "llm_extract_v1.py"), "v2": os.path.join(SP, "llm_extract_v2_live_backup.py")}
 MODS.update({k: os.path.join(SP, f"llm_extract_{k}.py") for k in ("v3", "v4", "v5") if os.path.exists(os.path.join(SP, f"llm_extract_{k}.py"))})
 
 
@@ -54,7 +61,9 @@ def gold_set():
 
 
 def raw_for(ver, bar_id, sec_text, bar_name, hint):
-    key = hashlib.sha1((ver + "|" + MODS[ver] + "|" + sec_text).encode("utf-8")).hexdigest()[:14]
+    with open(MODS[ver], encoding="utf-8-sig") as src:
+        prompt_file = src.read()
+    key = hashlib.sha1("|".join((llm_client.model_name(), prompt_file, sec_text)).encode("utf-8")).hexdigest()[:14]
     f = os.path.join(CACHE, f"{ver}-{bar_id[:24]}-{key}.json")
     if os.path.exists(f):
         return json.load(open(f, encoding="utf-8")), 0.0, True
@@ -96,7 +105,7 @@ def main():
     if ONLY:
         gs = {k: v for k, v in gs.items() if k in ONLY}
     print(f"gold bars: {len(gs)}  ({sum(len(v['gold']) for v in gs.values())} corrected deals)  versions: {VERSIONS}\n")
-    echo_mod = load_mod(MODS["v2"], "echo")
+    echo_mod = load_mod(MODS["live"], "echo")
     res = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))   # [variant][bar] -> Counter
     detail = {}
     for bid, g in gs.items():
