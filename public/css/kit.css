@@ -1,0 +1,112 @@
+/* Shared by the app and the current site (2026-12-24): celebrations, the add and edit dialog, the
+   collection list. Every name starts with mk- so nothing here can restyle either page. Colors come from
+   tokens.css. The current site is always dark, so it gets the dark set. */
+
+#mk-layer,#mk-toast{position:fixed;border:0;margin:0;padding:0;background:none;pointer-events:none;z-index:9999;overflow:visible}
+#mk-layer{inset:0;width:100%;height:100%;max-width:none;max-height:none}
+.mk-bit{position:fixed;width:8px;height:8px;border-radius:2px}
+.mk-bit:nth-child(3n){border-radius:50%}
+#mk-toast{inset:auto auto 110px 50%;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:999px;
+  font-weight:700;max-width:min(92vw,460px);text-align:center;transition:opacity .25s,transform .25s;width:max-content;height:auto}
+#mk-toast.show{opacity:1;transform:translate(-50%,0)}
+#mk-big{position:fixed;left:50%;top:26%;transform:translateX(-50%);width:max-content;max-width:min(88vw,380px);padding:20px 26px;border-radius:22px;text-align:center;
+  background:var(--surface);color:var(--ink);border:2px solid var(--secondary);box-shadow:0 24px 70px var(--shadow)}
+.mk-badge{display:inline-block;background:var(--secondary);color:var(--on-secondary);font-weight:800;border-radius:999px;padding:3px 14px;margin-bottom:8px}
+.mk-title{font-size:21px;font-weight:800;line-height:1.2}
+.mk-text{color:var(--muted);margin-top:4px}
+
+/* ── dialog ── */
+dialog.mk{position:fixed;inset:0;margin:auto;height:fit-content;width:min(480px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 24px));overflow-y:auto;border:0;border-radius:22px;padding:20px;
+  background:var(--surface);color:var(--ink);box-shadow:0 30px 80px var(--shadow);font-size:15px;line-height:1.45;color-scheme:var(--scheme)}
+.mk-fold{margin-top:14px} .mk-fold summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--primary-text)}
+dialog.mk::backdrop{background:var(--veil)}
+.mk-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mk-head h2{font-size:23px;font-weight:800;line-height:1.2;margin:0;color:inherit}
+.mk-x{color:var(--muted);font-weight:700;padding:8px;background:none;border:0;cursor:pointer}
+.mk-soft{color:var(--muted);font-size:13px;margin:8px 0 0}
+.mk-label{display:block;margin-top:12px;font-weight:700;font-size:13px;color:inherit}
+.mk input:not([type=checkbox]):not([type=radio]),.mk select,.mk textarea{display:block;width:100%;margin-top:4px;background:var(--surface2);border:2px solid transparent;border-radius:10px;padding:10px 12px;
+  color:var(--ink);font:inherit;font-weight:400;font-size:16px}
+.mk textarea{min-height:64px;resize:vertical}
+.mk :focus-visible{outline:3px solid var(--primary-mark);outline-offset:2px}
+.mk .mk-changed{border-color:var(--primary-mark)!important}
+.mk-two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.mk-btn{padding:10px 16px;border-radius:999px;background:var(--surface2);color:var(--ink);font-weight:700;border:0;cursor:pointer;text-align:center;font-size:15px}
+.mk-btn.go{background:var(--primary);color:var(--on-primary)}
+.mk-btn.wide{display:block;width:100%;margin-top:14px}
+.mk-btn:disabled{opacity:.6;cursor:default}
+.mk-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mk-row .mk-btn{flex:1}
+.mk-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mk-pick button{padding:11px 10px;border-radius:14px;background:var(--surface2);color:var(--ink);border:2px solid transparent;font-weight:700;cursor:pointer}
+.mk-pick button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.mk-pick button:hover{border-color:var(--primary-mark)}
+.mk-hits{list-style:none;margin:6px 0 0;padding:0}
+.mk-hits button{display:block;width:100%;text-align:left;padding:10px 12px;margin-top:4px;border:0;border-radius:10px;background:var(--surface2);color:var(--ink);cursor:pointer}
+.mk-hits small{display:block;color:var(--muted)}
+.mk-error{color:var(--danger);font-size:14px;margin-top:10px;min-height:1.2em}
+.mk-done{text-align:center;padding:10px 0}
+.mk-tick{width:76px;height:76px;margin:6px auto 12px;display:block}
+.mk-tick circle{fill:var(--tertiary)}
+.mk-tick path{fill:none;stroke:var(--on-tertiary);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;animation:mk-draw .45s .12s ease-out both}
+@keyframes mk-draw{from{stroke-dashoffset:60}}
+.mk-steps{display:flex;justify-content:center;gap:6px;list-style:none;margin:14px 0 0;padding:0;font-size:13px;color:var(--muted)}
+.mk-steps li+li::before{content:"\2192";margin-right:6px}
+.mk-steps .on{color:var(--tertiary);font-weight:700}
+
+/* ── collection list ── */
+.mk-total{display:flex;align-items:baseline;gap:8px;margin-top:14px;font-weight:700}
+.mk-total b{font-size:34px;font-weight:800;line-height:1;color:var(--secondary)}
+.mk-hood{background:var(--surface2);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:10px 12px;margin-top:8px}
+.mk-hood summary{cursor:pointer;list-style:none}
+.mk-hood summary::-webkit-details-marker{display:none}
+.mk-hood ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px;padding:0}
+.mk-hood li button{border:0;cursor:pointer;background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px}
+.mk-hood li button.got{color:var(--muted)}
+.mk-hood.home{border-color:var(--secondary)}
+.mk-hood .mk-top{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.mk-hood em{font-style:normal;color:var(--secondary);white-space:nowrap}
+.mk-hood small{color:var(--muted);display:block}
+.mk-shape{fill:var(--secondary);fill-opacity:.03;stroke:var(--secondary);stroke-opacity:.35;transition:fill-opacity .4s}
+.mk-shape[data-level=empty]{fill-opacity:0;stroke-opacity:.12}
+.mk-shape[data-level=novice]{fill-opacity:.14}
+.mk-shape[data-level=local]{fill-opacity:.27}
+.mk-shape[data-level=classic]{fill-opacity:.4}
+.mk-shape[data-level=expert]{fill-opacity:.56}
+.mk-shape.home{stroke:var(--secondary);stroke-opacity:1;stroke-width:3px}
+.mk-bar{display:block;position:relative;height:6px;border-radius:3px;background:var(--surface);margin:8px 0 4px;overflow:hidden}
+.mk-bar i{position:absolute;inset:0 auto 0 0;width:var(--w,0%);background:var(--secondary);border-radius:3px;transition:width .4s}
+.mk-bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--surface);opacity:.9}
+
+/* ── current site only: popup buttons, review dialog, corner counter, view switch ── */
+.mk-acts{position:relative;width:240px;margin-top:-8px;padding:4px 12px 12px;background:var(--surface);font-family:'Red Hat Text',sans-serif}
+.mk-acts div{display:flex;gap:6px;margin-top:6px}
+.mk-acts button{flex:1 1 0;min-height:36px;padding:4px 6px;border:0;border-radius:999px;background:var(--surface2);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mk-acts button:hover{background:var(--mh-line)}
+.mk-acts button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.mk-acts button:focus-visible,#mk-pill:focus-visible{outline:3px solid var(--primary-mark);outline-offset:2px}
+.mk-stars{--shape:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z'/></svg>");
+  display:inline-block;width:5em;height:1em;vertical-align:middle;background:linear-gradient(90deg,var(--primary-mark) var(--fill,0%),var(--faint) var(--fill,0%));
+  -webkit-mask:var(--shape) 0 0/1em 1em repeat-x;mask:var(--shape) 0 0/1em 1em repeat-x}
+.mk-rate{display:flex;align-items:center;gap:12px;margin-top:14px}
+.mk-pickstar{position:relative;display:flex;font-size:38px;line-height:1}
+.mk-pickstar [role=group]{position:absolute;inset:-5px 0;display:flex}
+.mk-pickstar button{flex:1;padding:0;border:0;background:none;cursor:pointer}
+.mk-said{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface2);font-size:14px}
+.mk-said small{margin-left:8px;color:var(--muted)}
+.mk-said p{margin:4px 0 0}
+#mk-pill{position:fixed;right:16px;bottom:16px;z-index:1010;padding:10px 16px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 8px 24px var(--shadow)}
+#mk-pill b{color:var(--secondary);font-size:17px}
+.mk-switch{display:flex;flex:none;gap:2px;margin:0 12px;padding:3px;border-radius:999px;background:var(--surface2);font-size:12px;font-weight:700;text-transform:none;white-space:nowrap}
+.mk-switch>*{padding:5px 12px;border-radius:999px;color:var(--ink);text-decoration:none}
+.mk-switch [aria-current]{background:var(--primary);color:var(--on-primary)}
+.mk-switch a:hover,.mk-switch a:focus{background:var(--mh-line);color:var(--ink)}
+
+@media (max-width:1399px){.mk-switch{margin:0 8px;padding:0} .mk-switch [aria-current]{display:none} .mk-switch a{background:var(--primary);color:var(--on-primary)}}   /* the navbar has room for one button only */
+@media (max-width:860px){
+  dialog.mk{margin:auto 0 0;width:100%;max-width:100%;max-height:92dvh;border-radius:24px 24px 0 0}
+  #mk-toast{bottom:310px}   /* clear of the app's bottom sheet */
+  #mk-pill~#mk-toast{bottom:132px}
+  #mk-pill{right:auto;left:12px;bottom:76px}   /* above the add, list and edit buttons */
+}
+@media (prefers-reduced-motion:reduce){.mk-tick path,.mk-bar i,#mk-toast{animation:none;transition:none}}

@@ -37,13 +37,13 @@ if (poolToggleBtn) {
 // it carries the payment-type meaning.
 function eightBallSvg() {
   return `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="11" fill="#111827"/>
-      <circle cx="12" cy="12" r="5.5" fill="#ffffff"/>
+      <circle cx="12" cy="12" r="11" fill="black"/>
+      <circle cx="12" cy="12" r="5.5" fill="white"/>
       <text x="12" y="12.4" text-anchor="middle" dominant-baseline="central"
-            font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#111827">8</text>
+            font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="black">8</text>
     </svg>`;
 }
-function createPoolIcon(color = '#10b981') {
+function createPoolIcon(color = 'var(--primary)') {
   return L.divIcon({
     html: `<div class="custom-pin">
       <div class="pin-circle" style="background-color:${color};">${eightBallSvg()}</div>
@@ -57,11 +57,11 @@ function createPoolIcon(color = '#10b981') {
 }
 
 function paymentColor(model) {
-  if (!model) return '#34d399';
+  if (!model) return 'var(--primary)';
   const m = model.toLowerCase();
-  if (m.includes('hour'))              return '#e07b00';   // strong amber (hourly)
-  if (m.includes('free'))              return '#c084fc';   // purple
-  return '#34d399';                                        // green (per_game / default)
+  if (m.includes('hour'))              return 'var(--bg)';        // dark indigo (hourly)
+  if (m.includes('free'))              return 'var(--muted)';     // pale lavender (free)
+  return 'var(--primary)';                                 // amber (per_game / default)
 }
 
 // Human-readable payment tier (used in the popup stat row and the legend).
@@ -76,9 +76,9 @@ function paymentLabel(model) {
 // Single source of truth for the marker legend — colors mirror paymentColor()
 // so the legend can never drift from what's actually drawn on the map.
 const POOL_PAYMENT_TIERS = [
-  { label: 'Hourly',    color: '#e07b00' },
-  { label: 'Free play', color: '#c084fc' },
-  { label: 'Per game',  color: '#34d399' },
+  { label: 'Hourly',    color: 'var(--bg)' },
+  { label: 'Free play', color: 'var(--muted)' },
+  { label: 'Per game',  color: 'var(--primary)' },
 ];
 
 // Decide the Price stat block from the payment model + cost fields.
@@ -225,9 +225,9 @@ fetch(`${POOL_API_BASE}/api/pool-bars`)
       const payVal    = paymentLabel(row.Payment_Model);
 
       const statBlock = (value, label, size) => `
-        <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:8px 4px;text-align:center;">
-          <div style="font-size:${size || 16}px;font-weight:700;color:#fff;line-height:1.15;">${value}</div>
-          <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px;">${label}</div>
+        <div style="background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:8px;padding:8px 4px;text-align:center;">
+          <div style="font-size:${size || 16}px;font-weight:700;color:var(--ink);line-height:1.15;">${value}</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px;">${label}</div>
         </div>`;
 
       // Vibe: a labeled section with each descriptor as its own pill.
@@ -235,26 +235,26 @@ fetch(`${POOL_API_BASE}/api/pool-bars`)
         .split(/[,/]| and /i)
         .map((v) => v.trim())
         .filter(Boolean)
-        .map((v) => `<span style="background:rgba(255,255,255,0.08);color:#e2e8f0;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;">${escPoolHtml(v)}</span>`)
+        .map((v) => `<span style="background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;">${escPoolHtml(v)}</span>`)
         .join('');
       const vibeSection = vibePills ? `
             <div style="margin-top:12px;">
-              <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:rgba(255,255,255,0.6);margin-bottom:5px;">Vibe</div>
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:5px;">Vibe</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">${vibePills}</div>
             </div>` : '';
 
       const chips = [];
-      if (row.Has_Happy_Hour) chips.push(`<span style="background:rgba(52,211,153,0.14);color:#34d399;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;">Happy hour</span>`);
-      if (row['Yelp Rating'])  chips.push(`<span style="background:rgba(251,191,36,0.14);color:#fbbf24;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;">★ ${escPoolHtml(row['Yelp Rating'])}</span>`);
-      if (row.Has_League)      chips.push(`<span style="background:rgba(96,165,250,0.14);color:#60a5fa;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;">League</span>`);
+      if (row.Has_Happy_Hour) chips.push(`<span style="background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary-text);font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;">Happy hour</span>`);
+      if (row['Yelp Rating'])  chips.push(`<span style="background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary-text);font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;">★ ${escPoolHtml(row['Yelp Rating'])}</span>`);
+      if (row.Has_League)      chips.push(`<span style="background:var(--surface2);color:var(--ink);font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;">League</span>`);
 
       const popupContent = `
         <div style="font-family:'Red Hat Text',sans-serif;width:240px;border-radius:8px;overflow:hidden;">
-          <div style="background:#065a20;padding:12px 16px;">
-            <p style="margin:0;font-size:15px;font-weight:600;color:#fff;">🎱 ${escPoolHtml(row.Name || '—')}</p>
-            ${row.Neighborhood ? `<p style="margin:3px 0 0;font-size:12px;color:rgba(255,255,255,0.7);">${escPoolHtml(row.Neighborhood)}</p>` : ''}
+          <div style="background:var(--surface2);padding:12px 16px;">
+            <p style="margin:0;font-size:15px;font-weight:600;color:var(--ink);">🎱 ${escPoolHtml(row.Name || '—')}</p>
+            ${row.Neighborhood ? `<p style="margin:3px 0 0;font-size:12px;color:var(--muted);">${escPoolHtml(row.Neighborhood)}</p>` : ''}
           </div>
-          <div style="padding:12px 14px;background:#1a2332;color:#e2e8f0;">
+          <div style="padding:12px 14px;background:var(--surface);color:var(--ink);">
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
               ${statBlock(tablesVal, 'tables')}
               ${statBlock(escPoolHtml(price.value), price.sub || 'price')}
@@ -262,13 +262,15 @@ fetch(`${POOL_API_BASE}/api/pool-bars`)
             </div>
             ${vibeSection}
             ${chips.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">${chips.join('')}</div>` : ''}
-            ${mhHref(row.Website) ? `<a href="${escPoolHtml(mhHref(row.Website))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;font-size:12px;color:#34d399;text-decoration:none;">Visit website →</a>` : ''}
+            ${mhHref(row.Website) ? `<a href="${escPoolHtml(mhHref(row.Website))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;font-size:12px;color:var(--primary-text);text-decoration:none;">Visit website →</a>` : ''}
           </div>
         </div>`;
 
       const marker = L.marker([lat, lng], {
         icon: createPoolIcon(color)
-      }).bindPopup(popupContent, { maxWidth: 260 });
+      }).bindPopup(function () {
+        return popupContent + (window.MappySite && row.Name ? MappySite.strip('pl', { n: row.Name, p: [lat, lng] }, { rows: [row] }) : '');
+      }, { maxWidth: 260 });
       marker.paymentModel = row.Payment_Model || null;
       marker.tableCount   = row.Number_of_Tables ? Number(row.Number_of_Tables) : 0;
       marker.hasHappyHour = !!row.Has_Happy_Hour;
@@ -376,8 +378,8 @@ fetch(`${POOL_API_BASE}/api/pool-bars`)
           poolMap.fitBounds([[bbox[1], bbox[0]], [bbox[3], bbox[2]]], { padding: [30, 30] });
         }
 
-        const POOL_DD_STYLE = 'padding:7px 12px;cursor:pointer;color:#e2e8f0;';
-        const POOL_DD_HOVER_IN  = function() { this.style.background = 'rgba(255,255,255,0.08)'; };
+        const POOL_DD_STYLE = 'padding:7px 12px;cursor:pointer;color:var(--ink);';
+        const POOL_DD_HOVER_IN  = function() { this.style.background = 'color-mix(in srgb,var(--ink) 8%,transparent)'; };
         const POOL_DD_HOVER_OUT = function() { this.style.background = ''; };
 
         function makeLi(text, onClick) {
@@ -480,17 +482,16 @@ function populatePoolTable(data) {
     if (!row.Name) return;
 
     const pmLower = (row.Payment_Model || '').toLowerCase();
-    const cost = (pmLower === 'per_hour' || pmLower === 'hourly')
+    const cost = pmLower.includes('hour')
       ? (row.Cost_Per_Hour ? `$${row.Cost_Per_Hour}/hr` : null)
       : (row.Cost_Per_Game ? `$${row.Cost_Per_Game}` : null);
 
-    const payColor = paymentColor(row.Payment_Model);
     const payLabel = row.Payment_Model || '';
 
     // Each tag ends up in innerHTML below, so every database value is escaped here.
     const tags = [
       row.Number_of_Tables ? `🎱 ${escPoolHtml(row.Number_of_Tables)} table${row.Number_of_Tables !== 1 ? 's' : ''}` : null,
-      payLabel ? `<span style="color:${payColor};font-weight:600;">${escPoolHtml(payLabel)}${cost ? ' · ' + escPoolHtml(cost) : ''}</span>` : null,
+      payLabel ? `<span style="font-weight:600;">${escPoolHtml(payLabel)}${cost ? ' · ' + escPoolHtml(cost) : ''}</span>` : null,
       row['Yelp Rating'] ? `⭐ ${escPoolHtml(row['Yelp Rating'])}` : null,
       row.Price ? escPoolHtml(row.Price) : null,
     ].filter(Boolean);
@@ -568,8 +569,8 @@ if (poolSearchInput && poolSearchResultsList) {
               const li = document.createElement('li');
               li.style.padding = '10px';
               li.style.cursor = 'pointer';
-              li.style.borderBottom = '1px solid #334155';
-              li.innerHTML = `<strong>${escPoolHtml(bar.Name)}</strong><br><small style="color:#94a3b8">${escPoolHtml(bar.Address)}</small>`;
+              li.style.borderBottom = '1px solid var(--mh-line)';
+              li.innerHTML = `<strong>${escPoolHtml(bar.Name)}</strong><br><small style="color:var(--muted)">${escPoolHtml(bar.Address)}</small>`;
               
               li.onclick = () => {
                   document.getElementById('pool-business-name').value = bar.Name || '';
@@ -692,25 +693,27 @@ document.getElementById('pool-reset-button').addEventListener('click', () => {
 });
 
 // ─── Add / Edit modals ────────────────────────────────────────────────────────
-document.getElementById('add-pool-bar-button').addEventListener('click', () => {
+// 2026-12-24: the shared form (bar-form.js, through site-kit.js) replaced the two dialogs in index.html.
+// Those stay as the fallback for when site-kit.js did not load.
+function openPoolAdd() {
+  if (window.MappySite) return MappySite.add('pl');
   new bootstrap.Modal(document.getElementById('addPoolBarModal')).show();
-});
-document.getElementById('edit-pool-bar-button').addEventListener('click', () => {
+}
+function openPoolEdit() {
+  if (window.MappySite) return MappySite.fix('pl', poolAllData);
   new bootstrap.Modal(document.getElementById('editPoolBarModal')).show();
-});
+}
+document.getElementById('add-pool-bar-button').addEventListener('click', openPoolAdd);
+document.getElementById('edit-pool-bar-button').addEventListener('click', openPoolEdit);
 
 // Mobile buttons for Add/Edit Pool Bars (visible only on mobile)
 const poolMobileAddBtn = document.getElementById('pool-mobile-add-btn');
 const poolMobileEditBtn = document.getElementById('pool-mobile-edit-btn');
 if (poolMobileAddBtn) {
-  poolMobileAddBtn.addEventListener('click', () => {
-    new bootstrap.Modal(document.getElementById('addPoolBarModal')).show();
-  });
+  poolMobileAddBtn.addEventListener('click', openPoolAdd);
 }
 if (poolMobileEditBtn) {
-  poolMobileEditBtn.addEventListener('click', () => {
-    new bootstrap.Modal(document.getElementById('editPoolBarModal')).show();
-  });
+  poolMobileEditBtn.addEventListener('click', openPoolEdit);
 }
 
 // Philly toggle in add pool bar form
@@ -896,8 +899,8 @@ if (poolSearchBar) {
     matches.forEach((bar) => {
       const li = document.createElement('li');
       li.className = 'search-option';
-      li.style.cssText = 'cursor:pointer;padding:8px 4px;border-bottom:1px solid #dee2e6;';
-      li.innerHTML = `<strong>${escPoolHtml(bar.Name)}</strong><br><small style="color:#6c757d;">${escPoolHtml(bar.Address)}</small>`;
+      li.style.cssText = 'cursor:pointer;padding:8px 4px;border-bottom:1px solid var(--mh-line);';
+      li.innerHTML = `<strong>${escPoolHtml(bar.Name)}</strong><br><small style="color:var(--muted);">${escPoolHtml(bar.Address)}</small>`;
       li.addEventListener('click', () => {
         document.getElementById('pool-edit-name').value          = bar.Name;
         document.getElementById('pool-edit-address').value       = bar.Address || '';
@@ -1014,7 +1017,7 @@ poolEditForm.addEventListener('submit', throttlePoolSubmit(poolEditForm, async f
     });
 
     if (filtered.length === 0) {
-      row.innerHTML = '<p style="color:#64748b;padding:20px;font-size:0.85rem;">No bars match.</p>';
+      row.innerHTML = '<p style="color:var(--muted);padding:20px;font-size:0.85rem;">No bars match.</p>';
       return;
     }
 
@@ -1030,7 +1033,7 @@ poolEditForm.addEventListener('submit', throttlePoolSubmit(poolEditForm, async f
       placeholder.innerHTML = '<i class="fa-solid fa-circle-dot"></i>';
       photoTargets.set(bar.Name, placeholder);
 
-      var cost = bar.Payment_Model === 'Hourly' || bar.Payment_Model === 'per_hour'
+      var cost = /hour/i.test(bar.Payment_Model || '')
         ? (bar.Cost_Per_Hour ? '$' + bar.Cost_Per_Hour + '/hr' : bar.Payment_Model)
         : (bar.Cost_Per_Game ? '$' + bar.Cost_Per_Game + '/game' : (bar.Payment_Model || ''));
 

@@ -37,6 +37,9 @@
       <div class="tab" data-tab="edits">
         Edits <span class="tab-badge" id="badge-edits">0</span>
       </div>
+      <div class="tab" data-tab="suggestions">
+        Happy Hour &amp; Sports <span class="tab-badge" id="badge-suggestions">0</span>
+      </div>
       <div class="tab" data-tab="quizzo">
         Quizzo Bars
       </div>
@@ -78,6 +81,15 @@
           <h2>Pending Edits to Existing Bars</h2>
         </div>
         <div class="card-list" id="edits-list"></div>
+      </div>
+
+      <!-- Happy hour and sports suggestions: applied by hand -->
+      <div class="panel" id="panel-suggestions">
+        <div class="section-header">
+          <h2>Happy Hour and Sports Bar Suggestions</h2>
+        </div>
+        <p class="card-meta">These do not change the map by themselves. Make the change, then mark it done so the sender gets credit.</p>
+        <div class="card-list" id="suggestions-list"></div>
       </div>
 
       <!-- Quizzo Bars Panel -->
@@ -638,6 +650,6 @@
     <!-- SHARED ESCAPING (mhHref) — must load before admin.js -->
     <script src="js/mh-escape.js"></script>
     <!-- ADMIN JS -->
-    <script src="js/admin.js"></script>
+    <script src="js/admin.js?v=20261224"></script>
   </body>
 </html>

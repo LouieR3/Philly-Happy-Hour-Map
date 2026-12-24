@@ -5,66 +5,62 @@
   const $ = s => document.querySelector(s);
   const CAT = { overall: 'Overall', hh: 'Happy hour', qz: 'Quizzo', pl: 'Pool', sp: 'Sports' };
   const KINDS = [['star', 'Star', 'starred'], ['save', 'Save', 'saved'], ['wishlist', 'Wishlist', 'wishlisted']];
-  const slugify = name => String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .replace(/&/g, ' and ').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-  const metres = (lat1, lng1, lat2, lng2) => {
-    const k = Math.PI / 180;
-    return Math.hypot((lng2 - lng1) * k * Math.cos(lat1 * k), (lat2 - lat1) * k) * 6371000;
-  };
-  const stars = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+  const A = window.MappyAccount, H = window.MappyHoods, Cheer = window.Cheer;   // who, what they collected, and the rewards
+  // The stars are one masked strip filled from the left, so a half is exactly half.
+  const stars = n => `<span class="stars" style="--fill:${n * 20}%" role="img" aria-label="${n} of 5 stars"></span>`;
+  const HALVES = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
+  const picker = n => `<div class="stars-pick"><span class="pick"><span class="stars" style="--fill:${n * 20}%"></span>
+    <span class="halves" role="group" aria-label="Your rating">${HALVES.map(h => `<button data-rate="${h}" aria-label="${h} ${h === 1 ? 'star' : 'stars'}" aria-pressed="${h === n}"></button>`).join('')}</span></span>
+    <b>${n ? `${n} of 5` : 'Tap to rate'}</b></div>`;
   const some = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
   const ago = d => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
-  let api = '', hooks = {}, tab = 'you', board = null, pending = null, armed = false;
-  const S = { available: false, user: null, me: null };
-  let summary = index([]), mine = index([]), friendIndex = index([]), activity = { marks: [], reviews: [] };
-  const reviews = new Map(), drafts = new Map();
-
-  // Venues come back from the server with a slug and a point; bars on the map are matched the same way.
-  function index(rows) {
-    const map = new Map();
-    for (const r of rows) (map.get(r.slug) || map.set(r.slug, []).get(r.slug)).push(r);
-    return map;
-  }
-  const matchAll = (idx, item) => (idx.get(item.slug ||= slugify(item.n)) || []).filter(v => metres(v.lat, v.lng, item.p[0], item.p[1]) <= 200);
+  let hooks = {}, tab = 'you', board = null, pending = null, armed = false, openHood = '', allHoods = false, sent = null;
+  const S = { get available() { return A.available; }, get user() { return A.user; }, get me() { return A.me; } };
+  let friendIndex = A.index([]);
+  const reviews = new Map(), stale = new Set(), drafts = new Map(), rating = new Map();   // rating: bar -> which category its form is on
+  const { call, matchAll } = A;
   const match = (idx, item) => matchAll(idx, item)[0];
-  const bar = item => ({ name: item.n, lat: item.p[0], lng: item.p[1] });
-
-  async function call(method, path, body) {
-    const send = window.authedFetch || fetch;
-    const res = await send(`${api}/api/social${path}`, {
-      method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body && JSON.stringify(body),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'That did not work. Try again.');
-    return data;
-  }
-
-  async function refreshSummary() {
-    summary = index((await call('GET', '/summary')).venues);
-  }
-  let turn = 0;                                             // a slow answer must not undo a later sign-out
-  async function refresh() {
-    if (!S.available) return;
-    const mineNow = ++turn;
-    const got = S.user ? await Promise.all([call('GET', '/me'), call('GET', '/friends/activity')]) : [null, { marks: [], reviews: [] }];
-    if (mineNow !== turn) return;
-    [S.me, activity] = got;
-    mine = index(S.me?.marks || []);
-    friendIndex = index([...activity.marks, ...activity.reviews]);
-    reviews.clear();
-    paintButton();
-    hooks.onChange?.();
-    if ($('#panel').open) paintPanel();
-  }
   const report = err => hooks.toast?.(err.message);
 
+  A.on('change', () => {
+    friendIndex = A.index([...A.activity.marks, ...A.activity.reviews]);
+    reviews.forEach((_, id) => stale.add(id));               // shown until the fresh copy arrives
+    paintButton(); paintCollect();
+    hooks.onChange?.();
+    if ($('#panel').open) paintPanel();
+  });
+  const WORDS = { star: ['Starred', 'Star removed'], save: ['Saved', 'No longer saved'], wishlist: ['On your wishlist', 'Off your wishlist'] };
+  const cardOf = item => $('#list').querySelector(`.card[data-id="${item.id}"]`);
+  A.on('mark', ({ item, kind, on, undone }) => {
+    hooks.onChange?.();
+    paintCollect();
+    const btn = cardOf(item)?.querySelector(`[data-mark="${kind}"]`);
+    if (undone) return Cheer.nope(btn);                      // the 'fail' message says why
+    Cheer.pop(btn, on);
+    const where = on && H.lineFor(item);
+    hooks.toast?.(where ? `${WORDS[kind][0]}. ${where}` : WORDS[kind][on ? 0 : 1]);
+  });
+  A.on('gain', Cheer.gain);
+  A.on('fail', msg => hooks.toast?.(msg));
+
+  // The running total over the list. It ticks up as you collect.
+  function paintCollect() {
+    const el = $('#collect'); if (!el) return;
+    el.hidden = !A.available;
+    const p = A.me && A.progress();
+    if (!p) { el.textContent = A.user ? 'Your collection' : 'Start your collection'; return; }
+    if (!el.querySelector('b')) el.innerHTML = '<b>0</b> <span></span>';
+    Cheer.count(el.querySelector('b'), p.have);
+    el.querySelector('span').textContent = `of ${p.total} collected`;
+  }
+
   // ── what the map and cards ask ──
-  S.has = (item, list) => (list === 'friends' ? !!match(friendIndex, item) : !!match(mine, item)?.[list]);
+  S.has = (item, list) => (list === 'friends' ? !!match(friendIndex, item) : !!A.markOf(item)?.[list]);
   S.badges = (item, line) => {
     if (!S.available) return { score: '', tags: '' };
-    const v = match(summary, item), cell = v && (v.ratings[line] || v.ratings.overall);
-    const own = match(mine, item);
+    const v = match(A.summary, item), cell = v && (v.ratings[line] || v.ratings.overall);
+    const own = A.markOf(item);
     const friends = [...new Set(matchAll(friendIndex, item).map(x => x.friend.display_name))];
     const tags = [
       ...KINDS.filter(([k]) => own?.[k]).map(([, , word]) => word[0].toUpperCase() + word.slice(1)),
@@ -78,36 +74,37 @@
 
   S.marksHtml = item => {
     if (!S.available) return '';
-    const own = match(mine, item);
+    const own = A.markOf(item);
     return `<div class="marks">${KINDS.map(([k, label]) => `<button data-mark="${k}" aria-pressed="${!!own?.[k]}">${label}</button>`).join('')}</div>`;
   };
 
   function draftFor(item, line) {
-    if (!drafts.has(item.id)) {
-      const old = (S.me?.reviews || []).find(r => r.category === line && S.near(r, item));
-      drafts.set(item.id, { category: line, rating: old?.rating || 0, text: old?.text || '' });
+    const category = rating.get(item.id) || line, key = `${item.id}|${category}`;   // one draft per category, so switching never mixes two reviews
+    if (!drafts.has(key)) {
+      const old = A.reviewOf(item, category);
+      drafts.set(key, { category, rating: old?.rating || 0, text: old?.text || '', old: !!old });
     }
-    return drafts.get(item.id);
+    return drafts.get(key);
   }
 
   S.reviewsHtml = (item, line) => {
     if (!S.available) return '';
-    const venue = match(summary, item);
+    const venue = match(A.summary, item);
     const got = venue && reviews.get(venue.venue_id);
-    if (venue && !got) loadReviews(venue.venue_id);
+    if (venue && (!got || stale.has(venue.venue_id))) loadReviews(venue.venue_id);
     const list = !venue ? '' : !got ? '<p class="soft">Loading reviews</p>' : got.reviews.map(r => `<article class="review">
         <header><span>${esc(r.author.display_name)} <small>@${esc(r.author.handle)}${r.friend ? ', friend' : ''}</small></span><small>${CAT[r.category]}, ${ago(r.updated_at)}</small></header>
-        <span aria-label="${+r.rating} of 5 stars">${stars(+r.rating)}</span>${r.text ? `<p>${esc(r.text)}</p>` : ''}
+        ${stars(+r.rating)}${r.text ? `<p>${esc(r.text)}</p>` : ''}
         ${r.mine ? `<button data-delete-review="${esc(r.id)}">Delete my review</button>` : ''}</article>`).join('');
     let form = '<p class="soft"><a href="#" data-signin role="button">Sign in</a> to rate this bar.</p>';
     if (S.user) {
       const d = draftFor(item, line);
       form = `<div class="review-form">
-        <div class="stars-pick" role="group" aria-label="Your rating">${[1, 2, 3, 4, 5].map(n => `<button data-rate="${n}" class="${n <= d.rating ? 'on' : ''}" aria-label="${n} stars" aria-pressed="${n === d.rating}">★</button>`).join('')}</div>
+        ${picker(d.rating)}
         <select data-draft="category" aria-label="What you are rating">${[...new Set(['overall', line])].map(c => `<option value="${c}"${c === d.category ? ' selected' : ''}>${CAT[c]}</option>`).join('')}</select>
         <textarea data-draft="text" maxlength="500" placeholder="What should people know? (optional)" aria-label="Your review">${esc(d.text)}</textarea>
         <p class="soft">Posts publicly as ${esc(S.me?.profile.display_name || '')} @${esc(S.me?.profile.handle || '')}. Change the name under your account.</p>
-        <button class="btn primary small" data-post>Post review</button></div>`;
+        <button class="btn primary small" data-post>${d.old ? 'Update review' : 'Post review'}</button></div>`;
     }
     return `<div class="reviews"><h3>Reviews</h3>${list}${venue ? '' : '<p class="soft">No reviews yet. Yours would be the first.</p>'}${form}</div>`;
   };
@@ -117,8 +114,8 @@
     if (loading.has(id)) return;
     loading.add(id);
     try { reviews.set(id, await call('GET', `/venues/${encodeURIComponent(id)}/reviews`)); }
-    catch (err) { reviews.set(id, { reviews: [], friend_marks: [] }); report(err); }
-    loading.delete(id);
+    catch (err) { if (!reviews.has(id)) reviews.set(id, { reviews: [], friend_marks: [] }); report(err); }
+    loading.delete(id); stale.delete(id);
     hooks.onChange?.();
   }
 
@@ -133,43 +130,45 @@
   }
   S.needUser = needUser;
 
-  async function toggle(item, kind) {
-    const on = !match(mine, item)?.[kind];
-    try {
-      await call('PUT', '/marks', { ...bar(item), [kind]: on });
-      await refresh();
-      hooks.toast?.(on ? `Added to your ${kind === 'save' ? 'saved bars' : kind === 'star' ? 'stars' : 'wishlist'}` : 'Removed');
-    } catch (err) { report(err); }
-  }
-
   // Clicks inside a card. Returns true when this module dealt with it.
   S.cardClick = (e, item, line) => {
     const el = e.target.closest('[data-mark],[data-rate],[data-post],[data-delete-review],[data-signin]');
     if (!el) return !!e.target.closest('.reviews');          // typing and picking must not fold the card
-    if (el.dataset.mark) { if (needUser(() => toggle(item, el.dataset.mark))) toggle(item, el.dataset.mark); }
+    if (el.dataset.mark) { const kind = el.dataset.mark; if (needUser(() => A.toggle(item, kind, true), 'Sign in to start your collection.')) A.toggle(item, kind); }
     else if (el.hasAttribute('data-signin')) { e.preventDefault(); needUser(); }
-    else if (el.dataset.rate) { draftFor(item, line).rating = +el.dataset.rate; hooks.onChange?.(); }
+    else if (el.dataset.rate) {
+      draftFor(item, line).rating = +el.dataset.rate; hooks.onChange?.();
+      const pick = cardOf(item)?.querySelector('.pick');
+      Cheer.fill(pick?.querySelector('.stars'), +el.dataset.rate * 20);
+      Cheer.pop(pick);
+    }
     else if (el.hasAttribute('data-post')) post(item, line);
     else if (el.dataset.deleteReview) {
-      call('DELETE', `/reviews/${encodeURIComponent(el.dataset.deleteReview)}`)
-        .then(async () => { drafts.delete(item.id); await refreshSummary(); await refresh(); }).catch(report);
+      A.deleteReview(el.dataset.deleteReview).then(() => { drafts.clear(); hooks.onChange?.(); hooks.toast?.('Review deleted'); }).catch(report);
     }
     return true;
   };
   S.cardInput = (e, item, line) => {
     const key = e.target.dataset.draft;
-    if (key) draftFor(item, line)[key] = e.target.value;
+    if (key === 'category') { if (e.type === 'change') { rating.set(item.id, e.target.value); hooks.onChange?.(); } }
+    else if (key) draftFor(item, line)[key] = e.target.value;
   };
 
   async function post(item, line) {
     const d = draftFor(item, line);
-    if (!d.rating) return hooks.toast?.('Pick a star rating first');
+    if (!d.rating) { Cheer.nope(cardOf(item)?.querySelector('.pick')); return hooks.toast?.('Pick a star rating first'); }
+    if (d.busy) return;
+    d.busy = true;
     try {
-      await call('PUT', '/reviews', { ...bar(item), ...d });
-      await refreshSummary();
-      await refresh();
-      hooks.toast?.('Review posted');
-    } catch (err) { report(err); }
+      const wasOld = d.old;
+      await A.saveReview(item, d);
+      drafts.delete(`${item.id}|${d.category}`);
+      hooks.onChange?.();
+      Cheer.pop(cardOf(item)?.querySelector('.pick'));
+      const where = H.lineFor(item);
+      hooks.toast?.(`${wasOld ? 'Review updated' : 'Review posted'}${where ? `. ${where}` : ''}`);
+    } catch (err) { Cheer.nope(cardOf(item)?.querySelector('[data-post]')); report(err); }
+    d.busy = false;
   }
 
   // ── the account panel ──
@@ -183,20 +182,20 @@
     b.setAttribute('aria-label', S.user ? `Your account, ${name}` : 'Sign in and settings');
   }
 
-  const themeRow = () => `<label class="check"><input type="checkbox" data-theme-toggle ${document.body.dataset.theme === 'elline' ? 'checked' : ''}> Daylight colors</label>`;
-  const links = '<p class="soft"><a href="index.html">Classic site</a> &nbsp; <a href="draw.html">Draw Philly</a> &nbsp; <a href="softball.html">Softball</a> &nbsp; <a href="bki.html">BKI</a></p>';
+  const links = '<p class="soft"><a href="index.html" data-site-choice>Full site</a> &nbsp; <a href="draw.html">Draw Philly</a> &nbsp; <a href="softball.html">Softball</a> &nbsp; <a href="bki.html">BKI</a></p>';
 
   function youTab() {
     if (!S.user || !S.me) {
       return `<p class="soft">Keep a list of favorite bars, rate them and see what your friends think.</p>
         ${S.available ? '<button class="btn primary wide" data-open-signin>Sign in or create an account</button>' : '<p class="soft">Accounts are not switched on yet.</p>'}
-        ${themeRow()}${links}`;
+        ${links}`;
     }
     const { profile: p, contributions: c, badges } = S.me;
     return `<div class="stats">${[['Bars added', c.added], ['Fixes', c.edits], ['Reviews', c.reviews], ['Points', c.points]]
       .map(([label, n]) => `<div><b>${+n}</b><span>${label}</span></div>`).join('')}</div>
       <p class="soft">${c.pending ? `${+c.pending} of your changes are waiting for approval. ` : ''}An approved new bar is worth 10 points, an approved fix 4, and a reviewed bar 2 (up to 40 bars).</p>
-      <a class="btn wide" href="index.html">Add a bar or fix one</a>
+      <button class="btn primary wide" data-add-bar>Add a bar</button>
+      <p class="soft">To fix one, open it on the map and press Fix info.</p>${sentList()}
       <h3 class="section">Badges</h3>${badges.map(b => `<div class="badge${b.earned ? ' earned' : ''}"><b>${esc(b.label)}</b><em>${+b.have} of ${+b.need}</em><small>${esc(b.hint)}</small><i style="--w:${Math.round(100 * b.have / b.need)}%"></i></div>`).join('')}
       <h3 class="section">Profile</h3>
       <label class="field">Name others see<input data-profile="display_name" value="${esc(p.display_name)}" maxlength="40"></label>
@@ -204,16 +203,37 @@
       <button class="btn small" data-save-profile style="margin-top:10px">Save name and handle</button>
       <label class="check"><input type="checkbox" data-setting="share_with_friends" ${p.share_with_friends ? 'checked' : ''}> Friends can see my lists and reviews in their feed</label>
       <label class="check"><input type="checkbox" data-setting="show_on_leaderboard" ${p.show_on_leaderboard ? 'checked' : ''}> Show my name and points on the leaderboard</label>
-      ${themeRow()}
       <div class="row"><button class="btn small" data-signout>Sign out</button><button class="btn small" data-wipe>${armed ? 'Press again to delete' : 'Delete my lists and reviews'}</button></div>${links}`;
+  }
+
+  // What this person sent in and where it stands.
+  function sentList() {
+    if (!sent) { loadSent(); return ''; }
+    const word = { pending: 'Waiting', processing: 'Waiting', approved: 'Approved', rejected: 'Not used' };
+    return sent.length ? `<h3 class="section">Sent in</h3>${sent.slice(0, 5).map(s => `<div class="person"><span class="grow">${esc(s.name)}<small>${/new|suggested-bar/.test(s.kind) ? 'New bar' : 'Fix'}, ${ago(s.submittedAt)}</small></span><b>${word[s.status] || 'Waiting'}</b></div>`).join('')}` : '';
+  }
+  async function loadSent() {
+    sent = [];
+    try {
+      const res = await window.authedFetch(`${hooks.api}/api/my-submissions`);
+      if (res.ok) sent = (await res.json()).submissions;
+      if (sent.length && tab === 'you' && $('#panel').open) paintPanel();
+    } catch { /* the rest of the panel still works */ }
+  }
+
+  function collectionTab() {
+    if (!A.available) return '<p class="soft">Accounts are not switched on yet.</p>';
+    if (!A.user) return '<p class="soft">Star, save, wishlist or review bars to collect them, and work up from Novice to Expert in each neighborhood.</p><button class="btn primary wide" data-open-signin>Sign in to start</button>';
+    A.loadBars().catch(report);
+    return H.html({ openHood, all: allHoods });
   }
 
   function friendsTab() {
     if (!S.user || !S.me) return '<p class="soft">Sign in to add friends.</p><button class="btn primary wide" data-open-signin>Sign in</button>';
     const { profile: p, requests, friends } = S.me;
     const person = (f, buttons) => `<div class="person"><span class="grow">${esc(f.display_name)}<small>@${esc(f.handle)}</small></span>${buttons}</div>`;
-    const feed = [...activity.marks.map(m => ({ ...m, what: KINDS.filter(([k]) => m[k]).map(k => k[2]).join(', ') })),
-      ...activity.reviews.map(r => ({ ...r, what: `gave ${+r.rating} stars to` }))]
+    const feed = [...A.activity.marks.map(m => ({ ...m, what: KINDS.filter(([k]) => m[k]).map(k => k[2]).join(', ') })),
+      ...A.activity.reviews.map(r => ({ ...r, what: `gave ${some(+r.rating, 'star')} to` }))]
       .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at)).slice(0, 40);
     S.feed = feed;
     return `<p class="soft">Your code is <span class="code">${esc(p.friend_code)}</span>. Share it, or your handle @${esc(p.handle)}.</p>
@@ -232,32 +252,39 @@
   }
 
   function paintPanel() {
-    $('#panel-title').textContent = tab === 'you' ? S.me?.profile.display_name || 'You' : tab === 'friends' ? 'Friends' : 'Leaderboard';
+    $('#panel-title').textContent = tab === 'you' ? S.me?.profile.display_name || 'You' : tab === 'friends' ? 'Friends' : tab === 'collection' ? 'Your collection' : 'Leaderboard';
     $('#panel-tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-    $('#panel-body').innerHTML = tab === 'you' ? youTab() : tab === 'friends' ? friendsTab() : boardTab();
+    $('#panel-body').innerHTML = tab === 'you' ? youTab() : tab === 'friends' ? friendsTab() : tab === 'collection' ? collectionTab() : boardTab();
   }
 
+  S.openPanel = (which, hood = '') => { tab = which; openHood = hood; armed = false; board = null; sent = null; paintPanel(); openDialog($('#panel')); if (hood) $('#panel-body details[open]')?.scrollIntoView({ block: 'nearest' }); };
+  S.refreshSent = () => { sent = null; if ($('#panel').open) paintPanel(); };
+
   const act = async (fn, done) => {
-    try { await fn(); board = null; await refresh(); paintPanel(); if (done) hooks.toast?.(done); } catch (err) { report(err); }
+    try { await fn(); board = null; await A.refresh(); paintPanel(); if (done) hooks.toast?.(done); } catch (err) { report(err); }
   };
 
   S.init = async options => {
-    ({ api, ...hooks } = options);
-    $('#account').addEventListener('click', () => { tab = 'you'; armed = false; board = null; paintPanel(); openDialog($('#panel')); });
+    hooks = options;
+    $('#account').addEventListener('click', () => S.openPanel('you'));
+    $('#collect').addEventListener('click', () => S.openPanel('collection'));
     document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
       if (e.target === d || e.target.closest('[data-close]')) d.close();
     }));
     $('#authModal').addEventListener('close', () => $('#authModal').classList.remove('show'));
     $('#panel-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.tab; paintPanel(); } });
     $('#panel-body').addEventListener('change', e => {
-      if (e.target.matches('[data-theme-toggle]')) return hooks.setTheme(e.target.checked ? 'elline' : 'lastcall');
       const key = e.target.dataset.setting;
       if (key) act(() => call('PUT', '/me', { [key]: e.target.checked }), 'Saved');
     });
     $('#panel-body').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       const d = b.dataset;
-      if (b.hasAttribute('data-open-signin')) { $('#panel').close(); needUser(); }
+      if (d.bar) { const [slug, lat, lng] = d.bar.split('|'); $('#panel').close(); hooks.showVenue({ slug, lat: +lat, lng: +lng }); }
+      else if (b.hasAttribute('data-all-hoods')) { allHoods = true; paintPanel(); }
+      else if (b.hasAttribute('data-set-home')) H.askHome();
+      else if (b.hasAttribute('data-add-bar')) { $('#panel').close(); hooks.addBar(); }
+      else if (b.hasAttribute('data-open-signin')) { $('#panel').close(); needUser(); }
       else if (b.hasAttribute('data-signout')) { window.signOutUser?.(); $('#panel').close(); }
       else if (b.hasAttribute('data-save-profile')) {
         const body = Object.fromEntries([...$('#panel-body').querySelectorAll('[data-profile]')].map(i => [i.dataset.profile, i.value.trim()]));
@@ -267,9 +294,9 @@
         armed = false;
         act(async () => {
           await call('DELETE', '/me');
-          S.user = null; S.me = null; drafts.clear();        // asking for /me again would create a new profile
+          A.user = null; A.me = null; drafts.clear();        // asking for /me again would create a new profile
           await window.signOutUser?.();
-          await refreshSummary(); $('#panel').close();
+          await A.refreshSummary(); $('#panel').close();
         }, 'Deleted');
       } else if (b.hasAttribute('data-add-friend')) {
         const to = $('#friend-to').value.trim();
@@ -279,22 +306,24 @@
       else if (d.show !== undefined) { $('#panel').close(); hooks.showVenue(S.feed[+d.show]); }
     });
 
-    document.addEventListener('auth-changed', e => {
-      if ((e.detail.user?.uid || null) !== (S.user?.uid || null)) { drafts.clear(); S.me = null; }
-      S.user = e.detail.user || null;
-      paintButton();
-      if (S.user && $('#authModal').open) $('#authModal').close();
-      const then = S.user && pending; pending = null;
-      refresh().then(() => then && then()).catch(report);
+    A.on('user', ({ user, changed }) => {
+      if (changed) { drafts.clear(); rating.clear(); sent = null; openHood = ''; allHoods = false; }
+      if (!user) pending = null;
+      paintButton(); paintCollect();
+      if (user && $('#authModal').open) $('#authModal').close();
+    });
+    A.on('ready', user => {
+      const then = user && pending; pending = null;
+      then?.();
+      // Ask where home is once, after whatever they signed in to do has had its moment.
+      if (user && A.me?.profile.home_hood === null) setTimeout(() => { if (!document.querySelector('dialog[open]') && A.me?.profile.home_hood === null) H.askHome(); }, then ? 2600 : 900);
     });
 
     paintButton();
-    try { await refreshSummary(); S.available = true; } catch { S.available = false; }
-    if (S.available && S.user) await refresh().catch(report);
-    hooks.onChange?.();
+    await A.start(options);
   };
-  S.slugify = slugify;
-  S.near = (v, item) => slugify(item.n) === v.slug && metres(v.lat, v.lng, item.p[0], item.p[1]) <= 200;
+  S.slugify = A.slugify;
+  S.near = A.near;
 
   window.MappySocial = S;
 })();

@@ -47,7 +47,7 @@
       const polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates];
       for (const poly of polys) areas.push([name, poly[0]]);
     }
-    return ([lat, lng]) => {
+    const find = ([lat, lng]) => {
       for (const [name, ring] of areas) {
         let inside = false;
         for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -58,11 +58,29 @@
       }
       return '';
     };
+    find.names = [...new Set(areas.map(a => a[0]))].sort();
+    find.areas = areas;                                     // [name, ring of [lng, lat]] for drawing the outlines
+    return find;
   }
   function townOf(address) {
     const parts = text(address).split(',').map(x => x.trim());
     const i = parts.findIndex((x, n) => n && /^(PA|NJ|DE)\b/.test(x));
     return i > 0 && parts[i - 1].toLowerCase() !== 'philadelphia' ? parts[i - 1] : '';
+  }
+
+  // What somebody types in one address box, for the separate fields the bars are stored with. Units stay with
+  // the street: "600 Washington Ave, Ste 11, Philadelphia, PA 19147, USA". The city is the part before the state.
+  function addressParts(line) {
+    const parts = text(line).split(',').map(text).filter(Boolean);
+    if (parts.length > 1 && /^(USA|US|United States)\.?$/i.test(parts.at(-1))) parts.pop();
+    let state = 'PA', zip = '', end = parts.length;
+    const m = parts.length > 1 && /^(?:(.*\S)\s+)?(PA|NJ|DE|NY|MD|Pennsylvania|New Jersey|Delaware)\.?(?:\s+(\d{5})(?:-\d{4})?)?$/i.exec(parts.at(-1));
+    if (m) {
+      state = ({ pennsylvania: 'PA', 'new jersey': 'NJ', delaware: 'DE' })[m[2].toLowerCase()] || m[2].toUpperCase(); zip = m[3] || '';
+      if (m[1]) parts[end - 1] = m[1]; else parts.length = --end;
+    } else if (parts.length > 1 && /^\d{5}(-\d{4})?$/.test(parts.at(-1))) { zip = parts.pop().slice(0, 5); end--; }
+    const city = end > 1 && !/\d|^(unit|suite|ste|apt|floor|fl|rear)\b/i.test(parts[end - 1]) ? parts.pop() : 'Philadelphia';
+    return { street: parts.join(', '), city, state, zip };
   }
 
   function rating(row) {
@@ -115,7 +133,7 @@
         if (kind || amt !== null) prizes.push([titleCase(kind), amt]);
       }
       v.w.push([[d], s, s + 120, false]);
-      v.nights.push({ d, s, host: text(r.HOST), prizes, music: r.EVENT_TYPE === 'MUSIC_QUIZZO' });
+      v.nights.push({ d, s, host: text(r.HOST), prizes, music: r.EVENT_TYPE === 'MUSIC_QUIZZO', row: r });
     }
     return [...venues.values()].sort((a, b) => a.n.localeCompare(b.n));
   }
@@ -129,7 +147,7 @@
     return rows.flatMap(r => {
       const p = point(r);
       return p ? [{ ...placed(r, hood, p), tables: r.Number_of_Tables, model: text(r.Payment_Model), game: r.Cost_Per_Game ?? null,
-        hour: r.Cost_Per_Hour ?? null, size: text(r.Table_Type), price: text(r.Price) }] : [];
+        hour: r.Cost_Per_Hour ?? null, size: text(r.Table_Type), price: text(r.Price), row: r }] : [];
     });
   }
 
@@ -171,6 +189,6 @@
     return sports(bars, teams, hood);
   }
 
-  const api = { load, happyHours, quizzo, pool, sports, areaFinder, minutes, week };
+  const api = { load, hoodFinder, addressParts, happyHours, quizzo, pool, sports, areaFinder, minutes, week };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.MappyData = api;
 })(this);

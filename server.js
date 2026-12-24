@@ -125,7 +125,7 @@ app.use((req, res, next) => {
 // Every `:id` route in this file looks a document up by Mongo ObjectId. A bad id
 // ("abc", "undefined") used to reach Mongoose and come back as a 500 with a cast
 // error message; now it is a clean 400 before any route code runs.
-const OBJECT_ID_RE = /^[0-9a-fA-F]{24}$/;
+const { OBJECT_ID_RE, asString, clip, pickFields, cleanCoord } = require('./lib/fields');
 app.param('id', (req, res, next, id) => {
   if (!OBJECT_ID_RE.test(id)) return res.status(400).json({ error: 'Invalid id' });
   next();
@@ -157,33 +157,6 @@ function makeLimiter(max, windowMs, message) {
     }
     next();
   };
-}
-
-// Trim a request value to a string of at most `max` characters.
-function clip(v, max = 200) {
-  return asString(v).slice(0, max);
-}
-
-// Pick only the allowed keys from an object, as clipped strings, dropping blanks.
-// `allowed` maps field name -> max length. Anything not listed is discarded, so a
-// submitter can never set `status`, `Verified`, `Notes`, or any other field we did
-// not put on the form.
-function pickFields(source, allowed) {
-  const out = {};
-  if (!source || typeof source !== 'object' || Array.isArray(source)) return out;
-  for (const [key, max] of Object.entries(allowed)) {
-    if (source[key] === undefined || source[key] === null) continue;
-    const val = clip(source[key], max);
-    if (val) out[key] = val;
-  }
-  return out;
-}
-
-// Latitude/longitude from a request, or undefined when missing or out of range.
-function cleanCoord(v, min, max) {
-  if (v === undefined || v === null || v === '') return undefined;
-  const n = Number(v);
-  return Number.isFinite(n) && n >= min && n <= max ? n : undefined;
 }
 
 // ─── Serve static files (your existing site) ────────────────────────────────
@@ -308,6 +281,7 @@ const pendingEditSchema = new mongoose.Schema({
     PRIZE_2_AMOUNT: String,
     HOST:           String,
   },
+  was:          mongoose.Schema.Types.Mixed,          // the same fields on the live bar when the edit was sent
   notes:        String,   // what /submit-edit actually writes (was NOTES, so notes were dropped)
   NOTES:        String,   // kept so edits stored before 2026-12-21 still read back
   submittedBy:  { uid: String, email: String }, // authenticated Firebase user
@@ -516,7 +490,9 @@ function rateLimit(maxPerMinute = 60) {
 }
 
 // Stricter limit for the search endpoint (20/min per IP)
-const searchRateLimit = rateLimit(20);
+// Per visitor. The shared rateLimit() counted everybody behind Railway as one person, and this
+// now runs as people type a bar's name into the add form.
+const searchRateLimit = makeLimiter(60, 60_000, 'Slow down a little and try again in a minute.');
 
 app.get('/api/quizzo', async (req, res) => {
   try {
@@ -537,7 +513,8 @@ app.get('/api/quizzo', async (req, res) => {
 });
 
 // Geocode an address via Nominatim
-app.get('/api/geocode', async (req, res) => {
+const geocodeLimit = makeLimiter(20, 60_000, 'Slow down a little and try again in a minute.');
+app.get('/api/geocode', geocodeLimit, async (req, res) => {
   const { address } = req.query;
   if (!address) return res.status(400).json({ error: 'address is required' });
   try {
@@ -551,23 +528,10 @@ app.get('/api/geocode', async (req, res) => {
   }
 });
 
-// Coerce a request value to a trimmed string (defends downstream code against
-// non-string inputs that survive sanitization, e.g. numbers/arrays).
-function asString(v) {
-  if (v === undefined || v === null) return '';
-  return String(Array.isArray(v) ? v.join(' ') : v).trim();
-}
-
-// Fields a visitor may propose changing on an existing Quizzo bar, with a max length each.
-// This is also the only set an approval will ever write, so a submission cannot reach
-// OCCURRENCE_TYPES, Latitude/Longitude or anything else that is not on the edit form.
-const QUIZZO_EDITABLE_FIELDS = {
-  BUSINESS: 120, Full_Address: 200,
-  ADDRESS_STREET: 200, ADDRESS_UNIT: 40, ADDRESS_CITY: 80, ADDRESS_STATE: 20, ADDRESS_ZIP: 12,
-  WEEKDAY: 12, TIME: 12, EVENT_TYPE: 80,
-  PRIZE_1_TYPE: 80, PRIZE_1_AMOUNT: 20, PRIZE_2_TYPE: 80, PRIZE_2_AMOUNT: 20,
-  HOST: 80,
-};
+// What visitors can send for approval lives in lib/submissions.js (mounted near the end of this
+// file). These lists are also the only fields an approval will ever write, so a submission cannot
+// reach OCCURRENCE_TYPES, Latitude/Longitude or anything else that is not on the edit form.
+const submissionRules = require('./lib/submissions');
 // Prize amounts are Numbers on the live Quizzo model but free text on the form.
 const QUIZZO_NUMERIC_FIELDS = new Set(['PRIZE_1_AMOUNT', 'PRIZE_2_AMOUNT']);
 
@@ -587,81 +551,6 @@ function toQuizzoSet(fields) {
   return set;
 }
 
-// Submit a new bar — GATED: only authenticated users may contribute (SCOPE Phase 2)
-app.post('/submit-bar', verifyFirebaseToken, async (req, res) => {
-  try {
-    const { businessName, streetAddress, city, state, zip, neighborhood,
-            fullAddress, lat, lng, weekday, time,
-            firstPrize, firstPrizeAmount, secondPrize, secondPrizeAmount,
-            host, notes } = req.body;
-
-    const name = clip(businessName, 120);
-    if (!name) return res.status(400).json({ error: 'Business name is required' });
-
-    // 2026-12-21: bad coordinates used to be stored as NaN or 999 and later broke the
-    // map marker for that bar. Out-of-range values are now dropped (admin can geocode).
-    const latitude  = cleanCoord(lat, -90, 90);
-    const longitude = cleanCoord(lng, -180, 180);
-
-    const submission = new Pending({
-      BUSINESS:       name.toUpperCase(),
-      ADDRESS:        clip(fullAddress, 200) || clip(streetAddress, 200),
-      ADDRESS_STREET: clip(streetAddress, 200),
-      ADDRESS_CITY:   clip(city, 80) || 'Philadelphia',
-      ADDRESS_STATE:  clip(state, 20) || 'PA',
-      ADDRESS_ZIP:    clip(zip, 12),
-      NEIGHBORHOOD:   clip(neighborhood, 80).toUpperCase(),
-      Latitude:       latitude,
-      Longitude:      longitude,
-      WEEKDAY:        clip(weekday, 12).toUpperCase(),
-      TIME:           clip(time, 12),
-      PRIZE_1_TYPE:   clip(firstPrize, 80),
-      PRIZE_1_AMOUNT: clip(firstPrizeAmount, 20),
-      PRIZE_2_TYPE:   clip(secondPrize, 80),
-      PRIZE_2_AMOUNT: clip(secondPrizeAmount, 20),
-      HOST:           clip(host, 80).toUpperCase(),
-      NOTES:          clip(notes, 1000),
-      submittedBy:    { uid: req.firebaseUser.uid, email: req.firebaseUser.email },
-    });
-
-    await submission.save();
-    res.json({ success: true, message: 'Submission received — thanks!' });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// Submit an edit to an existing bar — GATED: only authenticated users (SCOPE Phase 2)
-app.post('/submit-edit', verifyFirebaseToken, async (req, res) => {
-  try {
-    const { originalBusiness, originalId, changes, notes } = req.body;
-    const business = clip(originalBusiness, 120);
-    if (!business) return res.status(400).json({ error: 'originalBusiness is required' });
-
-    // 2026-12-21: only fields on the edit form are accepted, each clipped to a sane
-    // length. A malformed originalId used to throw a Mongoose cast error (500); it is
-    // now ignored and the bar is matched by name instead.
-    const cleanChanges = pickFields(changes, QUIZZO_EDITABLE_FIELDS);
-    const cleanNotes   = clip(notes, 1000);
-    if (!Object.keys(cleanChanges).length && !cleanNotes) {
-      return res.status(400).json({ error: 'Nothing to change. Fill in at least one field.' });
-    }
-    const id = asString(originalId);
-
-    const edit = new PendingEdit({
-      originalBusiness: business,
-      originalId:       OBJECT_ID_RE.test(id) ? id : undefined,
-      changes:          cleanChanges,
-      notes:            cleanNotes,
-      submittedBy:      { uid: req.firebaseUser.uid, email: req.firebaseUser.email },
-    });
-    await edit.save();
-    res.json({ success: true, message: 'Edit submitted for review — thanks!' });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
 // ═══════════════════════════════════════════════════════════════════════════════
 // ADMIN ROUTES  (all require x-admin-token header)
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -669,11 +558,13 @@ app.post('/submit-edit', verifyFirebaseToken, async (req, res) => {
 // Get all pending submissions
 app.get('/admin/pending', adminAuth, async (req, res) => {
   try {
-    const [submissions, edits] = await Promise.all([
+    const [submissions, edits, bars] = await Promise.all([
       Pending.find(reviewableFilter()).lean(),
       PendingEdit.find(reviewableFilter()).lean(),
+      Quizzo.find({}).lean(),
     ]);
-    res.json({ submissions, edits });
+    // Each card shows what approving would write, next to what the live map says now.
+    res.json(submissionRules.forReview('qz', { submissions, edits }, bars));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -729,10 +620,15 @@ async function explainNoClaim(Model, id, res) {
   return res.status(409).json({ error: `This submission is ${what}. Refresh the page to see its current state.`, status: doc.status });
 }
 
-// Reject = a conditional update, so it can only ever move a PENDING document.
-async function rejectPending(Model, req, res) {
+// Reject = a conditional update, so it can only ever move a document still on the review list.
+// `Live` is the collection an approved copy would be in: a crash can leave a bar live with its card
+// still waiting, and rejecting that card would hide it while the bar stayed on the map.
+async function rejectPending(Model, req, res, Live) {
+  if (Live && await Live.exists({ _id: req.params.id })) {
+    return res.status(409).json({ error: 'This bar is already on the map. Press Approve to finish, then remove it in its Bars tab if it should not be there.' });
+  }
   const doc = await Model.findOneAndUpdate(
-    { _id: req.params.id, status: 'pending' },
+    { _id: req.params.id, ...reviewableFilter() },
     { $set: { status: 'rejected', reviewedAt: new Date() } },
     { new: true }
   );
@@ -754,8 +650,60 @@ async function exportCsvSafely() {
   catch (e) { console.error('[exportCsv] failed (approval already saved):', e.message); }
 }
 
-// Fields an admin may override on the approval card, on top of the editable set.
-const QUIZZO_APPROVE_OVERRIDES = { ...QUIZZO_EDITABLE_FIELDS, NEIGHBORHOOD: 80 };
+// Approve an edit to a live bar. Quizzo and pool differ only in the models and field names passed in.
+async function approveEdit(req, res, { Edits, Live, name, original, toSet, done = async () => {} }) {
+  const id = req.params.id;
+  let claimed = null, applied = false;   // once the write is tried, an error must NOT release the claim
+  const refuse = async (status, error) => { await releaseClaim(Edits, id); res.status(status).json({ error }); };
+  try {
+    claimed = await claimPending(Edits, id);
+    if (!claimed) return await explainNoClaim(Edits, id, res);
+    const edit = claimed.toObject();
+
+    // Only fields on the edit form are ever written, whatever is stored on the document.
+    const set = toSet(edit.changes);
+    if (!Object.keys(set).length) return await refuse(400, 'This edit has no field changes to apply (only a note). Read the note and reject it, or change the bar by hand.');
+
+    // By _id when the edit has one. Without it (edits stored before ids were sent), match by name, but
+    // refuse when the name is not unique rather than edit whichever bar Mongo returns first.
+    const found = await Live.find(edit.originalId ? { _id: edit.originalId } : exactNameFilter(name, edit[original])).limit(2).lean();
+    if (!found.length) return await refuse(404, `The bar "${edit[original]}" was not found. It may have been renamed or removed.`);
+    if (found.length > 1) return await refuse(409, `More than one bar is named "${edit[original]}" and this edit does not say which. Change it by hand, then reject the edit.`);
+    const live = found[0];
+    submissionRules.refuseIfOtherBar(live[name], edit[original], set[name]);
+    submissionRules.refuseIfStale(live, edit.was, set);         // changed since the visitor sent it
+    submissionRules.refuseIfStale(live, req.body?.seen, set, 'Refresh the page and look again.');   // changed since the card loaded
+
+    // Remember which bar this is, so a rename that goes live before its status is saved can still be finished.
+    if (!edit.originalId) await Edits.updateOne({ _id: id }, { $set: { originalId: live._id } });
+    applied = true;   // set before the write: if the connection drops we cannot know whether it landed
+    const updated = await Live.findOneAndUpdate({ _id: live._id }, { $set: set }, { new: true });
+    if (!updated) return await refuse(404, 'That bar was deleted a moment ago. Refresh the page.');
+    // The change is live. If the status cannot be saved the card comes back once the claim expires, and
+    // approving it again finds the new values already there and only finishes the status.
+    try { await markReviewed(Edits, id, 'approved'); }
+    catch (e) { console.error('[approve-edit] applied but status update failed for', String(id), e.message); }
+    await done();
+    res.json({ success: true, updated });
+  } catch (err) {
+    if (claimed && !applied) await releaseClaim(Edits, id);
+    res.status(err.status || 500).json({ error: err.message });
+  }
+}
+const QUIZZO_EDITS = { name: 'BUSINESS', original: 'originalBusiness', toSet: changes => toQuizzoSet(submissionRules.cleanQuizzoChanges(changes)), done: exportCsvSafely };
+const POOL_EDITS   = { name: 'Name', original: 'originalName', toSet: changes => submissionRules.cleanPoolChanges(changes) };
+
+// Reject an edit, unless an approval already applied it and only its status is unfinished.
+async function rejectEdit(req, res, { Edits, Live, name, original, toSet }) {
+  const edit = await Edits.findOne({ _id: req.params.id, status: 'processing' }).lean();
+  if (edit) {
+    let set = {};
+    try { set = toSet(edit.changes); } catch { /* unreadable, so it was never applied */ }
+    const live = await Live.findOne(edit.originalId ? { _id: edit.originalId } : exactNameFilter(name, edit[original])).lean();
+    if (submissionRules.alreadyLive(live, set)) return res.status(409).json({ error: 'This edit is already on the map. Press Apply Edit to finish, then change the bar in its Bars tab if it is wrong.' });
+  }
+  return rejectPending(Edits, req, res);
+}
 
 // Approve a new bar submission
 app.post('/admin/approve/:id', adminAuth, async (req, res) => {
@@ -766,122 +714,50 @@ app.post('/admin/approve/:id', adminAuth, async (req, res) => {
     claimed = await claimPending(Pending, id);
     if (!claimed) return await explainNoClaim(Pending, id, res);
 
-    // Admin overrides from the approval card win; everything else comes from what the
-    // visitor submitted. Before 2026-12-21 the street, city, state, zip, neighborhood and
-    // coordinates were thrown away here, so every approved bar landed with no address
+    // What is on the approval card wins, cleared fields included; everything else comes from
+    // what the visitor submitted. Before 2026-12-21 the street, city, state, zip, neighborhood
+    // and coordinates were thrown away here, so every approved bar landed with no address
     // and no map pin.
-    const o = pickFields(req.body, QUIZZO_APPROVE_OVERRIDES);
-    const s = claimed;
-    const merged = {
-      BUSINESS:       o.BUSINESS       || s.BUSINESS,
-      TIME:           o.TIME           || s.TIME,
-      WEEKDAY:        o.WEEKDAY        || s.WEEKDAY,
-      EVENT_TYPE:     o.EVENT_TYPE,
-      NEIGHBORHOOD:   o.NEIGHBORHOOD   || s.NEIGHBORHOOD,
-      ADDRESS_STREET: o.ADDRESS_STREET || s.ADDRESS_STREET,
-      ADDRESS_UNIT:   o.ADDRESS_UNIT,
-      ADDRESS_CITY:   o.ADDRESS_CITY   || s.ADDRESS_CITY,
-      ADDRESS_STATE:  o.ADDRESS_STATE  || s.ADDRESS_STATE,
-      ADDRESS_ZIP:    o.ADDRESS_ZIP    || s.ADDRESS_ZIP,
-      PRIZE_1_TYPE:   o.PRIZE_1_TYPE   || s.PRIZE_1_TYPE,
-      PRIZE_1_AMOUNT: o.PRIZE_1_AMOUNT || s.PRIZE_1_AMOUNT,
-      PRIZE_2_TYPE:   o.PRIZE_2_TYPE   || s.PRIZE_2_TYPE,
-      PRIZE_2_AMOUNT: o.PRIZE_2_AMOUNT || s.PRIZE_2_AMOUNT,
-      HOST:           o.HOST           || s.HOST,
-      Full_Address:   o.Full_Address   || s.ADDRESS,
-    };
-    // Drop blanks, then convert the numeric prize amounts the same way edits do.
-    const clean = {};
-    for (const [k, v] of Object.entries(merged)) if (v !== undefined && v !== null && String(v).trim() !== '') clean[k] = String(v).trim();
-    const doc = toQuizzoSet(clean);
-    if (!doc.BUSINESS) { await releaseClaim(Pending, id); return res.status(400).json({ error: 'This submission has no business name.' }); }
-    if (Number.isFinite(s.Latitude))  doc.Latitude  = s.Latitude;
-    if (Number.isFinite(s.Longitude)) doc.Longitude = s.Longitude;
+    const doc = toQuizzoSet(submissionRules.quizzoForApproval(claimed.toObject(), req.body));
+    if (Number.isFinite(claimed.Latitude))  doc.Latitude  = claimed.Latitude;
+    if (Number.isFinite(claimed.Longitude)) doc.Longitude = claimed.Longitude;
 
-    const newBar = new Quizzo(doc);
-    await newBar.save();
+    const { bar: newBar, already } = await submissionRules.insertOnce(Quizzo, claimed._id, doc);
     inserted = true;
     try {
       await markReviewed(Pending, id, 'approved');
     } catch (e) {
-      // The bar is live. Leave the submission claimed ('processing') rather than handing
-      // it back to the pending list, where a second approve would insert it again.
+      // The bar is live. The card comes back once the claim expires, and approving it again
+      // finds the bar already there (same id) and only finishes the status.
       console.error('[approve] bar inserted but status update failed for', String(id), e.message);
     }
 
     await exportCsvSafely(); // regenerate CSV so the map stays in sync
-    res.json({ success: true, insertedId: newBar._id, hasCoordinates: Number.isFinite(doc.Latitude) && Number.isFinite(doc.Longitude) });
+    res.json({ success: true, insertedId: newBar._id, already, hasCoordinates: Number.isFinite(doc.Latitude) && Number.isFinite(doc.Longitude) });
   } catch (err) {
     // Nothing live changed if we got here before the insert finished, so hand the
     // submission back to the pending list instead of leaving it claimed.
     if (claimed && !inserted) await releaseClaim(Pending, id);
-    res.status(500).json({ error: err.message });
+    res.status(err.status || 500).json({ error: err.message });
   }
 });
 
 // Reject a new bar submission
 app.post('/admin/reject/:id', adminAuth, async (req, res) => {
   try {
-    await rejectPending(Pending, req, res);
+    await rejectPending(Pending, req, res, Quizzo);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
 // Approve an edit
-app.post('/admin/approve-edit/:id', adminAuth, async (req, res) => {
-  const id = req.params.id;
-  let claimed = null;
-  try {
-    claimed = await claimPending(PendingEdit, id);
-    if (!claimed) return await explainNoClaim(PendingEdit, id, res);
-
-    // Only fields on the edit form are ever written, whatever is stored on the document.
-    const raw = claimed.changes && typeof claimed.changes.toObject === 'function' ? claimed.changes.toObject() : claimed.changes;
-    const set = toQuizzoSet(pickFields(raw, QUIZZO_EDITABLE_FIELDS));
-    if (!Object.keys(set).length) {
-      await releaseClaim(PendingEdit, id);
-      return res.status(400).json({ error: 'This edit has no field changes to apply (only a note). Read the note and reject it, or change the bar by hand.' });
-    }
-
-    // Find the bar by _id if we have it. Without one (edits stored before ids were
-    // sent), match by name, but refuse when the name is not unique rather than
-    // silently editing whichever bar Mongo returns first.
-    let filter;
-    if (claimed.originalId) {
-      filter = { _id: claimed.originalId };
-    } else {
-      const matches = await Quizzo.find(exactNameFilter('BUSINESS', claimed.originalBusiness)).select('_id').limit(2).lean();
-      if (matches.length === 0) {
-        await releaseClaim(PendingEdit, id);
-        return res.status(404).json({ error: `No bar named "${claimed.originalBusiness}" was found. It may have been renamed or removed.` });
-      }
-      if (matches.length > 1) {
-        await releaseClaim(PendingEdit, id);
-        return res.status(409).json({ error: `More than one bar is named "${claimed.originalBusiness}" and this edit does not say which. Change it by hand, then reject the edit.` });
-      }
-      filter = { _id: matches[0]._id };
-    }
-
-    const updated = await Quizzo.findOneAndUpdate(filter, { $set: set }, { new: true });
-    if (!updated) {
-      await releaseClaim(PendingEdit, id);
-      return res.status(404).json({ error: 'Original bar not found in the live Quizzo data. It may have been deleted.' });
-    }
-
-    await markReviewed(PendingEdit, id, 'approved');
-    await exportCsvSafely();
-    res.json({ success: true, updated });
-  } catch (err) {
-    if (claimed) await releaseClaim(PendingEdit, id);
-    res.status(500).json({ error: err.message });
-  }
-});
+app.post('/admin/approve-edit/:id', adminAuth, (req, res) => approveEdit(req, res, { Edits: PendingEdit, Live: Quizzo, ...QUIZZO_EDITS }));
 
 // Reject an edit
 app.post('/admin/reject-edit/:id', adminAuth, async (req, res) => {
   try {
-    await rejectPending(PendingEdit, req, res);
+    await rejectEdit(req, res, { Edits: PendingEdit, Live: Quizzo, ...QUIZZO_EDITS });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -1085,6 +961,7 @@ const pendingPoolBarEditSchema = new mongoose.Schema({
   originalId:   mongoose.Schema.Types.ObjectId,
   originalName: { type: String, required: true },
   changes:      mongoose.Schema.Types.Mixed,
+  was:          mongoose.Schema.Types.Mixed,    // the same fields on the live bar when the edit was sent
   notes:        String,
   submittedBy:  { uid: String, email: String }, // authenticated Firebase user
   submittedAt:  { type: Date, default: Date.now },
@@ -1093,111 +970,53 @@ const pendingPoolBarEditSchema = new mongoose.Schema({
   reviewedAt:   Date,
 }, { collection: 'pending_pool_bar_edits' });
 
+// Happy hour and sports bars (2026-12-24). The admin applies these by hand, because the Python
+// pipeline owns the happy hour data; "approved" here means "done", nothing live is written.
+const pendingSuggestionSchema = new mongoose.Schema({
+  map:          { type: String, required: true },   // hh | sp
+  kind:         { type: String, required: true },   // new | edit
+  name:         { type: String, required: true },
+  lat:          Number,
+  lng:          Number,
+  changes:      mongoose.Schema.Types.Mixed,
+  was:          mongoose.Schema.Types.Mixed,        // sent by the visitor's page, for reading only
+  notes:        String,
+  submittedBy:  { uid: String, email: String },
+  submittedAt:  { type: Date, default: Date.now },
+  status:       { type: String, default: 'pending' },
+  claimedAt:    Date,
+  reviewedAt:   Date,
+}, { collection: 'pending_suggestions' });
+
 const PendingPoolBar     = mappyHourDb.model('PendingPoolBar',     pendingPoolBarSchema);
 const PendingPoolBarEdit = mappyHourDb.model('PendingPoolBarEdit', pendingPoolBarEditSchema);
+const PendingSuggestion  = mappyHourDb.model('PendingSuggestion',  pendingSuggestionSchema);
 
-// Fields the pool forms may send (text values with a max length each). Everything else in a
-// request body is ignored. Numbers (tables, costs) and coordinates are handled separately.
-const POOL_SUBMIT_TEXT_FIELDS = {
-  yelpAlias: 120, streetAddress: 200, city: 80, state: 20, zip: 12,
-  neighborhood: 80, paymentModel: 60, notes: 1000,
-};
-const POOL_EDITABLE_TEXT    = { Name: 120, Address: 200, Payment_Model: 60 };
-const POOL_EDITABLE_NUMBERS = { Number_of_Tables: 200, Cost_Per_Game: 1000, Cost_Per_Hour: 1000 };
-
-// GATED: only authenticated users may contribute (SCOPE Phase 2)
-app.post('/submit-pool-bar', verifyFirebaseToken, async (req, res) => {
+app.get('/admin/suggestions', adminAuth, async (req, res) => {
   try {
-    const body = req.body || {};
-    const name = clip(body.name, 120);
-    if (!name) return res.status(400).json({ error: 'Bar name is required' });
-    const yelpAlias = clip(body.yelpAlias, 120);
-
-    // 2026-12-21: this used to spread the whole request body into the document, so a
-    // submitter could set `status`, `yelpData` (copied onto the live bar at approval) or
-    // any other field. Now only the form's own fields are kept, clipped and range-checked.
-    let enriched = {
-      ...pickFields(body, POOL_SUBMIT_TEXT_FIELDS),
-      name,
-      Latitude:    cleanCoord(body.Latitude, -90, 90),
-      Longitude:   cleanCoord(body.Longitude, -180, 180),
-      numTables:   cleanCoord(body.numTables, 0, 200),
-      costPerGame: cleanCoord(body.costPerGame, 0, 1000),
-      costPerHour: cleanCoord(body.costPerHour, 0, 1000),
-      submittedBy: { uid: req.firebaseUser.uid, email: req.firebaseUser.email },
-    };
-
-    // If no Yelp alias supplied, try to find it automatically
-    if (!yelpAlias) {
-      try {
-        const location = [clip(body.city, 80) || 'Philadelphia', clip(body.state, 20) || 'PA'].filter(Boolean).join(', ');
-        const searchData = await yelpGet(`/v3/businesses/search?term=${encodeURIComponent(name)}&location=${encodeURIComponent(location)}&categories=bars,restaurants&limit=3`);
-        const biz = (searchData.businesses || [])[0];
-        if (biz) {
-          enriched.yelpAlias = biz.alias;
-          // Fetch full details for hours, website, etc.
-          const details = await yelpGet(`/v3/businesses/${encodeURIComponent(biz.alias)}`);
-          const hoursOpen = details.hours?.[0]?.open || [];
-          const dayNames = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-          const hoursMap = {};
-          hoursOpen.forEach(slot => {
-            const day = dayNames[slot.day];
-            const fmt = h => { const hh = parseInt(h.slice(0,2),10); const mm = h.slice(2); return `${hh%12||12}:${mm} ${hh>=12?'PM':'AM'}`; };
-            hoursMap[day] = (hoursMap[day] ? hoursMap[day] + ', ' : '') + `${fmt(slot.start)} - ${fmt(slot.end)}`;
-          });
-          enriched.yelpData = {
-            'Yelp Alias':  biz.alias,
-            'Yelp Rating': details.rating || biz.rating,
-            Phone:         details.display_phone || details.phone || '',
-            Website:       details.url || '',
-            Price:         details.price || '',
-            Categories:    (details.categories || []).map(c => c.title).join(', '),
-            ...hoursMap,
-          };
-        }
-      } catch (yelpErr) {
-        console.warn('Yelp auto-lookup failed for submission:', yelpErr.message);
-      }
-    }
-
-    const sub = new PendingPoolBar(enriched);
-    await sub.save();
-    res.json({ success: true, message: 'Pool bar submission received — thanks!' });
+    res.json({ suggestions: await PendingSuggestion.find(reviewableFilter()).sort({ submittedAt: 1 }).lean() });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// GATED: only authenticated users may contribute (SCOPE Phase 2)
-app.post('/submit-pool-bar-edit', verifyFirebaseToken, async (req, res) => {
+app.post('/admin/suggestion-done/:id', adminAuth, async (req, res) => {
   try {
-    const { originalId, originalName, changes, notes } = req.body;
-    const original = clip(originalName, 120);
-    if (!original) return res.status(400).json({ error: 'originalName is required' });
+    const doc = await PendingSuggestion.findOneAndUpdate(
+      { _id: req.params.id, status: 'pending' },
+      { $set: { status: 'approved', reviewedAt: new Date() } },
+      { new: true }
+    );
+    if (!doc) return await explainNoClaim(PendingSuggestion, req.params.id, res);
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 
-    // Only fields on the pool edit form are accepted (this was an open Mixed object, so a
-    // submitter could propose `Verified: true` or rewrite `Website` and an admin approval
-    // would write it). Numbers are range-checked; a bad originalId falls back to the name.
-    const cleanChanges = pickFields(changes, POOL_EDITABLE_TEXT);
-    for (const [key, max] of Object.entries(POOL_EDITABLE_NUMBERS)) {
-      const n = cleanCoord(changes && changes[key], 0, max);
-      if (n !== undefined) cleanChanges[key] = n;
-    }
-    const cleanNotes = clip(notes, 1000);
-    if (!Object.keys(cleanChanges).length && !cleanNotes) {
-      return res.status(400).json({ error: 'Nothing to change. Fill in at least one field.' });
-    }
-    const id = asString(originalId);
-
-    const edit = new PendingPoolBarEdit({
-      originalId: OBJECT_ID_RE.test(id) ? id : undefined,
-      originalName: original,
-      changes: cleanChanges,
-      notes: cleanNotes,
-      submittedBy: { uid: req.firebaseUser.uid, email: req.firebaseUser.email },
-    });
-    await edit.save();
-    res.json({ success: true, message: 'Pool bar edit submitted for review — thanks!' });
+app.post('/admin/suggestion-reject/:id', adminAuth, async (req, res) => {
+  try {
+    await rejectPending(PendingSuggestion, req, res);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -1205,11 +1024,12 @@ app.post('/submit-pool-bar-edit', verifyFirebaseToken, async (req, res) => {
 
 app.get('/admin/pending-pool-bars', adminAuth, async (req, res) => {
   try {
-    const [submissions, edits] = await Promise.all([
+    const [submissions, edits, bars] = await Promise.all([
       PendingPoolBar.find(reviewableFilter()).lean(),
       PendingPoolBarEdit.find(reviewableFilter()).lean(),
+      PoolBar.find({}).lean(),
     ]);
-    res.json({ submissions, edits });
+    res.json(submissionRules.forReview('pl', { submissions, edits }, bars));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -1218,7 +1038,6 @@ app.get('/admin/pending-pool-bars', adminAuth, async (req, res) => {
 
 // ─── Pool submission approve/reject ────────────────────────────────────────
 // Same claim-then-act pattern as the quizzo approvals above (see claimPending).
-const POOL_APPROVE_OVERRIDE_TEXT = { name: 120, streetAddress: 200, city: 80, state: 20, neighborhood: 80, paymentModel: 60 };
 
 app.post('/admin/approve-pool-submission/:id', adminAuth, async (req, res) => {
   const id = req.params.id;
@@ -1229,29 +1048,17 @@ app.post('/admin/approve-pool-submission/:id', adminAuth, async (req, res) => {
     if (!claimed) return await explainNoClaim(PendingPoolBar, id, res);
     const sub = claimed;
 
-    const o  = pickFields(req.body, POOL_APPROVE_OVERRIDE_TEXT);
-    // Admin-typed numbers: a non-number used to throw a CastError and a 500.
-    const on = {
-      numTables:   cleanCoord(req.body && req.body.numTables, 0, 200),
-      costPerGame: cleanCoord(req.body && req.body.costPerGame, 0, 1000),
-      costPerHour: cleanCoord(req.body && req.body.costPerHour, 0, 1000),
-    };
+    const o  = submissionRules.poolForApproval(sub.toObject(), req.body);   // the card wins, cleared fields included
     const yd = sub.yelpData || {};
-    const street = o.streetAddress || sub.streetAddress;
-    const city   = o.city          || sub.city;
-    const state  = o.state         || sub.state;
-    const addressParts = [street, city, state].filter(Boolean).join(', ');
-    // The zip was collected but dropped; append it when we built the address from parts.
-    const address = sub.zip && city && state ? `${addressParts} ${sub.zip}` : addressParts;
-    const pick = (a, b) => (a !== undefined && a !== null ? a : (b !== undefined && b !== null ? b : null));
+    const address = [o.streetAddress, o.city, [o.state, o.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 
-    const bar = new PoolBar({
-      Name:             o.name          || sub.name,
+    const { bar, already } = await submissionRules.insertOnce(PoolBar, sub._id, {
+      Name:             o.name,
       'Yelp Alias':     sub.yelpAlias   || yd['Yelp Alias'] || null,
       Address:          address,
       Latitude:         sub.Latitude,
       Longitude:        sub.Longitude,
-      Neighborhood:     o.neighborhood  || sub.neighborhood,
+      Neighborhood:     o.neighborhood,
       Phone:            yd.Phone    || null,
       Website:          yd.Website  || null,
       'Yelp Rating':    yd['Yelp Rating'] || null,
@@ -1259,87 +1066,39 @@ app.post('/admin/approve-pool-submission/:id', adminAuth, async (req, res) => {
       Categories:       yd.Categories ? [yd.Categories] : [],
       Monday:    yd.Monday,    Tuesday:   yd.Tuesday,   Wednesday: yd.Wednesday,
       Thursday:  yd.Thursday,  Friday:    yd.Friday,    Saturday:  yd.Saturday,  Sunday: yd.Sunday,
-      Number_of_Tables: pick(on.numTables,   sub.numTables),
-      Payment_Model:    o.paymentModel  || sub.paymentModel,
-      Cost_Per_Game:    pick(on.costPerGame, sub.costPerGame),
-      Cost_Per_Hour:    pick(on.costPerHour, sub.costPerHour),
+      Number_of_Tables: o.numTables,
+      Payment_Model:    o.paymentModel,
+      Cost_Per_Game:    o.costPerGame,
+      Cost_Per_Hour:    o.costPerHour,
       Notes:            sub.notes,
       Verified:         false,
     });
-    await bar.save();
     inserted = true;
     try {
       await markReviewed(PendingPoolBar, id, 'approved');
     } catch (e) {
       console.error('[approve-pool] bar inserted but status update failed for', String(id), e.message);
     }
-    res.json({ success: true, insertedId: bar._id });
+    res.json({ success: true, insertedId: bar._id, already });
   } catch (err) {
     if (claimed && !inserted) await releaseClaim(PendingPoolBar, id);
-    res.status(500).json({ error: err.message });
+    res.status(err.status || 500).json({ error: err.message });
   }
 });
 
 app.post('/admin/reject-pool-submission/:id', adminAuth, async (req, res) => {
   try {
-    await rejectPending(PendingPoolBar, req, res);
+    await rejectPending(PendingPoolBar, req, res, PoolBar);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-app.post('/admin/approve-pool-edit/:id', adminAuth, async (req, res) => {
-  const id = req.params.id;
-  let claimed = null;
-  try {
-    claimed = await claimPending(PendingPoolBarEdit, id);
-    if (!claimed) return await explainNoClaim(PendingPoolBarEdit, id, res);
-
-    // Only the pool edit form's fields can be written, whatever the stored changes hold.
-    const raw = claimed.changes && typeof claimed.changes === 'object' ? claimed.changes : {};
-    const set = pickFields(raw, POOL_EDITABLE_TEXT);
-    for (const [key, max] of Object.entries(POOL_EDITABLE_NUMBERS)) {
-      const n = cleanCoord(raw[key], 0, max);
-      if (n !== undefined) set[key] = n;
-    }
-    if (!Object.keys(set).length) {
-      await releaseClaim(PendingPoolBarEdit, id);
-      return res.status(400).json({ error: 'This edit has no field changes to apply (only a note). Read the note and reject it, or change the bar by hand.' });
-    }
-
-    let filter;
-    if (claimed.originalId) {
-      filter = { _id: claimed.originalId };
-    } else {
-      const matches = await PoolBar.find(exactNameFilter('Name', claimed.originalName)).select('_id').limit(2).lean();
-      if (matches.length === 0) {
-        await releaseClaim(PendingPoolBarEdit, id);
-        return res.status(404).json({ error: `No pool bar named "${claimed.originalName}" was found. It may have been renamed or removed.` });
-      }
-      if (matches.length > 1) {
-        await releaseClaim(PendingPoolBarEdit, id);
-        return res.status(409).json({ error: `More than one pool bar is named "${claimed.originalName}" and this edit does not say which. Change it by hand, then reject the edit.` });
-      }
-      filter = { _id: matches[0]._id };
-    }
-
-    const updated = await PoolBar.findOneAndUpdate(filter, { $set: set }, { new: true });
-    if (!updated) {
-      await releaseClaim(PendingPoolBarEdit, id);
-      return res.status(404).json({ error: 'Pool bar not found. It may have been deleted.' });
-    }
-
-    await markReviewed(PendingPoolBarEdit, id, 'approved');
-    res.json({ success: true, updated });
-  } catch (err) {
-    if (claimed) await releaseClaim(PendingPoolBarEdit, id);
-    res.status(500).json({ error: err.message });
-  }
-});
+app.post('/admin/approve-pool-edit/:id', adminAuth, (req, res) => approveEdit(req, res, { Edits: PendingPoolBarEdit, Live: PoolBar, ...POOL_EDITS }));
 
 app.post('/admin/reject-pool-edit/:id', adminAuth, async (req, res) => {
   try {
-    await rejectPending(PendingPoolBarEdit, req, res);
+    await rejectEdit(req, res, { Edits: PendingPoolBarEdit, Live: PoolBar, ...POOL_EDITS });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -2076,36 +1835,7 @@ app.get('/api/me', verifyFirebaseToken, (req, res) => {
   res.json({ uid, email, name, picture });
 });
 
-// Returns the signed-in user's own contribution history (new bars + edits,
-// across both quizzo and pool collections) for the profile page. Scoped to the
-// caller's verified uid, so a user can only ever see their own submissions.
-app.get('/api/my-submissions', verifyFirebaseToken, async (req, res) => {
-  try {
-    const uid = req.firebaseUser.uid;
-    const by  = { 'submittedBy.uid': uid };
-    const [bars, edits, poolBars, poolEdits] = await Promise.all([
-      Pending.find(by).sort({ submittedAt: -1 }).lean(),
-      PendingEdit.find(by).sort({ submittedAt: -1 }).lean(),
-      PendingPoolBar.find(by).sort({ submittedAt: -1 }).lean(),
-      PendingPoolBarEdit.find(by).sort({ submittedAt: -1 }).lean(),
-    ]);
-    const norm = (items, kind) => items.map(i => ({
-      kind,                                                  // new-bar | edit | new-pool-bar | pool-edit
-      name:        i.BUSINESS || i.name || i.originalBusiness || i.originalName || '—',
-      status:      i.status || 'pending',
-      submittedAt: i.submittedAt,
-    }));
-    const submissions = [
-      ...norm(bars, 'new-bar'),
-      ...norm(poolBars, 'new-pool-bar'),
-      ...norm(edits, 'edit'),
-      ...norm(poolEdits, 'pool-edit'),
-    ].sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
-    res.json({ submissions });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
+// GET /api/my-submissions (the caller's own history) is in lib/submissions.js.
 
 // ─── In-memory captcha token store (survives the captcha→password step) ─────
 // `crypto` is required once near the top of the file.
@@ -2438,7 +2168,9 @@ const social = require('./lib/social');
 // Only bars the maps show can be starred or reviewed. The list is this server's own four feeds,
 // read back over localhost so there is one definition of "on the map".
 const { createDirectory } = require('./lib/bar-directory');
+const hoodOf = require('./lib/hoods');
 const barDirectory = createDirectory({
+  hoodOf,
   fetchFeed: async name => {
     const res = await fetch(`http://127.0.0.1:${PORT}/api/${name}`);
     if (!res.ok) throw new Error(`${name} feed answered ${res.status}`);
@@ -2448,6 +2180,8 @@ const barDirectory = createDirectory({
 app.use('/api/social', social.createSocialRouter({
   store: social.mongoStore(mappyHourDb, mongoose),
   findBar: barDirectory.find,
+  listBars: barDirectory.list,
+  hoods: hoodOf.names,
   requireUser: verifyFirebaseToken,
   optionalUser: async (req) => {
     const header = req.headers.authorization || '';
@@ -2461,7 +2195,70 @@ app.use('/api/social', social.createSocialRouter({
   contributions: social.mongoContributions({
     added: [Pending, PendingPoolBar],
     edits: [PendingEdit, PendingPoolBarEdit],
+    suggestions: PendingSuggestion,
   }),
+}));
+
+// ─── Submissions: new bars, edits, suggestions (2026-12-24) ──────────────────
+// One email per submission, sent after it is saved. Without RESEND_API_KEY the email is only
+// logged. NOTIFY_EMAIL defaults to the first admin address.
+const { createNotifier } = require('./lib/notify');
+const { metres } = require('./public/js/collection.js');
+const notifyOwner = createNotifier({
+  apiKey:   process.env.RESEND_API_KEY,
+  to:       process.env.NOTIFY_EMAIL || ADMIN_EMAILS[0],
+  from:     process.env.NOTIFY_FROM || 'Mappy Hour <onboarding@resend.dev>',
+  adminUrl: 'https://www.philly-mappy-hour.com/admin.html',
+});
+
+// Yelp's record for a pool bar somebody just added: phone, hours, rating.
+async function lookupPoolBar({ name, location, lat, lng }) {
+  const found = await yelpGet(`/v3/businesses/search?term=${encodeURIComponent(name)}&location=${encodeURIComponent(location)}&categories=bars,restaurants&limit=3`);
+  // Only a business with the same name: the first hit used to be taken whatever it was, which
+  // could put another bar's phone and hours on the map.
+  // With a pin it must also be within 300 m of it; without one the name must match exactly.
+  const wanted = social.slugify(name);
+  const biz = (found.businesses || []).find(b => {
+    const slug = social.slugify(b.name), at = b.coordinates || {};
+    if (lat === undefined || lng === undefined) return slug === wanted;
+    if (!Number.isFinite(at.latitude) || !Number.isFinite(at.longitude) || metres({ lat, lng }, { lat: at.latitude, lng: at.longitude }) > 300) return false;
+    return slug === wanted || slug.startsWith(`${wanted}-`) || wanted.startsWith(`${slug}-`);
+  });
+  if (!biz) return null;
+  const details = await yelpGet(`/v3/businesses/${encodeURIComponent(biz.alias)}`);
+  const dayNames = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const clock = h => { const hh = parseInt(h.slice(0, 2), 10); return `${hh % 12 || 12}:${h.slice(2)} ${hh >= 12 ? 'PM' : 'AM'}`; };
+  const hours = {};
+  for (const slot of details.hours?.[0]?.open || []) {
+    const day = dayNames[slot.day];
+    hours[day] = (hours[day] ? hours[day] + ', ' : '') + `${clock(slot.start)} - ${clock(slot.end)}`;
+  }
+  return { alias: biz.alias, data: {
+    'Yelp Alias':  biz.alias,
+    'Yelp Name':    biz.name,                                             // for the approval card only
+    'Yelp Address': (biz.location?.display_address || []).join(', '),     // for the approval card only
+    'Yelp Rating': details.rating || biz.rating,
+    Phone:         details.display_phone || details.phone || '',
+    Website:       details.url || '',
+    Price:         details.price || '',
+    Categories:    (details.categories || []).map(c => c.title).join(', '),
+    ...hours,
+  } };
+}
+
+app.use(submissionRules.createSubmissionsRouter({
+  store: submissionRules.mongoSubmissions({
+    'new-bar': Pending, edit: PendingEdit, 'new-pool-bar': PendingPoolBar, 'pool-edit': PendingPoolBarEdit, suggestion: PendingSuggestion,
+  }),
+  requireUser: verifyFirebaseToken,
+  limit: makeLimiter(30, 60_000, 'Slow down a little and try again in a minute.'),
+  notify: notifyOwner,
+  findTarget: async (map, id) => {
+    const values = await (map === 'qz' ? Quizzo : PoolBar).findById(id).lean();
+    return values && { name: values.BUSINESS || values.Name, values };
+  },
+  lookupPool: lookupPoolBar,
+  hoodOf,
 }));
 
 // ─── Softball League ─────────────────────────────────────────────────────────

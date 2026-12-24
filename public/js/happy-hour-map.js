@@ -20,8 +20,8 @@ var hhLight = false;
     hhBasemap.remove();
     hhBasemap = MappyBasemap.create(happyHourMap, hhLight ? 'dark' : 'light');
     hhLight = !hhLight;
-    btn.innerHTML = hhLight ? '<i class="fa-solid fa-moon"></i><span>Dark Mode</span>'
-                            : '<i class="fa-solid fa-sun"></i><span>Light Mode</span>';
+    btn.innerHTML = hhLight ? '<i class="fa-solid fa-sun"></i><span>Light Mode</span>'
+                            : '<i class="fa-solid fa-moon"></i><span>Dark Mode</span>';
   });
 })();
 
@@ -53,9 +53,9 @@ function hhEsc(s) {
 
 function createHHIcon() {
   return L.divIcon({
-    html: '<div class="custom-pin"><div class="pin-circle" style="background-color:#f59e0b;">' +
+    html: '<div class="custom-pin"><div class="pin-circle" style="background-color:var(--primary);">' +
           '<i class="fa-solid fa-martini-glass-citrus" style="font-size:12px;"></i></div>' +
-          '<div class="pin-tail" style="background-color:#f59e0b;"></div></div>',
+          '<div class="pin-tail" style="background-color:var(--primary);"></div></div>',
     className: 'custom-fa-icon', iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -30],
   });
 }
@@ -75,26 +75,34 @@ function buildHHPopup(bar) {
                                             : (i.normalized_item || i.raw_item || '');
     return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;"' +
            (i.note ? ' title="' + hhEsc(i.note) + '"' : '') + '>' +
-           '<span style="color:#e2e8f0;">' + hhEsc(label) + '</span>' +
-           '<span style="color:#fbbf24;font-weight:600;white-space:nowrap;">' + hhEsc(hhDealLabel(i)) + '</span></div>';
+           '<span style="color:var(--ink);">' + hhEsc(label) + '</span>' +
+           '<span style="color:var(--primary-text);font-weight:600;white-space:nowrap;">' + hhEsc(hhDealLabel(i)) + '</span></div>';
   }).join('');
   return '<div style="font-family:\'Red Hat Text\',sans-serif;width:240px;border-radius:8px;overflow:hidden;">' +
-    '<div style="background:#7c2d12;padding:12px 16px;">' +
-      '<p style="margin:0;font-size:15px;font-weight:600;color:#fff;">🍸 ' + hhEsc(bar.name || '—') + '</p>' +
-      (bar.neighborhood ? '<p style="margin:3px 0 0;font-size:12px;color:rgba(255,255,255,0.7);">' + hhEsc(bar.neighborhood) + '</p>' : '') +
+    '<div style="background:var(--surface2);padding:12px 16px;">' +
+      '<p style="margin:0;font-size:15px;font-weight:600;color:var(--ink);">🍸 ' + hhEsc(bar.name || '—') + '</p>' +
+      (bar.neighborhood ? '<p style="margin:3px 0 0;font-size:12px;color:var(--muted);">' + hhEsc(bar.neighborhood) + '</p>' : '') +
     '</div>' +
-    '<div style="padding:12px 14px;background:#1a2332;color:#e2e8f0;">' +
-      (bar.time_label ? '<div style="font-size:12px;color:#fbbf24;margin-bottom:8px;"><i class="fa-regular fa-clock"></i> ' + hhEsc(bar.time_label) + '</div>' : '') +
+    '<div style="padding:12px 14px;background:var(--surface);color:var(--ink);">' +
+      (bar.time_label ? '<div style="font-size:12px;color:var(--primary-text);margin-bottom:8px;"><i class="fa-regular fa-clock"></i> ' + hhEsc(bar.time_label) + '</div>' : '') +
       (items ? '<div style="display:flex;flex-direction:column;gap:3px;margin-bottom:8px;">' + items + '</div>'
-             : '<div style="font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:8px;">Menu items not parsed yet — see source.</div>') +
-      (bar.source_url ? '<a href="' + hhEsc(bar.source_url) + '" target="_blank" rel="noopener" style="font-size:12px;color:#34d399;text-decoration:none;">View happy hour menu →</a>' : '') +
+             : '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Menu items not parsed yet — see source.</div>') +
+      (bar.source_url ? '<a href="' + hhEsc(bar.source_url) + '" target="_blank" rel="noopener" style="font-size:12px;color:var(--primary-text);text-decoration:none;">View happy hour menu →</a>' : '') +
     '</div></div>';
+}
+
+// Star, rate and fix buttons under the popup (site-kit.js).
+function hhStrip(bar) {
+  if (!window.MappySite || !bar.name) return '';
+  var deals = (bar.items || []).map(function (i) { return ((i.normalized_item || i.raw_item || '') + ' ' + hhDealLabel(i)).trim(); });
+  return MappySite.strip('hh', { n: bar.name, p: [+bar.lat, +bar.lng] },
+    { now: { hours: bar.time_label || '', deals: deals.filter(Boolean).slice(0, 8).join('\n'), website: bar.source_url || bar.website || '' } });
 }
 
 function ensureMarker(bar) {
   if (!bar._marker) {
     bar._marker = L.marker([bar.lat, bar.lng], { icon: createHHIcon() })
-      .bindPopup(function () { return buildHHPopup(bar); }, { maxWidth: 260 });  // lazy popup HTML
+      .bindPopup(function () { return buildHHPopup(bar) + hhStrip(bar); }, { maxWidth: 260 });  // lazy popup HTML
     bar._marker.barName = bar.name;
   }
   return bar._marker;
@@ -210,7 +218,7 @@ function hhCard(bar) {
   body.className = 'bar-card-body';
   body.innerHTML = '<div class="bar-card-name">' + hhEsc(bar.name) + '</div>' +
     '<div class="bar-card-address">' + hhEsc(bar.neighborhood || bar._nh || '') + '</div>' +
-    (bar.time_label ? '<div class="bar-card-address" style="color:#fbbf24;font-weight:normal;">' + hhEsc(bar.time_label) + '</div>' : '') +
+    (bar.time_label ? '<div class="bar-card-address" style="color:var(--primary-text);font-weight:normal;">' + hhEsc(bar.time_label) + '</div>' : '') +
     (tags ? '<div class="bar-card-tags">' + tags + '</div>' : '');
   card.appendChild(ph);
   card.appendChild(body);
@@ -226,10 +234,10 @@ function populateHHSidebar(list) {
   if (!el) return;
   el.innerHTML = '';
   if (!selectedHoods.size) {
-    el.innerHTML = '<p style="color:var(--mh-text-muted);padding:12px;">Tap a neighborhood on the map to load its happy hours.</p>';
+    el.innerHTML = '<p style="color:var(--muted);padding:12px;">Tap a neighborhood on the map to load its happy hours.</p>';
     return;
   }
-  if (!list.length) { el.innerHTML = '<p style="color:var(--mh-text-muted);padding:12px;">No happy hours match here.</p>'; return; }
+  if (!list.length) { el.innerHTML = '<p style="color:var(--muted);padding:12px;">No happy hours match here.</p>'; return; }
   list.forEach(function (b) { el.appendChild(hhCard(b)); });
 }
 
@@ -237,13 +245,15 @@ function populateHHSidebar(list) {
 function hhPolyStyle(feature) {
   var name = feature.properties.LISTNAME;
   var has = hhCountByNh[name] > 0;
+  // Colors come from tokens.css: amber is picked, violet is a neighborhood.
+  var tok = function (k) { return getComputedStyle(document.documentElement).getPropertyValue(k).trim(); };
   if (selectedHoods.has(name)) {
-    return { color: '#34d399', weight: 2, fillColor: '#34d399', fillOpacity: 0.22 };
+    return { color: tok('--primary'), weight: 2, fillColor: tok('--primary'), fillOpacity: 0.22 };
   }
   return {
-    color: has ? '#f59e0b' : '#475569',
+    color: tok(has ? '--secondary' : '--faint'),
     weight: 1,
-    fillColor: '#f59e0b',
+    fillColor: tok('--secondary'),
     fillOpacity: has ? 0.10 : 0.02,
     dashArray: has ? null : '3',
   };
@@ -436,7 +446,7 @@ if (hhResetBtn) hhResetBtn.addEventListener('click', function () {
     var q = ((document.getElementById('hh-drawer-search') || {}).value || '').toLowerCase();
     row.innerHTML = '';
     var shown = list.filter(function (b) { return !q || (b.name || '').toLowerCase().indexOf(q) !== -1; });
-    if (!shown.length) { row.innerHTML = '<p style="color:#64748b;padding:20px;font-size:0.85rem;">Tap a neighborhood, then your happy hours show here.</p>'; return; }
+    if (!shown.length) { row.innerHTML = '<p style="color:var(--muted);padding:20px;font-size:0.85rem;">Tap a neighborhood, then your happy hours show here.</p>'; return; }
     shown.forEach(function (bar) {
       var card = document.createElement('div');
       card.className = 'drawer-card';

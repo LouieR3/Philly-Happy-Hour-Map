@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <script>
+      // Phones always open the app (2026-12-24). "Full site" in the app's More menu brings you here for this visit only.
+      // A link to one of the maps (#quizzo) opens that map in the app. About and Bar Map only exist here, so those stay.
+      // On desktop the bare home address opens whichever view was picked last. Kept above Analytics so a visit counts once.
+      (function () {
+        var MAPS = { '#quizzo': 'qz', '#pool-bars': 'pl', '#sports-bars': 'sp', '#happy-hour': 'hh' };
+        var hash = location.hash, full = null, pick = null;
+        try { full = sessionStorage.getItem('mh-full-site'); pick = localStorage.getItem('mh-view'); } catch (e) { /* private window */ }
+        if (window.matchMedia('(max-width: 860px)').matches) {
+          if (full || (hash && hash !== '#page-top' && !MAPS[hash])) return;
+          location.replace('app.html' + location.search + (MAPS[hash] ? '#' + MAPS[hash] : ''));
+        } else if (location.pathname === '/' && !hash && pick === 'app') location.replace('app.html' + location.search);
+      })();
+    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FTTNQMESXD"></script>
     <script>
@@ -12,13 +28,11 @@
 
       gtag("config", "G-FTTNQMESXD");
     </script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="description" content="" />
     <meta name="author" content="" />
     <title>Mappy Hour</title>
     <!-- FAVICON -->
-    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="assets/logo/icon.svg" />
 
     <!-- Font Awesome icons (free version)-->
     <script src="https://code.jquery.com/jquery-3.6.0.js"
@@ -41,19 +55,21 @@
     <!-- Core theme CSS (includes Bootstrap)-->
     <link href="css/styles.css" rel="stylesheet" />
     <link href="css/nav-style.css" rel="stylesheet" />
-    <link href="css/dark-theme.css" rel="stylesheet" />
-    <link href="css/map-hub.css" rel="stylesheet" />
+    <link href="css/dark-theme.css?v=20261224" rel="stylesheet" />
+    <link href="css/map-hub.css?v=20261224" rel="stylesheet" />
+    <link href="css/tokens.css?v=20261224" rel="stylesheet" />
+    <link href="css/kit.css?v=20261224" rel="stylesheet" />
     <style>
       /* Navbar profile link: avatar + name behave as one hover/click target. */
       #auth-profile-link { transition: opacity 0.15s ease; }
       #auth-profile-link:hover, #auth-profile-link:focus { opacity: 0.8; }
-      #auth-profile-link #auth-user-name { color: #fff; }
+      #auth-profile-link #auth-user-name { color: var(--ink); }
       /* SVG profile-icon fallback shown when there's no photo / it fails to load. */
       .auth-avatar-fallback {
         width: 28px; height: 28px; border-radius: 50%;
         display: inline-flex; align-items: center; justify-content: center;
-        border: 2px solid rgba(255, 255, 255, 0.5);
-        background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 0.8rem;
+        border: 2px solid var(--muted);
+        background: color-mix(in srgb,var(--ink) 12%,transparent); color: var(--ink); font-size: 0.8rem;
       }
     </style>
   </head>
@@ -62,6 +78,7 @@
     <nav class="navbar navbar-expand-lg bg-secondary text-uppercase fixed-top" id="mainNav">
       <div class="container">
         <a class="navbar-brand" href="#page-top">Mappy Hour</a>
+        <div class="mk-switch" role="group" aria-label="Choose a view"><span aria-current="page">Full site</span><a href="app.html" data-app-choice>App</a></div>
         <button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
           <i class="fas fa-bars"></i>
         </button>
@@ -77,7 +94,7 @@
             <!-- Auth -->
             <li class="nav-item mx-0 mx-lg-1 d-flex align-items-center gap-2" style="padding: 4px 0;">
               <a id="auth-profile-link" href="profile.html" title="View your profile" class="d-flex align-items-center gap-2 text-decoration-none px-lg-2" style="display:none !important;cursor:pointer;">
-                <img id="auth-user-avatar" src="" alt="" style="display:none;width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.5);" />
+                <img id="auth-user-avatar" src="" alt="" style="display:none;width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--muted);" />
                 <span id="auth-user-avatar-fallback" class="auth-avatar-fallback" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
                 <span id="auth-user-name" style="font-size:0.85rem;"></span>
               </a>
@@ -109,6 +126,11 @@
       </button>
     </nav>
 
+    <!-- Phones only: the footer is hidden while a map fills the screen, so its pages are linked here (css/map-hub.css) -->
+    <nav class="hub-more" aria-label="More from Mappy Hour">
+      <a href="app.html" data-app-choice>App</a><a href="softball.html">Softball</a><a href="bki.html">BKI</a><a href="draw.html">Draw</a>
+    </nav>
+
     <!-- Masthead -->
     <!-- <header class="masthead text-white text-center "> -->
     <header class="masthead bg-primary text-white text-center gradient">
@@ -118,7 +140,7 @@
           <!-- Masthead Avatar Image-->
           <img
             class="masthead-avatar mb-5"
-            src="assets/img/mappyHour.png"
+            src="assets/logo/icon.svg"
             alt="..."
           />
           <!-- Masthead Heading-->
@@ -228,7 +250,7 @@
               <span class="filter-label">Philly Region</span>
               <i class="fa-solid fa-caret-down" style="margin-left: 8px;"></i>
             </button>
-            <div id="region-dropdown" style="display:none;position:absolute;top:100%;left:0;background:white;border:1px solid #ccc;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:1000;min-width:180px;">
+            <div id="region-dropdown" style="display:none;position:absolute;top:100%;left:0;background:var(--surface);border:1px solid var(--mh-line);border-radius:8px;box-shadow:0 4px 12px var(--shadow);z-index:1000;min-width:180px;">
               <ul id="region-options" style="list-style:none;text-align:center;margin:0;padding:8px 0;max-height:220px;overflow-y:auto;"></ul>
             </div>
           </div>
@@ -256,7 +278,7 @@
                 type="text"
                 id="neighborhood-search"
                 placeholder="Search Neighborhood"
-                style="width: 95%; padding: 5px; border: none; border-bottom: 1px solid #ccc; box-sizing: border-box;"
+                style="width: 95%; padding: 5px; border: none; border-bottom: 1px solid var(--mh-line); box-sizing: border-box;"
               />
               <ul
                 id="neighborhood-options"
@@ -298,8 +320,8 @@
           <!-- Map Column -->
           <div class="col-lg-8" id="map-column">
             <button class="basemap-toggle-btn" id="quizzo-basemap-toggle" title="Toggle Map Style">
-              <i class="fa-solid fa-sun"></i>
-              <span>Light Mode</span>
+              <i class="fa-solid fa-moon"></i>
+              <span>Dark Mode</span>
             </button>
             <button class="mobile-filter-btn" id="quizzo-mobile-filter-btn" title="Open Filters">
               <i class="fa-solid fa-sliders"></i>
@@ -411,13 +433,13 @@
               <div class="modal-body">
                 <form id="bar-submission-form">
                   <div class="form-group" style="position:relative;margin-bottom:20px;">
-                    <label style="color:#10b981;font-weight:bold;"><i class="fa fa-search"></i> Search for a Bar first (Optional)</label>
-                    <input type="text" id="quizzo-search-input" placeholder="Start typing bar name..." autocomplete="off" style="width:100%;padding:10px;border-radius:4px;border:1px solid #334155;background:#1e293b;color:white;" />
-                    <div id="quizzo-search-results" style="position:absolute;width:100%;z-index:100;background:#1e293b;border:1px solid #334155;border-top:none;max-height:200px;overflow-y:auto;border-radius:0 0 4px 4px;">
+                    <label style="color:var(--primary);font-weight:bold;"><i class="fa fa-search"></i> Search for a Bar first (Optional)</label>
+                    <input type="text" id="quizzo-search-input" placeholder="Start typing bar name..." autocomplete="off" style="width:100%;padding:10px;border-radius:4px;border:1px solid var(--mh-line);background:var(--surface2);color:var(--ink);" />
+                    <div id="quizzo-search-results" style="position:absolute;width:100%;z-index:100;background:var(--surface2);border:1px solid var(--mh-line);border-top:none;max-height:200px;overflow-y:auto;border-radius:0 0 4px 4px;">
                       <ul id="quizzo-search-results-list" style="margin:0;padding:0;list-style:none;"></ul>
                     </div>
                   </div>
-                  <hr style="border-color:#334155;margin:20px 0;">
+                  <hr style="border-color:var(--mh-line);margin:20px 0;">
                   <div class="mb-3">
                     <label for="business-name" class="form-label">Bar Name</label>
                     <input type="text" class="form-control" id="business-name" placeholder="Enter the bar's name" required />
@@ -599,7 +621,7 @@
               <span class="filter-label">Payment</span>
               <i class="fa-solid fa-caret-down" style="margin-left:8px;"></i>
             </button>
-            <div id="pool-payment-dropdown" style="display:none;position:absolute;top:100%;background:#1a2332;border:1px solid #2d3a4f;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.4);z-index:1000;min-width:160px;">
+            <div id="pool-payment-dropdown" style="display:none;position:absolute;top:100%;background:var(--surface);border:1px solid var(--mh-line);border-radius:8px;box-shadow:0 4px 16px var(--shadow);z-index:1000;min-width:160px;">
               <ul style="list-style:none;margin:0;padding:8px 0;" id="pool-payment-options"></ul>
             </div>
           </div>
@@ -610,7 +632,7 @@
               <span class="filter-label"># of Tables</span>
               <i class="fa-solid fa-caret-down" style="margin-left:8px;"></i>
             </button>
-            <div id="pool-tables-dropdown" style="display:none;position:absolute;top:100%;background:#1a2332;border:1px solid #2d3a4f;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.4);z-index:1000;min-width:140px;">
+            <div id="pool-tables-dropdown" style="display:none;position:absolute;top:100%;background:var(--surface);border:1px solid var(--mh-line);border-radius:8px;box-shadow:0 4px 16px var(--shadow);z-index:1000;min-width:140px;">
               <ul style="list-style:none;margin:0;padding:8px 0;">
                 <li class="pool-tables-option" data-value="All">All</li>
                 <li class="pool-tables-option" data-value="1">1+ Tables</li>
@@ -626,7 +648,7 @@
               <span class="filter-label">Philly Region</span>
               <i class="fa-solid fa-caret-down" style="margin-left:8px;"></i>
             </button>
-            <div id="pool-region-dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a2332;border:1px solid #2d3a4f;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.4);z-index:1000;min-width:180px;">
+            <div id="pool-region-dropdown" style="display:none;position:absolute;top:100%;left:0;background:var(--surface);border:1px solid var(--mh-line);border-radius:8px;box-shadow:0 4px 16px var(--shadow);z-index:1000;min-width:180px;">
               <ul id="pool-region-options" style="list-style:none;margin:0;padding:8px 0;max-height:220px;overflow-y:auto;"></ul>
             </div>
           </div>
@@ -638,7 +660,7 @@
               <span class="filter-label">Neighborhood</span>
               <i class="fa-solid fa-caret-down" style="margin-left:8px;"></i>
             </button>
-            <div id="pool-neighborhood-dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a2332;border:1px solid #2d3a4f;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.4);z-index:1000;min-width:200px;">
+            <div id="pool-neighborhood-dropdown" style="display:none;position:absolute;top:100%;left:0;background:var(--surface);border:1px solid var(--mh-line);border-radius:8px;box-shadow:0 4px 16px var(--shadow);z-index:1000;min-width:200px;">
               <ul id="pool-neighborhood-options" style="list-style:none;margin:0;padding:8px 0;max-height:220px;overflow-y:auto;"></ul>
             </div>
           </div>
@@ -659,8 +681,8 @@
         <div class="row mt-3 align-items-start">
           <div class="col-lg-8" id="pool-map-column">
             <button class="basemap-toggle-btn" id="pool-basemap-toggle" title="Toggle Map Style">
-              <i class="fa-solid fa-sun"></i>
-              <span>Light Mode</span>
+              <i class="fa-solid fa-moon"></i>
+              <span>Dark Mode</span>
             </button>
             <button class="mobile-filter-btn" id="pool-mobile-filter-btn" title="Open Filters">
               <i class="fa-solid fa-sliders"></i>
@@ -760,14 +782,14 @@
               <div class="modal-body">
                 <form id="pool-bar-submission-form">
                   <div class="form-group" style="position: relative; margin-bottom: 20px;">
-                    <label style="color: #10b981; font-weight: bold;"><i class="fa fa-search"></i> Search for a Bar first (Optional)</label>
-                    <input type="text" id="pool-search-input" placeholder="Start typing bar name..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #334155; background: #1e293b; color: white;">
-                    <div id="pool-search-results" style="position: absolute; width: 100%; z-index: 100; background: #1e293b; border: 1px solid #334155; border-top: none; max-height: 200px; overflow-y: auto; border-radius: 0 0 4px 4px;">
+                    <label style="color: var(--primary); font-weight: bold;"><i class="fa fa-search"></i> Search for a Bar first (Optional)</label>
+                    <input type="text" id="pool-search-input" placeholder="Start typing bar name..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--mh-line); background: var(--surface2); color: var(--ink);">
+                    <div id="pool-search-results" style="position: absolute; width: 100%; z-index: 100; background: var(--surface2); border: 1px solid var(--mh-line); border-top: none; max-height: 200px; overflow-y: auto; border-radius: 0 0 4px 4px;">
                       <ul id="pool-search-results-list" style="margin:0;padding:0;list-style:none;"></ul>
                     </div>
                   </div>
 
-                  <hr style="border-color: #334155; margin: 20px 0;">
+                  <hr style="border-color: var(--mh-line); margin: 20px 0;">
                   <div class="mb-3">
                     <label for="pool-business-name" class="form-label">Bar Name</label>
                     <input type="text" class="form-control" id="pool-business-name" placeholder="Enter bar name" required />
@@ -782,13 +804,13 @@
                   <div class="mb-3">
                     <label class="form-label">Hours <span class="text-muted" style="font-size:0.8rem;">(auto-filled from search — edit if needed)</span></label>
                     <div class="row g-2">
-                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:#6c757d;">Monday</label><input type="text" class="form-control form-control-sm" id="pool-Monday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
-                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:#6c757d;">Tuesday</label><input type="text" class="form-control form-control-sm" id="pool-Tuesday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
-                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:#6c757d;">Wednesday</label><input type="text" class="form-control form-control-sm" id="pool-Wednesday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
-                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:#6c757d;">Thursday</label><input type="text" class="form-control form-control-sm" id="pool-Thursday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
-                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:#6c757d;">Friday</label><input type="text" class="form-control form-control-sm" id="pool-Friday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
-                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:#6c757d;">Saturday</label><input type="text" class="form-control form-control-sm" id="pool-Saturday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
-                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:#6c757d;">Sunday</label><input type="text" class="form-control form-control-sm" id="pool-Sunday" placeholder="e.g. 12:00 PM - 12:00 AM" /></div>
+                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:var(--muted);">Monday</label><input type="text" class="form-control form-control-sm" id="pool-Monday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
+                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:var(--muted);">Tuesday</label><input type="text" class="form-control form-control-sm" id="pool-Tuesday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
+                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:var(--muted);">Wednesday</label><input type="text" class="form-control form-control-sm" id="pool-Wednesday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
+                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:var(--muted);">Thursday</label><input type="text" class="form-control form-control-sm" id="pool-Thursday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
+                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:var(--muted);">Friday</label><input type="text" class="form-control form-control-sm" id="pool-Friday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
+                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:var(--muted);">Saturday</label><input type="text" class="form-control form-control-sm" id="pool-Saturday" placeholder="e.g. 4:00 PM - 2:00 AM" /></div>
+                      <div class="col-6 col-md-3"><label class="form-label" style="font-size:0.75rem;color:var(--muted);">Sunday</label><input type="text" class="form-control form-control-sm" id="pool-Sunday" placeholder="e.g. 12:00 PM - 12:00 AM" /></div>
                     </div>
                   </div>
                   <div class="mb-3">
@@ -947,7 +969,7 @@
               <span class="filter-label">League</span>
               <i class="fa-solid fa-caret-down" style="margin-left:8px;"></i>
             </button>
-            <div id="sports-league-dropdown" style="display:none;position:absolute;top:100%;background:#1a2332;border:1px solid #2d3a4f;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.4);z-index:1001;min-width:160px;">
+            <div id="sports-league-dropdown" style="display:none;position:absolute;top:100%;background:var(--surface);border:1px solid var(--mh-line);border-radius:8px;box-shadow:0 4px 16px var(--shadow);z-index:1001;min-width:160px;">
               <ul id="sports-league-options" style="list-style:none;margin:0;padding:8px 0;"></ul>
             </div>
           </div>
@@ -959,7 +981,7 @@
               <span class="filter-label">Team</span>
               <i class="fa-solid fa-caret-down" style="margin-left:8px;"></i>
             </button>
-            <div id="sports-team-dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a2332;border:1px solid #2d3a4f;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.4);z-index:1001;min-width:220px;">
+            <div id="sports-team-dropdown" style="display:none;position:absolute;top:100%;left:0;background:var(--surface);border:1px solid var(--mh-line);border-radius:8px;box-shadow:0 4px 16px var(--shadow);z-index:1001;min-width:220px;">
               <ul id="sports-team-options" style="list-style:none;margin:0;padding:8px 0;max-height:280px;overflow-y:auto;"></ul>
             </div>
           </div>
@@ -981,7 +1003,7 @@
               <span class="filter-label">Philly Region</span>
               <i class="fa-solid fa-caret-down" style="margin-left:8px;"></i>
             </button>
-            <div id="sports-region-dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a2332;border:1px solid #2d3a4f;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.4);z-index:1001;min-width:180px;">
+            <div id="sports-region-dropdown" style="display:none;position:absolute;top:100%;left:0;background:var(--surface);border:1px solid var(--mh-line);border-radius:8px;box-shadow:0 4px 16px var(--shadow);z-index:1001;min-width:180px;">
               <ul id="sports-region-options" style="list-style:none;margin:0;padding:8px 0;max-height:220px;overflow-y:auto;"></ul>
             </div>
           </div>
@@ -993,7 +1015,7 @@
               <span class="filter-label">Neighborhood</span>
               <i class="fa-solid fa-caret-down" style="margin-left:8px;"></i>
             </button>
-            <div id="sports-neighborhood-dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a2332;border:1px solid #2d3a4f;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.4);z-index:1001;min-width:200px;">
+            <div id="sports-neighborhood-dropdown" style="display:none;position:absolute;top:100%;left:0;background:var(--surface);border:1px solid var(--mh-line);border-radius:8px;box-shadow:0 4px 16px var(--shadow);z-index:1001;min-width:200px;">
               <ul id="sports-neighborhood-options" style="list-style:none;margin:0;padding:8px 0;max-height:220px;overflow-y:auto;"></ul>
             </div>
           </div>
@@ -1007,8 +1029,8 @@
         <div class="row mt-3 align-items-start">
           <div class="col-lg-8" id="sports-map-column">
             <button class="basemap-toggle-btn" id="sports-basemap-toggle" title="Toggle Map Style">
-              <i class="fa-solid fa-sun"></i>
-              <span>Light Mode</span>
+              <i class="fa-solid fa-moon"></i>
+              <span>Dark Mode</span>
             </button>
             <button class="mobile-filter-btn" id="sports-mobile-filter-btn" title="Open Filters">
               <i class="fa-solid fa-sliders"></i>
@@ -1083,17 +1105,17 @@
         <!-- Dual-thumb hour range slider styling (used desktop + mobile) -->
         <style>
           .hh-time-slider { display:flex; flex-direction:column; gap:3px; min-width:200px; padding:4px 8px; }
-          .hh-time-readout { font-size:0.8rem; font-weight:600; color:#64748b; white-space:nowrap; }
+          .hh-time-readout { font-size:0.8rem; font-weight:600; color:var(--muted); white-space:nowrap; }
           .hh-range { position:relative; height:24px; }
           .hh-range::before { content:""; position:absolute; left:0; right:0; top:50%; height:4px;
-            transform:translateY(-50%); background:#cbd5e1; border-radius:2px; }
+            transform:translateY(-50%); background:var(--faint); border-radius:2px; }
           .hh-range input[type=range] { position:absolute; left:0; top:0; width:100%; height:24px; margin:0;
             background:none; -webkit-appearance:none; appearance:none; pointer-events:none; }
           .hh-range input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none;
-            pointer-events:auto; height:16px; width:16px; border-radius:50%; background:#10b981;
-            border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,0.35); cursor:pointer; }
+            pointer-events:auto; height:16px; width:16px; border-radius:50%; background:var(--primary);
+            border:2px solid var(--ink); box-shadow:0 1px 3px var(--shadow); cursor:pointer; }
           .hh-range input[type=range]::-moz-range-thumb { pointer-events:auto; height:16px; width:16px;
-            border-radius:50%; background:#10b981; border:2px solid #fff; cursor:pointer; }
+            border-radius:50%; background:var(--primary); border:2px solid var(--ink); cursor:pointer; }
           .hh-range input[type=range]::-webkit-slider-runnable-track { background:none; }
           .hh-range input[type=range]::-moz-range-track { background:none; }
         </style>
@@ -1138,8 +1160,8 @@
         <div class="row mt-3 align-items-start">
           <div class="col-lg-8" id="hh-map-column">
             <button class="basemap-toggle-btn" id="hh-basemap-toggle" title="Toggle Map Style">
-              <i class="fa-solid fa-sun"></i>
-              <span>Light Mode</span>
+              <i class="fa-solid fa-moon"></i>
+              <span>Dark Mode</span>
             </button>
             <button class="mobile-filter-btn" id="hh-mobile-filter-btn" title="Open Filters">
               <i class="fa-solid fa-sliders"></i>
@@ -1294,7 +1316,7 @@
           <div class="divider-custom-line"></div>
         </div>
         <div id="philly-bar-map"></div>
-        <p class="text-center mt-3" style="color:var(--mh-text-muted);font-size:0.9rem;">
+        <p class="text-center mt-3" style="color:var(--muted);font-size:0.9rem;">
           Full filtering and search coming soon. Data sourced from Yelp via our Mappy Hour pipeline.
         </p>
       </div>
@@ -1412,44 +1434,52 @@
             <button type="button" id="auth-google-modal-btn" class="btn btn-outline-light w-100 mb-2">
               <i class="fab fa-google me-2"></i> Continue with Google
             </button>
-            <div class="d-flex align-items-center gap-2 my-3" style="color:#94a3b8;font-size:0.8rem;">
-              <span style="flex:1;height:1px;background:#2d3a4f;"></span>or<span style="flex:1;height:1px;background:#2d3a4f;"></span>
+            <div class="d-flex align-items-center gap-2 my-3" style="color:var(--muted);font-size:0.8rem;">
+              <span style="flex:1;height:1px;background:var(--mh-line);"></span>or<span style="flex:1;height:1px;background:var(--mh-line);"></span>
             </div>
             <form id="auth-email-form">
               <input type="email" id="auth-email" class="form-control mb-2" placeholder="Email" autocomplete="email" required />
               <input type="password" id="auth-password" class="form-control mb-2" placeholder="Password" autocomplete="current-password" required />
               <p id="auth-forgot" class="text-end mb-2" style="font-size:0.8rem;"><a href="#" role="button">Forgot password?</a></p>
-              <div id="auth-info" role="status" style="color:#6ee7b7;font-size:0.82rem;margin-bottom:6px;"></div>
-              <div id="auth-error" role="alert" style="color:#fca5a5;font-size:0.82rem;min-height:1rem;margin-bottom:8px;"></div>
+              <div id="auth-info" role="status" style="color:var(--tertiary);font-size:0.82rem;margin-bottom:6px;"></div>
+              <div id="auth-error" role="alert" style="color:var(--danger);font-size:0.82rem;min-height:1rem;margin-bottom:8px;"></div>
               <button type="submit" id="auth-submit-btn" class="btn btn-primary w-100">Sign in</button>
             </form>
-            <p id="auth-toggle-mode" class="text-center mt-3 mb-0" style="font-size:0.85rem;color:#94a3b8;">New here? <a href="#" role="button">Create an account</a></p>
+            <p id="auth-toggle-mode" class="text-center mt-3 mb-0" style="font-size:0.85rem;color:var(--muted);">New here? <a href="#" role="button">Create an account</a></p>
           </div>
         </div>
       </div>
     </div>
-    <style>#auth-toggle-mode a, #auth-forgot a { color: #34d399; text-decoration: none; } #auth-toggle-mode a:hover, #auth-forgot a:hover { text-decoration: underline; }</style>
+    <style>#auth-toggle-mode a, #auth-forgot a { color: var(--primary-text); text-decoration: none; } #auth-toggle-mode a:hover, #auth-forgot a:hover { text-decoration: underline; }</style>
 
     <!-- FIREBASE AUTH -->
     <script type="module" src="js/auth.js"></script>
     <!-- LOCATION SERVICES (Near Me) — must load before the map scripts -->
     <script src="js/location-services.js"></script>
     <!-- SHARED BASEMAP TILES — must load before the map scripts and the bar-map init below -->
-    <script src="js/basemap-tiles.js"></script>
+    <script src="js/basemap-tiles.js?v=20261224"></script>
     <!-- SHARED ESCAPING (mhEsc / mhHref) — must load before the map scripts and the bar-map init below -->
     <script src="js/mh-escape.js"></script>
     <!-- MAP STATUS (loading / error / empty / result count) — must load before the map scripts -->
     <script src="js/map-status.js"></script>
+    <!-- COLLECTING, RATING AND FIXING BARS (shared with the app) — must load before the map scripts -->
+    <script src="js/app/data.js?v=20261224"></script>
+    <script src="js/collection.js?v=20261224"></script>
+    <script src="js/mappy-account.js?v=20261224"></script>
+    <script src="js/cheer.js?v=20261224"></script>
+    <script src="js/hoods.js?v=20261224"></script>
+    <script src="js/bar-form.js?v=20261224"></script>
+    <script src="js/site-kit.js?v=20261224"></script>
     <!-- QUIZZO MAP -->
-    <script src="js/new-quizzo-map.js"></script>
+    <script src="js/new-quizzo-map.js?v=20261224"></script>
     <!-- POOL BARS MAP -->
-    <script src="js/pool-bars-map.js"></script>
+    <script src="js/pool-bars-map.js?v=20261224"></script>
     <!-- SPORTS BARS MAP -->
-    <script src="js/sports-bars-map.js"></script>
+    <script src="js/sports-bars-map.js?v=20261224"></script>
     <!-- HAPPY HOUR MAP -->
-    <script src="js/happy-hour-map.js"></script>
+    <script src="js/happy-hour-map.js?v=20261224"></script>
     <!-- MOBILE MAP HUB (tabs + zero-scroll shell; mobile only) -->
-    <script src="js/map-hub.js"></script>
+    <script src="js/map-hub.js?v=20261224"></script>
     <!-- MOBILE BOTTOM SHEET -->
     <script>
       (function () {
@@ -1491,6 +1521,7 @@
         const BAR_API = window.location.hostname === 'localhost'
           ? 'http://localhost:3000'
           : 'https://philly-happy-hour-map-production.up.railway.app';
+        const tok = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();   // colors come from tokens.css
         const barMap = L.map('philly-bar-map').setView([39.951, -75.163], 12);
         barMap.zoomControl.setPosition('bottomright');
         MappyBasemap.create(barMap, 'dark');
@@ -1507,14 +1538,14 @@
               const price  = bar.Price ? ` · ${esc(bar.Price)}` : '';
               const site   = href(bar.Website);
               L.circleMarker([lat, lng], {
-                radius: 6, fillColor: '#10b981', color: '#065a20',
+                radius: 6, fillColor: tok('--primary'), color: tok('--on-primary'),
                 weight: 1, opacity: 1, fillOpacity: 0.85,
               }).bindPopup(`
                 <div style="font-family:'Red Hat Text',sans-serif;min-width:180px;">
                   <b style="font-size:14px;">${esc(bar.Name || '—')}</b>
-                  <div style="font-size:12px;color:#94a3b8;margin-top:4px;">${esc(bar.Address)}</div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:4px;">${esc(bar.Address)}</div>
                   <div style="font-size:12px;margin-top:6px;">${rating}${price}</div>
-                  ${site ? `<a href="${esc(site)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:#34d399;">Website →</a>` : ''}
+                  ${site ? `<a href="${esc(site)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--primary-text);">Website →</a>` : ''}
                 </div>`).addTo(barMap);
             });
           })

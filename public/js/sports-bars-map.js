@@ -21,11 +21,11 @@ function toggleSportsBasemap() {
   if (sportsIsLightMode) {
     sportsBasemapLayer = MappyBasemap.create(sportsMap, 'dark');
     sportsIsLightMode = false;
-    document.getElementById('sports-basemap-toggle').innerHTML = '<i class="fa-solid fa-sun"></i><span>Light Mode</span>';
+    document.getElementById('sports-basemap-toggle').innerHTML = '<i class="fa-solid fa-moon"></i><span>Dark Mode</span>';
   } else {
     sportsBasemapLayer = MappyBasemap.create(sportsMap, 'light');
     sportsIsLightMode = true;
-    document.getElementById('sports-basemap-toggle').innerHTML = '<i class="fa-solid fa-moon"></i><span>Dark Mode</span>';
+    document.getElementById('sports-basemap-toggle').innerHTML = '<i class="fa-solid fa-sun"></i><span>Light Mode</span>';
   }
 }
 
@@ -34,7 +34,7 @@ if (sportsToggleBtn) sportsToggleBtn.addEventListener('click', toggleSportsBasem
 
 // ─── Marker icon ──────────────────────────────────────────────────────────────
 function createSportsIcon(color, logoUrl) {
-  color = color || '#f59e0b';
+  color = color || 'var(--primary)';
   
   // If logo URL provided, use it as the icon
   if (logoUrl) {
@@ -52,7 +52,8 @@ function createSportsIcon(color, logoUrl) {
     });
   }
   
-  // Default TV icon
+  // Default TV icon. Always amber: a team's color only means something beside its logo (2026-12-24).
+  color = 'var(--primary)';
   return L.divIcon({
     html: `<div class="custom-pin">
       <div class="pin-circle" style="background-color:${color};">
@@ -76,7 +77,7 @@ function leagueColor(league) {
     case 'NHL':            return '#00539b';
     case 'MLS':            return '#1a7a4a';
     case 'PREMIER LEAGUE': return '#38003c';
-    default:               return '#f59e0b';
+    default:               return 'var(--primary)';
   }
 }
 
@@ -106,18 +107,18 @@ function updateMarkerIconForFilter(marker) {
   // World Cup pin: the Fan Fest always, and any world_cup bar while the World
   // Cup layer is active.
   if (marker.isFanFest || (sportsActiveFilters.worldCup && marker.worldCup)) {
-    marker.setIcon(createSportsIcon('#111827', WORLD_CUP_ICON));
+    marker.setIcon(createSportsIcon('black', WORLD_CUP_ICON));
     return;
   }
 
-  let newColor = '#f59e0b';
+  let newColor = 'var(--primary)';
   let newLogo = null;
 
   // If a specific team is selected, use that team's color and logo
   if (sportsActiveFilters.team) {
     const selectedTeam = sportsAllTeams.find(t => t.team_name === sportsActiveFilters.team);
     if (selectedTeam) {
-      newColor = selectedTeam.team_color || '#f59e0b';
+      newColor = selectedTeam.team_color || 'var(--primary)';
       newLogo = selectedTeam.logo_url;
     }
   } 
@@ -126,7 +127,7 @@ function updateMarkerIconForFilter(marker) {
     for (let team of marker.allTeams) {
       const teamObj = sportsAllTeams.find(t => t.team_name === team && t.league === sportsActiveFilters.league);
       if (teamObj) {
-        newColor = teamObj.team_color || '#f59e0b';
+        newColor = teamObj.team_color || 'var(--primary)';
         newLogo = teamObj.logo_url;
         break;
       }
@@ -264,14 +265,14 @@ function buildSportsPopup(bar) {
   // FIFA World Cup Fan Fest gets a dedicated card with a register button.
   if (bar.is_fan_fest) {
     return '<div style="font-family:\'Red Hat Text\',sans-serif;width:240px;border-radius:8px;overflow:hidden;">' +
-      '<div style="background:#5b21b6;padding:12px 16px;">' +
-        '<p style="margin:0;font-size:15px;font-weight:600;color:#fff;">🏆 ' + mhEsc(bar.Name || 'Fan Fest') + '</p>' +
-        (bar.Address ? '<p style="margin:3px 0 0;font-size:12px;color:rgba(255,255,255,0.8);">' + mhEsc(bar.Address) + '</p>' : '') +
+      '<div style="background:var(--surface2);padding:12px 16px;">' +
+        '<p style="margin:0;font-size:15px;font-weight:600;color:var(--ink);">🏆 ' + mhEsc(bar.Name || 'Fan Fest') + '</p>' +
+        (bar.Address ? '<p style="margin:3px 0 0;font-size:12px;color:var(--muted);">' + mhEsc(bar.Address) + '</p>' : '') +
       '</div>' +
-      '<div style="padding:12px 14px;background:#1a2332;color:#e2e8f0;">' +
-        '<p style="margin:0 0 10px;font-size:12px;color:rgba(255,255,255,0.75);">Official FIFA World Cup 2026 fan festival in Philadelphia.</p>' +
+      '<div style="padding:12px 14px;background:var(--surface);color:var(--ink);">' +
+        '<p style="margin:0 0 10px;font-size:12px;color:var(--muted);">Official FIFA World Cup 2026 fan festival in Philadelphia.</p>' +
         (mhHref(bar.register_url) ? '<a href="' + mhEsc(mhHref(bar.register_url)) + '" target="_blank" rel="noopener noreferrer" ' +
-          'style="display:block;text-align:center;background:#5b21b6;color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:9px 12px;border-radius:8px;">Register →</a>' : '') +
+          'style="display:block;text-align:center;background:var(--surface2);color:var(--ink);text-decoration:none;font-weight:600;font-size:13px;padding:9px 12px;border-radius:8px;">Register →</a>' : '') +
       '</div></div>';
   }
 
@@ -289,7 +290,7 @@ function buildSportsPopup(bar) {
              '" style="height:' + size + 'px;width:' + size + 'px;object-fit:contain;border-radius:2px;"' +
              ' onerror="this.style.display=\'none\'"/>';
     }
-    return '<span style="font-size:11px;background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:10px;">' + mhEsc(team) + '</span>';
+    return '<span style="font-size:11px;background:color-mix(in srgb,var(--ink) 10%,transparent);padding:2px 6px;border-radius:10px;">' + mhEsc(team) + '</span>';
   }
 
   var phillyHtml = phillyTeams.map(function(t) { return teamChip(t, 24); }).join('');
@@ -298,33 +299,43 @@ function buildSportsPopup(bar) {
   var teamsSection = '';
   if (phillyTeams.length) {
     teamsSection += '<div style="margin-bottom:6px;">' +
-      '<div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Philly Teams</div>' +
+      '<div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Philly Teams</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' + phillyHtml + '</div></div>';
   }
   if (otherTeams.length) {
     teamsSection += '<div style="margin-bottom:6px;">' +
-      '<div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Other Teams</div>' +
+      '<div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Other Teams</div>' +
       '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">' + otherHtml + '</div></div>';
   }
   if (!phillyTeams.length && !otherTeams.length) {
-    teamsSection = '<div style="font-size:12px;color:#64748b;font-style:italic;margin-bottom:6px;">Team affiliations not yet listed</div>';
+    teamsSection = '<div style="font-size:12px;color:var(--muted);font-style:italic;margin-bottom:6px;">Team affiliations not yet listed</div>';
   }
 
   var badges = '';
-  if (bar['Yelp Rating']) badges += '<span style="background:rgba(251,191,36,0.12);color:#fbbf24;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;">⭐ ' + mhEsc(bar['Yelp Rating']) + '</span>';
-  if (bar.Price)          badges += '<span style="background:rgba(74,150,93,0.82);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;">' + mhEsc(bar.Price) + '</span>';
+  if (bar['Yelp Rating']) badges += '<span style="background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary-text);font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;">⭐ ' + mhEsc(bar['Yelp Rating']) + '</span>';
+  if (bar.Price)          badges += '<span style="background:var(--surface2);color:var(--ink);font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;">' + mhEsc(bar.Price) + '</span>';
 
   return '<div style="font-family:\'Red Hat Text\',sans-serif;width:240px;border-radius:8px;overflow:hidden;">' +
-    '<div style="background:#7c2d12;padding:14px 16px 10px;">' +
-      '<p style="margin:0;font-size:15px;font-weight:600;color:#fff;">📺 ' + mhEsc(bar.Name || '—') + '</p>' +
-      '<p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,0.7);">' + mhEsc(bar.Address) + '</p>' +
-      (bar.Neighborhood ? '<p style="margin:4px 0 0;font-size:13px;color:#fff;">' + mhEsc(bar.Neighborhood) + '</p>' : '') +
+    '<div style="background:var(--surface2);padding:14px 16px 10px;">' +
+      '<p style="margin:0;font-size:15px;font-weight:600;color:var(--ink);">📺 ' + mhEsc(bar.Name || '—') + '</p>' +
+      '<p style="margin:4px 0 0;font-size:12px;color:var(--muted);">' + mhEsc(bar.Address) + '</p>' +
+      (bar.Neighborhood ? '<p style="margin:4px 0 0;font-size:13px;color:var(--ink);">' + mhEsc(bar.Neighborhood) + '</p>' : '') +
     '</div>' +
-    '<div style="padding:12px 16px;display:flex;flex-direction:column;gap:2px;background:#1a2332;color:#e2e8f0;">' +
+    '<div style="padding:12px 16px;display:flex;flex-direction:column;gap:2px;background:var(--surface);color:var(--ink);">' +
       teamsSection +
       (badges ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">' + badges + '</div>' : '') +
-      (mhHref(bar.Website) ? '<a href="' + mhEsc(mhHref(bar.Website)) + '" target="_blank" rel="noopener noreferrer" style="font-size:14px;color:#f59e0b;text-decoration:none;margin-top:6px;">Visit Website →</a>' : '') +
+      (mhHref(bar.Website) ? '<a href="' + mhEsc(mhHref(bar.Website)) + '" target="_blank" rel="noopener noreferrer" style="font-size:14px;color:var(--primary);text-decoration:none;margin-top:6px;">Visit Website →</a>' : '') +
     '</div></div>';
+}
+
+// Star, rate and fix buttons under the popup (site-kit.js). The Fan Fest is an event, not a bar.
+function sportsStrip(bar, lat, lng) {
+  if (!window.MappySite || !bar.Name || bar.is_fan_fest) return '';
+  var teams = [].concat(bar.philly_affiliates || [], bar.other_nhl_nba_mlb_nfl_teams || [], bar.other_soccer_teams || [], bar.premier_league_team || []);
+  var hours = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    .filter(function (d) { return bar[d]; }).map(function (d) { return d + ': ' + bar[d]; });
+  return MappySite.strip('sp', { n: bar.Name, p: [lat, lng] },
+    { now: { teams: teams.filter(Boolean).join(', '), hours: hours.join('\n'), address: bar.Address || '', website: bar.Website || '' } });
 }
 
 // ─── Sidebar card list ────────────────────────────────────────────────────────
@@ -411,13 +422,13 @@ function buildSportsTeamDropdown(teams) {
   if (!opts) return;
   opts.innerHTML = '';
 
-  var DD_STYLE      = 'padding:6px 12px;cursor:pointer;color:#e2e8f0;display:flex;align-items:center;gap:8px;';
-  var DD_HOVER_IN   = function() { this.style.background = 'rgba(255,255,255,0.08)'; };
+  var DD_STYLE      = 'padding:6px 12px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:8px;';
+  var DD_HOVER_IN   = function() { this.style.background = 'color-mix(in srgb,var(--ink) 8%,transparent)'; };
   var DD_HOVER_OUT  = function() { this.style.background = ''; };
 
   // "All teams" option
   var allLi = document.createElement('li');
-  allLi.style.cssText = 'padding:7px 12px;cursor:pointer;color:#e2e8f0;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.06);margin-bottom:4px;';
+  allLi.style.cssText = 'padding:7px 12px;cursor:pointer;color:var(--ink);font-weight:600;border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent);margin-bottom:4px;';
   allLi.textContent = 'All Teams';
   allLi.addEventListener('mouseover', DD_HOVER_IN);
   allLi.addEventListener('mouseout', DD_HOVER_OUT);
@@ -443,7 +454,7 @@ function buildSportsTeamDropdown(teams) {
 
     // League header (non-clickable)
     var header = document.createElement('li');
-    header.style.cssText = 'padding:4px 12px 2px;font-size:10px;color:' + leagueColor(league) + ';text-transform:uppercase;letter-spacing:0.1em;font-weight:700;pointer-events:none;margin-top:6px;';
+    header.style.cssText = 'padding:4px 12px 2px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;pointer-events:none;margin-top:6px;';
     header.textContent = league;
     opts.appendChild(header);
 
@@ -497,7 +508,7 @@ function clearSportsTeamDropdown() {
   opts.innerHTML = '';
   
   var msg = document.createElement('li');
-  msg.style.cssText = 'padding:12px;color:#94a3b8;font-size:12px;text-align:center;font-style:italic;';
+  msg.style.cssText = 'padding:12px;color:var(--muted);font-size:12px;text-align:center;font-style:italic;';
   msg.textContent = 'Select a league first';
   opts.appendChild(msg);
 }
@@ -509,8 +520,8 @@ function buildSportsLeagueDropdown() {
 
   // var LEAGUES = ['All', 'NFL', 'NBA', 'MLB', 'NHL', 'MLS', 'Premier League'];
   var LEAGUES = ['All', 'NFL', 'Premier League'];
-  var DD_STYLE     = 'padding:7px 12px;cursor:pointer;color:#e2e8f0;display:flex;align-items:center;gap:8px;';
-  var DD_HOVER_IN  = function() { this.style.background = 'rgba(255,255,255,0.08)'; };
+  var DD_STYLE     = 'padding:7px 12px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:8px;';
+  var DD_HOVER_IN  = function() { this.style.background = 'color-mix(in srgb,var(--ink) 8%,transparent)'; };
   var DD_HOVER_OUT = function() { this.style.background = ''; };
 
   LEAGUES.forEach(function(league) {
@@ -628,8 +639,8 @@ function loadSportsGeoJson() {
         sportsMap.fitBounds([[bbox[1], bbox[0]], [bbox[3], bbox[2]]], { padding: [30, 30] });
       }
 
-      var DD_STYLE     = 'padding:7px 12px;cursor:pointer;color:#e2e8f0;';
-      var DD_HOVER_IN  = function() { this.style.background = 'rgba(255,255,255,0.08)'; };
+      var DD_STYLE     = 'padding:7px 12px;cursor:pointer;color:var(--ink);';
+      var DD_HOVER_IN  = function() { this.style.background = 'color-mix(in srgb,var(--ink) 8%,transparent)'; };
       var DD_HOVER_OUT = function() { this.style.background = ''; };
 
       function makeLi(text, onClick) {
@@ -779,14 +790,14 @@ async function loadSportsData() {
       var hasPhillyAffil = (row.philly_affiliates || []).length > 0;
 
       // For Premier League teams: use team_color and logo_url
-      var markerColor = '#f59e0b';
+      var markerColor = 'var(--primary)';
       var markerLogo = null;
       if (row.premier_league_team) {
         var plTeam = sportsAllTeams.find(function(t) { 
           return t.team_name === row.premier_league_team && t.league === 'Premier League'; 
         });
         if (plTeam) {
-          markerColor = plTeam.team_color || '#f59e0b';
+          markerColor = plTeam.team_color || 'var(--primary)';
           markerLogo = plTeam.logo_url;
         }
       } else {
@@ -794,18 +805,18 @@ async function loadSportsData() {
         var primaryLeague = Array.from(leagues)[0] || null;
         markerColor = hasPhillyAffil ? '#002d62'
           : primaryLeague ? leagueColor(primaryLeague)
-          : '#f59e0b';
+          : 'var(--primary)';
       }
 
       // Doc-level logo (e.g. Celtic FC on The Plough & the Stars) overrides the
       // team/league logo. The Fan Fest (and the World Cup layer) use the WC pin.
       if (row.logo_url) markerLogo = row.logo_url;
       var isFanFest = !!row.is_fan_fest;
-      if (isFanFest) { markerLogo = WORLD_CUP_ICON; markerColor = '#111827'; }
+      if (isFanFest) { markerLogo = WORLD_CUP_ICON; markerColor = 'black'; }
 
       var popupContent = buildSportsPopup(row);
       var marker = L.marker([lat, lng], { icon: createSportsIcon(markerColor, markerLogo) })
-        .bindPopup(popupContent, { maxWidth: 260 });
+        .bindPopup(function () { return popupContent + sportsStrip(row, lat, lng); }, { maxWidth: 260 });
 
       marker.name          = row.Name;
       marker.rowIndex      = i;
@@ -1001,7 +1012,7 @@ if (sportsBarSearchInput) {
     });
 
     if (!filtered.length) {
-      row.innerHTML = '<p style="color:#64748b;padding:20px;font-size:0.85rem;">No bars match.</p>';
+      row.innerHTML = '<p style="color:var(--muted);padding:20px;font-size:0.85rem;">No bars match.</p>';
       return;
     }
 

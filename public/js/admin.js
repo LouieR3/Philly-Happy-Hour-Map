@@ -97,6 +97,8 @@ function initializeAdmin() {
       toast("Failed to load admin data: " + err.message, "error");
     });
 
+  loadSuggestions();
+
   // Setup tab switching
   document.querySelectorAll(".tab").forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -155,8 +157,7 @@ function renderPending({ submissions, edits }, poolPending = { submissions: [], 
 
   document.getElementById("badge-submissions").textContent = allSubs;
   document.getElementById("badge-edits").textContent = allEdits;
-  document.getElementById("header-count").textContent =
-    `${allSubs + allEdits} pending`;
+  countWaiting();
 
   // New submissions — quizzo first, then pool
   const subList = document.getElementById("submissions-list");
@@ -200,6 +201,7 @@ function buildSubmissionCard(s, type = "quizzo") {
         ${editInput("streetAddress", "Street",        s.streetAddress,s._id)}
         ${editInput("city",          "City",          s.city,         s._id)}
         ${editInput("state",         "State",         s.state,        s._id)}
+        ${editInput("zip",           "ZIP",           s.zip,          s._id)}
         ${editInput("neighborhood",  "Neighborhood",  s.neighborhood, s._id)}
         ${editInput("numTables",     "# Tables",      s.numTables,    s._id)}
         ${editInput("paymentModel",  "Payment Model", s.paymentModel, s._id)}
@@ -207,34 +209,43 @@ function buildSubmissionCard(s, type = "quizzo") {
         ${editInput("costPerHour",   "Cost/Hour ($)", s.costPerHour,  s._id)}
   ` : `
         ${editInput("BUSINESS",      "Business Name", s.BUSINESS,     s._id)}
-        ${editInput("ADDRESS_STREET","Street",        "",             s._id)}
+        ${editInput("ADDRESS_STREET","Street",        s.ADDRESS_STREET, s._id)}
         ${editInput("ADDRESS_UNIT",  "Unit",          "",             s._id)}
-        ${editInput("ADDRESS_CITY",  "City",          "PHILADELPHIA", s._id)}
-        ${editInput("ADDRESS_STATE", "State",         "PA",           s._id)}
-        ${editInput("ADDRESS_ZIP",   "ZIP",           "",             s._id)}
+        ${editInput("ADDRESS_CITY",  "City",          s.ADDRESS_CITY || "Philadelphia", s._id)}
+        ${editInput("ADDRESS_STATE", "State",         s.ADDRESS_STATE || "PA", s._id)}
+        ${editInput("ADDRESS_ZIP",   "ZIP",           s.ADDRESS_ZIP,  s._id)}
         ${editSelect("WEEKDAY",      "Day", WEEKDAYS,  s.WEEKDAY,     s._id)}
         ${editInput("TIME",          "Time",          s.TIME,         s._id)}
-        ${editInput("NEIGHBORHOOD",  "Neighborhood",  "",             s._id)}
+        ${editInput("NEIGHBORHOOD",  "Neighborhood",  s.NEIGHBORHOOD, s._id)}
         ${editInput("HOST",          "Host",          s.HOST,         s._id)}
         ${editInput("PRIZE_1_TYPE",  "Prize 1 Type",  s.PRIZE_1_TYPE, s._id)}
         ${editInput("PRIZE_1_AMOUNT","Prize 1 Amount",s.PRIZE_1_AMOUNT,s._id)}
+        ${editInput("PRIZE_2_TYPE",  "Prize 2 Type",  s.PRIZE_2_TYPE, s._id)}
+        ${editInput("PRIZE_2_AMOUNT","Prize 2 Amount",s.PRIZE_2_AMOUNT,s._id)}
   `;
 
   const infoFields = isPool ? `
         ${field("Address",       (s.streetAddress ? s.streetAddress + ", " : "") + (s.city || "") + (s.state ? ", " + s.state : ""))}
         ${field("Neighborhood",  s.neighborhood || "—")}
-        ${field("# Tables",      s.numTables    || "—")}
+        ${field("# Tables",      s.numTables    ?? "—")}
         ${field("Payment Model", s.paymentModel || "—")}
-        ${field("Cost/Game",     s.costPerGame  ? "$" + s.costPerGame  : "—")}
-        ${field("Cost/Hour",     s.costPerHour  ? "$" + s.costPerHour  : "—")}
+        ${field("Cost/Game",     s.costPerGame  != null ? "$" + s.costPerGame  : "—")}
+        ${field("Cost/Hour",     s.costPerHour  != null ? "$" + s.costPerHour  : "—")}
+        ${field("ZIP",           s.zip          || "—")}
+        ${yelpFields(s)}
+        ${pinField(s.Latitude, s.Longitude)}
   ` : `
         ${field("Address",   s.ADDRESS     || "—")}
+        ${field("Street on the map", s.ADDRESS_STREET || "—")}
+        ${field("City, state, ZIP", [s.ADDRESS_CITY || "Philadelphia", s.ADDRESS_STATE || "PA", s.ADDRESS_ZIP].filter(Boolean).join(", "))}
+        ${field("Neighborhood", s.NEIGHBORHOOD || "None. It will be missing from the site's list.")}
         ${field("Day",       s.WEEKDAY     || "—")}
         ${field("Time",      s.TIME        || "—")}
         ${field("Event Type",s.EVENT_TYPE  || "—")}
         ${field("Host",      s.HOST        || "—")}
-        ${field("Prize 1",   s.PRIZE_1_TYPE ? `${s.PRIZE_1_TYPE} — ${s.PRIZE_1_AMOUNT || "?"}` : "—")}
-        ${field("Prize 2",   s.PRIZE_2_TYPE ? `${s.PRIZE_2_TYPE} — ${s.PRIZE_2_AMOUNT || "?"}` : "—")}
+        ${field("Prize 1",   [s.PRIZE_1_TYPE, s.PRIZE_1_AMOUNT].filter(Boolean).join(", ") || "—")}
+        ${field("Prize 2",   [s.PRIZE_2_TYPE, s.PRIZE_2_AMOUNT].filter(Boolean).join(", ") || "—")}
+        ${pinField(s.Latitude, s.Longitude)}
   `;
 
   const approveHandler = isPool
@@ -248,18 +259,20 @@ function buildSubmissionCard(s, type = "quizzo") {
     <div class="card-header">
         <div>
         <div class="card-title">${esc(name)}</div>
-        <div class="card-meta">Submitted ${esc(submitted)}</div>
+        <div class="card-meta">Submitted ${esc(submitted)}${sentBy(s)}</div>
         </div>
         <span class="pill ${pillClass}">${pillLabel}</span>
     </div>
 
     <div class="card-fields">${infoFields}</div>
+    ${twinBox(s.twins)}
 
     ${s.notes || s.NOTES ? `<div class="notes-box"><i class="fa fa-comment"></i> ${esc(s.notes || s.NOTES)}</div>` : ""}
 
     <details class="edit-section">
         <summary>Override fields before approving</summary>
         <div class="edit-grid">${overrideFields}</div>
+        <p style="font-size:12px;opacity:.75;margin:8px 0 0;">Correcting the address here does not move the pin.</p>
     </details>
 
     <div class="card-actions" style="margin-top:16px;">
@@ -275,7 +288,11 @@ function buildSubmissionCard(s, type = "quizzo") {
 }
 
 // ── Edit Card ──────────────────────────────────────────────────────────────
+// The live values each edit card shows. They go back with the approval, so the server can refuse if the
+// bar changed after you looked.
+const seenValues = new Map();
 function buildEditCard(e, type = "quizzo") {
+  seenValues.set(e._id, e.live ? e.live.values : undefined);
   const isPool = type === "pool";
   const card = document.createElement("div");
   card.className = `card card-${type} card-edit-type`;
@@ -293,16 +310,18 @@ function buildEditCard(e, type = "quizzo") {
     <div class="card-header">
         <div>
         <div class="card-title">${esc(e.originalBusiness || e.originalName || "—")}</div>
-        <div class="card-meta">Edit submitted ${esc(submitted)}</div>
+        <div class="card-meta">Edit submitted ${esc(submitted)}${sentBy(e)}</div>
         </div>
         <span class="pill ${pillClass}">${pillLabel}</span>
     </div>
 
     <div class="card-fields">
-        ${Object.entries(changes)
-          .map(([k, v]) => `<div class="field"><label>${esc(k)}</label><span class="changed">${esc(v)}</span></div>`)
-          .join("")}
+        ${e.live ? field("On the map now", [e.live.name, e.live.line].filter(Boolean).join(", ")) : `<div class="field"><label>On the map now</label><span class="changed">${e.live === undefined ? "The server is still updating. Wait a few minutes and refresh before you decide." : e.sameName > 1 ? "Several bars share this name and the edit does not say which. Change it by hand, then reject this." : "Not found. It may have been renamed or removed."}</span></div>`}
+        ${changedFields(changes, e.live ? e.live.values : e.was)}
     </div>
+    ${e.live && !isPool && e.live.others ? `<div class="notes-box">This bar has ${e.live.others + 1} quizzo nights and this changes only the one above.${changes.BUSINESS || changes.ADDRESS_STREET ? " Change the name or address on the others by hand, or they split into two bars." : ""}</div>` : ""}
+    ${changes.Full_Address && !changes.ADDRESS_STREET ? `<div class="notes-box">This address could not be split, so the map will not change. Set the street in the Quizzo Bars tab.</div>` : ""}
+    ${changes.ADDRESS_STREET || changes.Address ? `<div class="notes-box">This changes the address but does not move the pin. Fix the pin in the ${isPool ? "Pool" : "Quizzo"} Bars tab.</div>` : ""}
 
     ${e.notes || e.NOTES ? `<div class="notes-box"><i class="fa fa-comment"></i> ${esc(e.notes || e.NOTES)}</div>` : ""}
 
@@ -318,11 +337,95 @@ function buildEditCard(e, type = "quizzo") {
   return card;
 }
 
+// ── Suggestions: happy hour and sports bars, applied by hand (2026-12-24) ──
+async function loadSuggestions() {
+  const list = document.getElementById("suggestions-list");
+  try {
+    const res = await adminFetch("/admin/suggestions");
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    document.getElementById("badge-suggestions").textContent = data.suggestions.length;
+    countWaiting();
+    list.innerHTML = data.suggestions.length ? "" : emptyState("check-circle", "No suggestions waiting. All clear!");
+    data.suggestions.forEach((s) => list.appendChild(buildSuggestionCard(s)));
+  } catch (err) {
+    list.innerHTML = emptyState("triangle-exclamation", "Suggestions did not load. Refresh to try again.");
+    console.error("Failed to load suggestions:", err);
+  }
+}
+
+function buildSuggestionCard(s) {
+  const card = document.createElement("div");
+  card.className = "card card-edit-type";
+  card.id = "card-suggestion-" + s._id;
+  const where = s.map === "sp" ? "SPORTS BAR" : "HAPPY HOUR";
+  card.innerHTML = `
+    <div class="card-header">
+        <div>
+        <div class="card-title">${esc(s.name)}</div>
+        <div class="card-meta">Sent ${esc(new Date(s.submittedAt).toLocaleString())}${sentBy(s)}${s.kind === "edit" ? ". Old values are what their page showed." : ""}</div>
+        </div>
+        <span class="pill ${s.kind === "new" ? "pill-new" : "pill-edit"}">${s.kind === "new" ? "NEW " : ""}${where}${s.kind === "new" ? "" : " FIX"}</span>
+    </div>
+    <div class="card-fields">${changedFields(s.changes || {}, s.kind === "edit" ? s.was : null)}${pinField(s.lat, s.lng)}</div>
+    ${s.notes ? `<div class="notes-box"><i class="fa fa-comment"></i> ${esc(s.notes)}</div>` : ""}
+    <div class="card-actions">
+        <button class="btn-reject"  onclick="reviewSuggestion('${s._id}', 'reject')"><i class="fa fa-times"></i> Reject</button>
+        <button class="btn-approve" onclick="reviewSuggestion('${s._id}', 'done')"><i class="fa fa-check"></i> I made this change</button>
+    </div>`;
+  return card;
+}
+
+async function reviewSuggestion(id, what) {
+  if (what === "reject" && !confirm("Reject this suggestion?")) return;
+  try {
+    const res = await adminFetch(`/admin/suggestion-${what}/${id}`, "POST");
+    if (!res.ok) throw new Error((await res.json()).error);
+    removeCard("card-suggestion-" + id);
+    toast(what === "done" ? "Marked done ✓" : "Suggestion rejected.", "success");
+    const badge = document.getElementById("badge-suggestions");
+    badge.textContent = Math.max(0, Number(badge.textContent) - 1);
+    countWaiting();
+  } catch (err) { toast(err.message, "error"); }
+}
+
 // ── Field helpers ──────────────────────────────────────────────────────────
+// Old value, then new, for everything an edit changes. `was` is missing on edits sent before 2026-12-24.
+function changedFields(changes, was) {
+  return Object.entries(changes)
+    .map(([k, v]) => `<div class="field"><label>${esc(k)}</label>${was ? `<s style="opacity:.6">${esc(was[k] === undefined || was[k] === null || was[k] === "" ? "blank" : was[k])}</s> ` : ""}<span class="changed">${esc(v)}</span></div>`)
+    .join("");
+}
+
 // `value`/`selected` may be user-submitted, so they are HTML-escaped. `label`,
 // `name`, `id`, and `options` are developer-controlled constants.
 function field(label, value) {
   return `<div class="field"><label>${label}</label><span>${esc(value)}</span></div>`;
+}
+
+// The same bar already on the map or also waiting. A second quizzo night is fine, so this only warns.
+function twinBox(twins) {
+  if (!twins || !twins.length) return "";
+  return `<div class="notes-box"><b>Check for a double.</b> ${twins.map((t) => `${t.where === "live" ? "On the map" : "Also waiting"}: ${esc([t.name, t.line].filter(Boolean).join(", "))}`).join(". ")}</div>`;
+}
+
+const sentBy = (s) => (s.submittedBy && s.submittedBy.email ? ` by ${esc(s.submittedBy.email)}` : "");
+
+// Where the pin will land. Without one an approved bar is saved but never drawn.
+function pinField(lat, lng) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return `<div class="field"><label>Map pin</label><span class="changed">None. It will not show on the map until you add one.</span></div>`;
+  return `<div class="field"><label>Map pin</label><span><a href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/${lat}/${lng}" target="_blank" rel="noopener">Check the spot</a></span></div>`;
+}
+
+// Yelp's details go live with the bar, so say whose they are.
+function yelpFields(s) {
+  const y = s.yelpData;
+  if (!y && !s.yelpAlias) return field("Yelp match", "—");
+  if (!y) return field("Yelp match", s.yelpAlias);
+  const hours = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].filter((d) => y[d]).map((d) => `${d.slice(0, 3)} ${y[d]}`).join("; ");
+  return field("Yelp match", [y["Yelp Name"] || s.yelpAlias, y["Yelp Address"]].filter(Boolean).join(", "))
+    + field("From Yelp, goes live too", [y.Phone, y.Price, y["Yelp Rating"] ? `${y["Yelp Rating"]} stars` : "", y.Categories, y.Website].filter(Boolean).join(", ") || "—")
+    + field("Yelp hours", hours || "—");
 }
 
 function editInput(name, label, value, id) {
@@ -333,8 +436,9 @@ function editInput(name, label, value, id) {
     </div>`;
 }
 
+// Starts blank when the visitor gave no value, so a missing day is never approved as Monday.
 function editSelect(name, label, options, selected, id) {
-  const opts = options
+  const opts = (options.includes(selected) ? "" : '<option value="">Pick one</option>') + options
     .map(
       (o) =>
         `<option value="${esc(o)}" ${o === selected ? "selected" : ""}>${esc(o)}</option>`,
@@ -362,11 +466,13 @@ function collectOverrides(id) {
     "HOST",
     "PRIZE_1_TYPE",
     "PRIZE_1_AMOUNT",
+    "PRIZE_2_TYPE",
+    "PRIZE_2_AMOUNT",
   ];
   const overrides = {};
   overrideFields.forEach((f) => {
     const el = document.getElementById(`override-${id}-${f}`);
-    if (el && el.value.trim()) overrides[f] = el.value.trim();
+    if (el) overrides[f] = el.value.trim();                  // blank too: a field you cleared must stay cleared
   });
   return overrides;
 }
@@ -379,7 +485,7 @@ async function approve(id) {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
     removeCard("card-" + id);
-    toast("Bar approved and added to live data ✓", "success");
+    toast(data.already ? "This bar was already on the map. Changes made on this card were not used, so edit it in the Quizzo Bars tab." : data.hasCoordinates ? "Bar approved and added to live data ✓" : "Approved, but it has no map pin yet. Add one in the Quizzo Bars tab.", data.hasCoordinates && !data.already ? "success" : "error");
     refreshBadge();
   } catch (err) {
     toast(err.message, "error");
@@ -401,7 +507,7 @@ async function reject(id) {
 
 async function approveEdit(id) {
   try {
-    const res = await adminFetch(`/admin/approve-edit/${id}`, "POST");
+    const res = await adminFetch(`/admin/approve-edit/${id}`, "POST", { seen: seenValues.get(id) });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
     removeCard("card-edit-" + id);
@@ -446,8 +552,13 @@ function refreshBadge() {
     const allEdits = quizzo.edits.length + poolPending.edits.length;
     document.getElementById("badge-submissions").textContent = allSubs;
     document.getElementById("badge-edits").textContent = allEdits;
-    document.getElementById("header-count").textContent = `${allSubs + allEdits} pending`;
+    countWaiting();
   });
+}
+
+function countWaiting() {
+  const n = ["submissions", "edits", "suggestions"].reduce((sum, k) => sum + (Number(document.getElementById("badge-" + k).textContent) || 0), 0);
+  document.getElementById("header-count").textContent = `${n} pending`;
 }
 
 
@@ -477,19 +588,19 @@ function toast(msg, type = "success") {
 async function approvePoolSubmission(id) {
   const card = document.getElementById("card-" + id);
   // Collect overrides from the edit grid
-  const overrideFields = ["name","streetAddress","city","state","neighborhood",
+  const overrideFields = ["name","streetAddress","city","state","zip","neighborhood",
     "numTables","paymentModel","costPerGame","costPerHour"];
   const overrides = {};
   overrideFields.forEach(f => {
     const el = document.getElementById(`override-${id}-${f}`);
-    if (el && el.value.trim()) overrides[f] = el.value.trim();
+    if (el) overrides[f] = el.value.trim();
   });
   try {
     const res  = await adminFetch(`/admin/approve-pool-submission/${id}`, "POST", overrides);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
     removeCard("card-" + id);
-    toast("Pool bar approved and added ✓", "success");
+    toast(data.already ? "This bar was already on the map. Changes made on this card were not used, so edit it in the Pool Bars tab." : "Pool bar approved and added ✓", data.already ? "error" : "success");
     refreshBadge();
     loadPoolBars();
   } catch (err) { toast(err.message, "error"); }
@@ -508,7 +619,7 @@ async function rejectPoolSubmission(id) {
 
 async function approvePoolEdit(id) {
   try {
-    const res  = await adminFetch(`/admin/approve-pool-edit/${id}`, "POST");
+    const res  = await adminFetch(`/admin/approve-pool-edit/${id}`, "POST", { seen: seenValues.get(id) });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
     removeCard("card-edit-" + id);
@@ -616,7 +727,7 @@ function renderPoolTable(data) {
   data.forEach((bar) => {
     const tr = document.createElement("tr");
     const cost =
-      bar.Payment_Model === "per_hour"
+      /hour/i.test(bar.Payment_Model || "")
         ? bar.Cost_Per_Hour
           ? `$${bar.Cost_Per_Hour}/hr`
           : "—"

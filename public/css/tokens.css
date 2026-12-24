@@ -1,0 +1,27 @@
+/* Mappy Hour colors, type and shape. The only file that holds a color value for the app and for the shared
+   pieces in kit.css. What each one is for: design/STYLE.md. See them: design/style-guide.html.
+   Dark is the default. <body data-theme="light"> switches to light. */
+:root{
+  /* page and text */
+  --bg:#1D1838; --surface:#29224A; --surface2:#362E60; --ink:#F5F1FF; --muted:#B5ACD8; --faint:#7A70AB;
+  /* primary, amber: press it, it is selected, it is on now. Fill, text on the fill, amber text, amber shapes. */
+  --primary:#FFB547; --on-primary:#241600; --primary-text:#FFB547; --primary-mark:#FFB547;
+  /* secondary, violet: your progress. Collecting, neighborhoods, levels, badges, points. */
+  --secondary:#B69CFF; --on-secondary:#1D1838;
+  /* tertiary, teal: done. Sent, saved, approved. */
+  --tertiary:#4FD6B8; --on-tertiary:#06261F;
+  /* two signals that are not brand colors */
+  --danger:#FF9D9D; --here:#6FB6FF;
+  --shadow:rgba(10,5,30,.35); --veil:rgba(10,6,28,.6);
+  --display:"Bricolage Grotesque",sans-serif; --body:Figtree,sans-serif; --radius:18px;
+  --tiles:sepia(.55) hue-rotate(205deg) saturate(1.7) brightness(.92); --logo:none; --scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#F1EFF8; --surface:#FFFFFF; --surface2:#E9E5F5; --ink:#1D1838; --muted:#5D5580; --faint:#B9B0D6;
+  --primary-text:#9A5200; --primary-mark:#C46F00;        /* the amber fill stays the same; amber text on white would be unreadable */
+  --secondary:#6A45D6; --on-secondary:#FFFFFF;
+  --tertiary:#00705E; --on-tertiary:#FFFFFF;
+  --danger:#B3261E; --here:#1560D4;
+  --shadow:rgba(29,24,56,.18); --veil:rgba(29,24,56,.45);
+  --tiles:none; --logo:brightness(0) invert(10%) sepia(25%) saturate(2600%) hue-rotate(218deg); --scheme:light;
+}

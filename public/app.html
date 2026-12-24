@@ -3,17 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Google Analytics, same tag as index.html -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FTTNQMESXD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-FTTNQMESXD");
+    </script>
 <title>Mappy Hour</title>
 <meta name="description" content="Happy hours, Quizzo, pool tables and sports bars in Philadelphia, on one map.">
 <link rel="icon" type="image/svg+xml" href="assets/logo/icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
-<link href="css/app.css" rel="stylesheet">
+<meta name="theme-color" content="#1D1838">
+<link href="css/tokens.css?v=20261224" rel="stylesheet">
+<link href="css/app.css?v=20261224" rel="stylesheet">
+<link href="css/kit.css?v=20261224" rel="stylesheet">
 </head>
-<body data-theme="lastcall" data-line="hh">
+<body data-theme="dark" data-line="hh">
 
 <div id="loader" role="status"><svg viewBox="0 0 100 120" width="96" height="115" aria-hidden="true">
-  <g class="drop"><path d="M50 4C24.6 4 6 23.4 6 47.2C6 79 50 116 50 116S94 79 94 47.2C94 23.4 75.4 4 50 4Z" fill="var(--accent)"/>
+  <g class="drop"><path d="M50 4C24.6 4 6 23.4 6 47.2C6 79 50 116 50 116S94 79 94 47.2C94 23.4 75.4 4 50 4Z" fill="var(--primary)"/>
   <circle cx="50" cy="47" r="30" fill="#FFF8EA"/>
   <path class="hand min" d="M50 47V27" stroke="#1D1838" stroke-width="5.5" stroke-linecap="round"/>
   <path class="hand hr" d="M50 47V33" stroke="#1D1838" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#1D1838"/></g>
@@ -27,6 +41,8 @@
   </nav>
   <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
     <input id="q" type="search" placeholder="Search bars or neighborhoods" autocomplete="off"></label>
+  <a class="view-switch" href="index.html" data-site-choice>Full site</a>
+  <button id="theme" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
   <button id="account" aria-haspopup="dialog">Sign in</button>
 </header>
 
@@ -36,6 +52,7 @@
     <h1><span id="count">0</span> <span id="countLabel">happy hours on</span></h1>
     <p id="when"></p>
   </div>
+  <div class="grow-row"><button id="collect" hidden></button><button id="addBar">Add a bar</button></div>
   <div id="ribbonSlot"></div>
   <div class="chips" id="days" role="group" aria-label="Day"></div>
   <div class="chips" id="filters" role="group" aria-label="Filters"></div>
@@ -44,6 +61,7 @@
 </aside>
 
 <main id="map" aria-label="Map"></main>
+<button id="hoodsBtn" aria-pressed="false">Neighborhoods</button>
 
 <section id="ribbon" aria-label="Time of day">
   <output id="clock">5 PM</output>
@@ -55,12 +73,23 @@
 <nav class="tabbar" aria-label="Maps">
   <button class="line hh" data-line="hh">Happy hour</button><button class="line qz" data-line="qz">Quizzo</button>
   <button class="line pl" data-line="pl">Pool</button><button class="line sp" data-line="sp">Sports</button>
+  <button class="line more" id="moreBtn" aria-haspopup="dialog">More</button>
 </nav>
+
+<dialog id="more" aria-labelledby="more-title">
+  <div class="panel-head"><h2 id="more-title">More</h2><button class="x" data-close aria-label="Close">Close</button></div>
+  <nav class="more-list" aria-label="More from Mappy Hour">
+    <a href="index.html" data-site-choice><b>Full site</b><small>The original maps, plus About and Bar Map</small></a>
+    <a href="softball.html"><b>Softball</b><small>Schedule, standings and stats</small></a>
+    <a href="bki.html"><b>BKI Challenge</b><small>The Brendan Kain Invitational</small></a>
+    <a href="draw.html"><b>Draw Philly</b><small>Draw a neighborhood the way you see it</small></a>
+  </nav>
+</dialog>
 
 <dialog id="panel" aria-labelledby="panel-title">
   <div class="panel-head"><h2 id="panel-title">You</h2><button class="x" data-close aria-label="Close">Close</button></div>
   <nav class="tabs" id="panel-tabs">
-    <button data-tab="you" class="on">You</button><button data-tab="friends">Friends</button><button data-tab="board">Leaderboard</button>
+    <button data-tab="you" class="on">You</button><button data-tab="collection">Collection</button><button data-tab="friends">Friends</button><button data-tab="board">Leaderboard</button>
   </nav>
   <div id="panel-body"></div>
 </dialog>
@@ -80,14 +109,17 @@
   <p id="auth-toggle-mode" class="soft">New here? <a href="#" role="button">Create an account</a></p>
 </dialog>
 
-<div id="toast" role="status"></div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="js/mh-escape.js"></script>
-<script src="js/basemap-tiles.js"></script>
-<script src="js/app/data.js"></script>
-<script src="js/app/social.js"></script>
-<script src="js/app/app.js"></script>
+<script src="js/basemap-tiles.js?v=20261224"></script>
+<script src="js/app/data.js?v=20261224"></script>
+<script src="js/collection.js?v=20261224"></script>
+<script src="js/mappy-account.js?v=20261224"></script>
+<script src="js/cheer.js?v=20261224"></script>
+<script src="js/hoods.js?v=20261224"></script>
+<script src="js/bar-form.js?v=20261224"></script>
+<script src="js/app/social.js?v=20261224"></script>
+<script src="js/app/app.js?v=20261224"></script>
 <script type="module" src="js/auth.js"></script>
 </body>
 </html>

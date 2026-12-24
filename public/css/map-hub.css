@@ -12,7 +12,7 @@
    ============================================================ */
 
 /* Tab bar is mobile-only; hidden on desktop by default. */
-.map-hub-tabs { display: none; }
+.map-hub-tabs, .hub-more { display: none; }
 
 @media (max-width: 991.98px) {
 
@@ -24,10 +24,10 @@
     left: 0;
     right: 0;
     z-index: 1020;            /* below navbar (1030) so the hamburger menu overlays it */
-    background: rgba(11, 15, 24, 0.96);
+    background: color-mix(in srgb,var(--bg) 96%,transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--mh-border, #2d3a4f);
+    border-bottom: 1px solid var(--mh-line);
   }
   .hub-tab {
     flex: 1;
@@ -39,7 +39,7 @@
     background: transparent;
     border: none;
     border-bottom: 2px solid transparent;
-    color: var(--mh-text-muted, #94a3b8);
+    color: var(--muted);
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -48,14 +48,14 @@
   }
   .hub-tab i { font-size: 1rem; }
   .hub-tab.active {
-    color: var(--mh-green-br, #34d399);
-    border-bottom-color: var(--mh-green-br, #34d399);
+    color: var(--primary-text);
+    border-bottom-color: var(--primary-text);
   }
-  .hub-tab:not(.active):hover { color: var(--mh-text, #e2e8f0); }
+  .hub-tab:not(.active):hover { color: var(--ink); }
 
   /* Locked (in-development) tab — visibly disabled, but still tappable
      so the tap can surface a "coming soon" message instead of dying. */
-  .hub-tab-locked { color: #475569; cursor: default; }
+  .hub-tab-locked { color: var(--faint); cursor: default; }
   .hub-tab-locked i { font-size: 0.82rem; }
   .hub-tab-locked .hub-tab-lockwrap { position: relative; }
 
@@ -88,7 +88,7 @@
     top: calc(var(--hub-nav-h, 56px) + var(--hub-tabs-h, 52px));
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: 44px;             /* the row of links at the bottom */
     padding: 0 !important;
     margin: 0 !important;
     overflow: hidden;
@@ -97,7 +97,8 @@
   /* Collapse the section's editorial chrome so the map gets the height. */
   body.hub-active .hub-current .section-eyebrow,
   body.hub-active .hub-current .page-section-heading,
-  body.hub-active .hub-current .divider-custom {
+  body.hub-active .hub-current .divider-custom,
+  body.hub-active .hub-current .container-xxxl > p {
     display: none !important;
   }
 
@@ -110,7 +111,11 @@
     padding: 0 !important;
     margin: 0 !important;
   }
+  /* A column: the buttons get their own row and the map gets what is left. The map used to be a full
+     height tall below the buttons, so its last 51px ran off the screen (2026-12-24). */
   body.hub-active .hub-current [id$="map-column"] {
+    display: flex;
+    flex-direction: column;
     height: 100%;
     padding: 0 !important;
     flex: 0 0 100% !important;
@@ -120,7 +125,8 @@
   body.hub-active .hub-current #pool-leaflet-map,
   body.hub-active .hub-current #sports-leaflet-map,
   body.hub-active .hub-current #happy-hour-leaflet-map {
-    height: 100% !important;
+    flex: 1 1 0;
+    height: auto !important;
     min-height: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
@@ -132,8 +138,36 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 16px;
+    bottom: 42px;             /* above the map credit, two lines on a narrow phone */
     margin: 0 !important;
     z-index: 460;
+  }
+
+  /* The button row: filters on the left, map style on the right. */
+  body.hub-active .hub-current .basemap-toggle-btn { flex: none; margin: 8px 12px 8px auto; }
+  body.hub-active .hub-current .mobile-filter-btn { top: 6px !important; }
+  body.hub-active .hub-current .leaflet-control-zoom { display: none; }               /* pinch to zoom */
+  body.hub-active .hub-current .pool-legend-control { margin: 0 0 148px 12px !important; }  /* clear of the add button and the collection button */
+  body.hub-active #mk-pill { bottom: 140px; }
+  body.hub-active #mk-pill ~ #mk-toast { bottom: 196px; }
+
+  /* ── The rest of Mappy Hour, along the bottom ────────────────── */
+  body.hub-active .hub-more {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0 0;
+    height: 44px;
+    z-index: 1020;
+    background: var(--surface);
+    border-top: 1px solid var(--mh-line);
+  }
+  .hub-more a {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
   }
 }

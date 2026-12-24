@@ -392,17 +392,17 @@
     var pts = S.points;
     updateToolbarState();
     if (!pts.length) return;
-    var accent = '#34d399';
+    var accent = tok('--secondary');
     if (pts.length >= 3) {
-      prevPoly = L.polygon(pts, { pane: 'drawPane', color: accent, weight: 1.5, dashArray: '4 6', fillColor: '#10b981', fillOpacity: 0.2, interactive: false }).addTo(drawLayer);
+      prevPoly = L.polygon(pts, { pane: 'drawPane', color: accent, weight: 1.5, dashArray: '4 6', fillColor: tok('--secondary'), fillOpacity: 0.2, interactive: false }).addTo(drawLayer);
     }
     prevLine = L.polyline(pts, { pane: 'drawPane', color: accent, weight: 3.5, opacity: 0.95, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(drawLayer);
     // Single-tap vertices get a dot so you can see what you placed.
     S.groups.forEach(function (start, i) {
       var end = i + 1 < S.groups.length ? S.groups[i + 1] : pts.length;
-      if (end - start === 1) L.circleMarker(pts[start], { pane: 'drawPane', radius: 5, color: '#07130e', weight: 2, fillColor: accent, fillOpacity: 1, interactive: false }).addTo(drawLayer);
+      if (end - start === 1) L.circleMarker(pts[start], { pane: 'drawPane', radius: 5, color: tok('--bg'), weight: 2, fillColor: accent, fillOpacity: 1, interactive: false }).addTo(drawLayer);
     });
-    startDot = L.circleMarker(pts[0], { pane: 'drawPane', radius: 7, color: '#07130e', weight: 2, fillColor: '#fbbf24', fillOpacity: 1, interactive: false }).addTo(drawLayer);
+    startDot = L.circleMarker(pts[0], { pane: 'drawPane', radius: 7, color: tok('--bg'), weight: 2, fillColor: tok('--primary-mark'), fillOpacity: 1, interactive: false }).addTo(drawLayer);
   }
 
   function updateToolbarState() {
@@ -613,7 +613,7 @@
 
   function showFinalOnMap() {
     revealLayer.clearLayers();
-    L.geoJSON(S.final.feature, { pane: 'outlinePane', style: { color: '#34d399', weight: 3, fillColor: '#10b981', fillOpacity: 0.22 }, interactive: false }).addTo(revealLayer);
+    L.geoJSON(S.final.feature, { pane: 'outlinePane', style: { color: tok('--secondary'), weight: 3, fillColor: tok('--secondary'), fillOpacity: 0.22 }, interactive: false }).addTo(revealLayer);
   }
 
   // ── Scoring ────────────────────────────────────────────────────────────────
@@ -764,13 +764,13 @@
     revealLayer.clearLayers(); refLayer.clearLayers();
     var rf = refFeature(res.mode, res.area), bounds = L.geoJSON(res.feat).getBounds();
     if (rf && res.score && res.score.inter) {
-      L.geoJSON(res.score.inter, { pane: 'outlinePane', style: { stroke: false, fillColor: '#60a5fa', fillOpacity: 0.5 }, interactive: false }).addTo(revealLayer);
+      L.geoJSON(res.score.inter, { pane: 'outlinePane', style: { stroke: false, fillColor: tok('--tertiary'), fillOpacity: 0.5 }, interactive: false }).addTo(revealLayer);
     }
-    L.geoJSON(res.feat, { pane: 'outlinePane', style: { color: '#34d399', weight: 3, fillColor: '#10b981', fillOpacity: 0.18 }, interactive: false }).addTo(revealLayer);
+    L.geoJSON(res.feat, { pane: 'outlinePane', style: { color: tok('--secondary'), weight: 3, fillColor: tok('--secondary'), fillOpacity: 0.18 }, interactive: false }).addTo(revealLayer);
     if (rf) {
       var refGj = L.geoJSON(rf, {
         pane: 'outlinePane', interactive: false,
-        style: { color: '#fbbf24', weight: 3, dashArray: res.mode === 'official' ? null : '8 6', fillColor: '#fbbf24', fillOpacity: 0, opacity: 0, className: 'dr-reveal' },
+        style: { color: tok('--primary-mark'), weight: 3, dashArray: res.mode === 'official' ? null : '8 6', fillColor: tok('--primary-mark'), fillOpacity: 0, opacity: 0, className: 'dr-reveal' },
       }).addTo(refLayer);
       bounds.extend(refGj.getBounds());
       // Fade the official shape in after a beat so the reveal lands.
@@ -808,6 +808,9 @@
     grid: 'Squares are easy to read: you can count across a neighborhood.',
     hex: 'Hexagons smooth out the blockiness: every neighbor is the same distance away, so edges look more natural.',
   };
+
+  // Colors come from tokens.css: violet is your drawing, amber the official shape, teal where they agree.
+  function tok(k) { return getComputedStyle(document.documentElement).getPropertyValue(k).trim(); }
 
   function heatColor(t) {
     var stops = [[0, [59, 130, 246]], [0.25, [34, 211, 238]], [0.5, [52, 211, 153]], [0.7, [253, 224, 71]], [0.85, [251, 146, 60]], [1, [239, 68, 68]]];
@@ -917,7 +920,7 @@
     $('dr-heat-draw').innerHTML = '<i class="fa-solid fa-pencil"></i> Draw ' + esc(name);
 
     if (ref && S.showRef) {
-      L.geoJSON(ref, { pane: 'outlinePane', interactive: false, style: { color: '#fbbf24', weight: 2.5, dashArray: '8 6', fill: false } }).addTo(refLayer);
+      L.geoJSON(ref, { pane: 'outlinePane', interactive: false, style: { color: tok('--primary-mark'), weight: 2.5, dashArray: '8 6', fill: false } }).addTo(refLayer);
     }
     var bounds = ref ? L.geoJSON(ref).getBounds() : null;
 

@@ -142,7 +142,10 @@
   // ── Viewport sync ────────────────────────────────────────────
   function syncToViewport() {
     if (MOBILE_MQ.matches) {
-      if (!current) activate(sectionFromHash() || SECTIONS[0].sec); // URL tab, else first map (Quizzo)
+      // A link to About or Bar Map means that part of the page, not the first map (2026-12-24).
+      var part = /^#(meet-the-team|bar-map)$/.test(window.location.hash) && document.querySelector(window.location.hash);
+      if (!current && part) part.scrollIntoView({ behavior: 'instant' });
+      else if (!current) activate(sectionFromHash() || SECTIONS[0].sec); // URL tab, else first map (Quizzo)
       else { setVars(); invalidate(current); }
     } else {
       exitHub();
@@ -165,10 +168,22 @@
     init();
   }
   // Re-measure once everything (fonts, navbar) has fully painted.
-  window.addEventListener('load', function () { setVars(); if (current) invalidate(current); });
+  window.addEventListener('load', function () { setVars(); if (current) invalidate(current); else syncToViewport(); });
 
   if (MOBILE_MQ.addEventListener) MOBILE_MQ.addEventListener('change', syncToViewport);
   else if (MOBILE_MQ.addListener) MOBILE_MQ.addListener(syncToViewport);
 
   window.addEventListener('resize', function () { if (current) setVars(); });
+
+  // The navbar can settle to its final height after load, which left the map starting under the tabs (2026-12-24).
+  // Skipped while the menu is open: that also makes the navbar taller, but it should cover the map, not push it.
+  if (window.ResizeObserver) {
+    var settle = new ResizeObserver(function () {
+      if (!current || navEl.querySelector('.collapse.show, .collapsing')) return;
+      setVars();
+      invalidate(current);
+    });
+    settle.observe(navEl);
+    settle.observe(tabsEl);
+  }
 })();

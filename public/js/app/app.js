@@ -165,12 +165,20 @@
   L.control.zoom({ position: 'topleft' }).addTo(map);
   let tiles = null;
   const layers = {}, marks = new Map();
+  // Dark unless this person switched to light. Colors live in css/tokens.css.
   function setTheme(theme) {
-    document.body.dataset.theme = theme === 'elline' ? 'elline' : 'lastcall';
-    stored('mh-theme', document.body.dataset.theme);
+    const light = theme === 'light', b = $('#theme');
+    document.body.dataset.theme = light ? 'light' : 'dark';
+    b.setAttribute('aria-pressed', light);
+    b.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+    $('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim();
     tiles?.remove();
-    tiles = window.MappyBasemap.create(map, theme === 'elline' ? 'light' : 'dark');
+    tiles = window.MappyBasemap.create(map, light ? 'light' : 'dark');
   }
+  $('#theme').addEventListener('click', () => {
+    const next = document.body.dataset.theme === 'light' ? 'dark' : 'light';
+    stored('mh-theme', next); setTheme(next);
+  });
   function layerFor(key) {
     return layers[key] ||= L.layerGroup(data[key].items.map(item => {
       const icon = L.divIcon({ className: '', html: '<i class="dot gone"></i>', iconSize: [16, 16] });
@@ -203,7 +211,7 @@
       <div class="status ${st.kind}"><i></i>${def.words(st, state.t, state.day)}</div>${def.body(item)}${social.tags}
       <div class="more"><div>${open ? `${def.more(item)}${Social.marksHtml(item)}<div class="actions">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${+item.p[0]},${+item.p[1]}" target="_blank" rel="noopener">Directions</a>
-        ${def.actions(item)}<button data-act="share">Share</button></div>${Social.reviewsHtml(item, state.line)}` : ''}</div></div></li>`;
+        ${def.actions(item)}<button data-act="share">Share</button><button data-act="fix">Fix info</button></div>${Social.reviewsHtml(item, state.line)}` : ''}</div></div></li>`;
   }
 
   let shown = 0;
@@ -224,10 +232,16 @@
     if (html === lastList) return;
     const first = lastList === '';
     lastList = html;
+    // Rebuilding the list would drop the keyboard focus, mid-sentence if somebody is typing a review.
+    const el = document.activeElement, li = el && list.contains(el) && el.closest('.card');
+    const spots = c => [c, ...c.querySelectorAll('button,a,select,textarea')];
+    const at = li && { id: li.dataset.id, i: spots(li).indexOf(el), from: el.selectionStart, to: el.selectionEnd };
     list.innerHTML = html;
     const fresh = [];
     for (const c of list.querySelectorAll('.card')) (onScreen.has(c.dataset.id) || reduced ? c.classList.add('in') : fresh.push(c));
     onScreen = new Set([...list.querySelectorAll('.card')].map(c => c.dataset.id));
+    const back = at && list.querySelector(`.card[data-id="${at.id}"]`), again = back && spots(back)[at.i];
+    if (again) { again.focus({ preventScroll: true }); if (again.tagName === 'TEXTAREA') again.setSelectionRange(at.from, at.to); }
     if (!fresh.length) return;
     if (!('IntersectionObserver' in window)) return fresh.forEach(c => c.classList.add('in'));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: list, threshold: .02 });
@@ -248,6 +262,11 @@
       el.classList.toggle('sel', state.sel === item.id);
       el.classList.toggle('logo', !!st && !!logo);
       el.style.backgroundImage = st && logo ? `url("${logo.replace(/["\\]/g, '')}")` : '';
+      const fav = Social.has(item, 'star');
+      if (el.classList.contains('fav') !== fav) {              // a starred bar is an amber star, drawn over its neighbours
+        el.classList.toggle('fav', fav);
+        marks.get(item.id).setZIndexOffset(fav ? 1000 : 0);
+      }
     }
     const counted = rows.filter(r => r.st.kind === 'open' || (def.countLater && r.st.kind === 'later'));
     countTo(counted.length);
@@ -268,12 +287,12 @@
     const done = def.countLater && rows.some(r => r.st.hasDay) && !state.chip && !state.host && !state.q;
     const empty = isList(state.chip)
       ? `<li class="empty">${state.chip === 'friends' ? 'None of your friends have marked a bar on this map yet.' : 'Nothing here yet. Open a bar and add it.'}</li>`
-      : `<li class="empty">${done ? 'The quizzos for this night are done.' : def.none}<br><button data-act="early">Jump to ${def.countLater ? '7' : '5'} PM</button></li>`;
+      : `<li class="empty">${done ? 'The quizzos for this night are done.' : def.none}<br><button data-act="early">Jump to ${def.countLater ? '7' : '5'} PM</button>${state.q ? '<br><button data-act="add">Not here? Add it</button>' : ''}</li>`;
     let html = top.map(r => card(r.bar, r.st)).join('') || empty;
     if (all.length > top.length) html += `<li class="empty"><button data-act="more">Show ${Math.min(PAGE, all.length - top.length)} more</button></li>`;
     setList(html);
   }
-  const redraw = () => { lastList = ' '; render(); };
+  const redraw = () => { lastList = ' '; render(); hoods.paint(); };
   const refilter = () => { state.limit = PAGE; drawHist(); render(); };
 
   // ── selecting ─────────────────────────────────────────────────────────────
@@ -290,8 +309,34 @@
     map.flyTo(map.unproject(map.project(item.p, zoom).add(offset), zoom), zoom, { duration: reduced ? 0 : .8 });
   }
 
-  let toastTimer;
-  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200); };
+  const toast = window.Cheer.toast;
+
+  // ── adding and fixing ──
+  const sent = () => Social.refreshSent();
+  function addBar(name = '') {
+    const go = () => window.MappyBarForm.add({ api: API, map: state.line, name, onSent: sent });
+    if (Social.needUser(go, 'Sign in to add a bar, so you get the credit for it.')) go();
+  }
+  function fixBar(item) {
+    const map = state.line, rows = map === 'qz' ? item.nights.map(n => n.row) : item.row ? [item.row] : [];
+    const night = map === 'qz' && item.nights.find(n => n.d === state.day);
+    if (night) rows.sort((a, b) => (b === night.row) - (a === night.row));                  // the night on screen first
+    const go = () => window.MappyBarForm.edit({ api: API, map, item, rows, onSent: sent, now: {
+      hours: hoursLines(item.w).join('\n'), address: item.a || '', website: item.u || '', teams: (item.teams || []).join(', '),
+      deals: (item.i || []).map(i => `${i[0]}${i[1] != null ? ` $${+i[1]}` : i[3] === 'percent_off' ? ` ${+i[4]}% off` : ` $${+i[4]} off`}`).join('\n'),
+    } });
+    if (Social.needUser(go, 'Sign in to fix a bar, so you get the credit for it.')) go();
+  }
+  $('#addBar').addEventListener('click', () => addBar());
+
+  // ── neighborhoods, shaded by how far you have got ──
+  const hoods = window.MappyHoods.layer(map, name => Social.openPanel('collection', name));
+  async function showHoods(on) {
+    try { on = await hoods.toggle(on); } catch { on = false; toast('Neighborhoods did not load. Try again.'); }
+    $('#hoodsBtn').setAttribute('aria-pressed', !!on);
+    return on;
+  }
+  $('#hoodsBtn').addEventListener('click', async () => stored('mh-hoods', (await showHoods()) ? 'on' : 'off'));
 
   function addToCalendar(v) {                               // a weekly repeating event for the night on screen
     const night = v.nights.find(n => n.d === state.day) || v.nights[0];
@@ -313,10 +358,12 @@
     if (act === 'early') { state.t = def.countLater ? 1140 : 1020; return redraw(); }
     if (act === 'more') { state.limit += PAGE; return redraw(); }
     if (act === 'retry') return show(state.line);
+    if (act === 'add') return addBar($('#q').value.trim());
     const li = e.target.closest('.card'); if (!li || e.target.closest('a:not([data-signin])')) return;
     const item = byId(li.dataset.id);
     if (Social.cardClick(e, item, state.line)) return;
     if (act === 'cal') return addToCalendar(item);
+    if (act === 'fix') return fixBar(item);
     if (act === 'share') {
       const url = `${location.href.split(/[?#]/)[0]}?map=${state.line}&bar=${encodeURIComponent(item.n)}`;
       if (navigator.share) navigator.share({ title: item.n, url }).catch(() => {});
@@ -441,7 +488,7 @@
     lastList = '';
     drawChips(); drawHist(); ripple();
   }
-  document.querySelectorAll('.line').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.line[data-line]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.line !== state.line) { history.replaceState(null, '', location.pathname + '#' + b.dataset.line); show(b.dataset.line); }
   }));
 
@@ -487,7 +534,24 @@
   document.body.dataset.line = state.line;
   setTheme(stored('mh-theme'));
   place();
-  Social.init({ api: API, toast, setTheme, showVenue, onChange: () => { if (data[state.line]) { drawChips(); drawHist(); redraw(); } } });
+  let wasOpen = null;                                       // Social.available as the chips were last drawn
+  Social.init({ api: API, toast, showVenue, addBar, onChange: () => {
+    hoods.paint();
+    if (!data[state.line]) return;
+    if (wasOpen !== Social.available) { wasOpen = Social.available; drawChips(); }
+    if (isList(state.chip)) drawHist();
+    render();
+  } });
+  // On for people who are collecting, unless they turned it off.
+  window.MappyAccount.on('ready', user => { if (user && stored('mh-hoods') !== 'off') showHoods(true); });
+  if (stored('mh-hoods') === 'on') showHoods(true);
+  $('#moreBtn').addEventListener('click', () => $('#more').showModal());
+  // Desktop remembers this choice. A phone keeps it for the visit only and opens the app next time (see index.html).
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-site-choice]')) return;
+    if (!mobile.matches) stored('mh-view', 'site');
+    try { sessionStorage.setItem('mh-full-site', '1'); } catch { /* private window */ }
+  });
 
   $('#loader p').textContent = `Finding ${DEFS[state.line].name.toLowerCase()}`;
   show(state.line).then(() => {
@@ -495,5 +559,7 @@
     const name = params.get('bar');
     const found = name && items().find(b => b.n === name);
     if (found) setTimeout(() => select(found, 'link'), 500);
+    const [slug, lat, lng] = (params.get('venue') || '').split('|');      // from the collection on the full site
+    if (slug && lat && lng) showVenue({ slug, lat: +lat, lng: +lng });
   });
 })();

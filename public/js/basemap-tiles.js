@@ -71,7 +71,9 @@
       base: base,
       labels: labels,
       detail: detail,
-      remove: function () { map.removeLayer(base); map.removeLayer(labels); map.removeLayer(detail); },
+      // Detail first. Left alone for a moment it says "zoom 17 at least", and Leaflet zoomed the whole map in
+      // every time somebody switched light and dark (2026-12-24).
+      remove: function () { map.removeLayer(detail); map.removeLayer(labels); map.removeLayer(base); },
     };
   }
 

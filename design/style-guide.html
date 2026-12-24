@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mappy Hour style guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- A copy of public/css/tokens.css, so this page opens on its own. lib/style.test.js fails if the two differ. -->
+<style id="tokens">
+/* Mappy Hour colors, type and shape. The only file that holds a color value for the app and for the shared
+   pieces in kit.css. What each one is for: design/STYLE.md. See them: design/style-guide.html.
+   Dark is the default. <body data-theme="light"> switches to light. */
+:root{
+  /* page and text */
+  --bg:#1D1838; --surface:#29224A; --surface2:#362E60; --ink:#F5F1FF; --muted:#B5ACD8; --faint:#7A70AB;
+  /* primary, amber: press it, it is selected, it is on now. Fill, text on the fill, amber text, amber shapes. */
+  --primary:#FFB547; --on-primary:#241600; --primary-text:#FFB547; --primary-mark:#FFB547;
+  /* secondary, violet: your progress. Collecting, neighborhoods, levels, badges, points. */
+  --secondary:#B69CFF; --on-secondary:#1D1838;
+  /* tertiary, teal: done. Sent, saved, approved. */
+  --tertiary:#4FD6B8; --on-tertiary:#06261F;
+  /* two signals that are not brand colors */
+  --danger:#FF9D9D; --here:#6FB6FF;
+  --shadow:rgba(10,5,30,.35); --veil:rgba(10,6,28,.6);
+  --display:"Bricolage Grotesque",sans-serif; --body:Figtree,sans-serif; --radius:18px;
+  --tiles:sepia(.55) hue-rotate(205deg) saturate(1.7) brightness(.92); --logo:none; --scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#F1EFF8; --surface:#FFFFFF; --surface2:#E9E5F5; --ink:#1D1838; --muted:#5D5580; --faint:#B9B0D6;
+  --primary-text:#9A5200; --primary-mark:#C46F00;        /* the amber fill stays the same; amber text on white would be unreadable */
+  --secondary:#6A45D6; --on-secondary:#FFFFFF;
+  --tertiary:#00705E; --on-tertiary:#FFFFFF;
+  --danger:#B3261E; --here:#1560D4;
+  --shadow:rgba(29,24,56,.18); --veil:rgba(29,24,56,.45);
+  --tiles:none; --logo:brightness(0) invert(10%) sepia(25%) saturate(2600%) hue-rotate(218deg); --scheme:light;
+}
+</style>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 15px/1.5 var(--body);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));min-height:100vh}
+section{background:var(--bg);color:var(--ink);padding:32px 28px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.15} h1{font-size:30px} h2{font-size:18px;margin:28px 0 10px}
+p{color:var(--muted);max-width:60ch}
+.role{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;background:var(--surface);border-radius:var(--radius);padding:12px;margin-top:8px}
+.swatch{height:64px;border-radius:12px;display:grid;place-items:center;font:800 22px var(--display)}
+.role small{color:var(--muted);display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.n{flex:1 1 90px;border-radius:12px;padding:26px 10px 8px;font-size:13px;border:1px solid var(--surface2)}
+.panel{background:var(--surface);border-radius:var(--radius);padding:16px}
+.pill{border-radius:999px;padding:8px 15px;background:var(--surface2);font-weight:700}
+.card{background:var(--surface2);border-radius:var(--radius);padding:14px;margin-top:12px;border:2px solid var(--primary-mark)}
+.bar{height:6px;border-radius:3px;background:var(--bg);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:45%;background:var(--secondary)}
+</style></head><body>
+<template id="guide">
+<h1></h1><p>Each color has one job, on every map and in both modes.</p>
+<h2>Color roles</h2>
+<div class="role"><div class="swatch" style="background:var(--primary);color:var(--on-primary)">Aa</div><div><b>Primary, amber</b><small>Main buttons, what is selected, what is on now, stars</small></div></div>
+<div class="role"><div class="swatch" style="background:var(--secondary);color:var(--on-secondary)">Aa</div><div><b>Secondary, violet</b><small>Your progress: collected bars, neighborhoods, levels, badges</small></div></div>
+<div class="role"><div class="swatch" style="background:var(--tertiary);color:var(--on-tertiary)">Aa</div><div><b>Tertiary, teal</b><small>Done: sent, saved, approved</small></div></div>
+<h2>Backgrounds</h2>
+<div class="row"><div class="n" style="background:var(--bg)">Page</div><div class="n" style="background:var(--surface)">Surface</div><div class="n" style="background:var(--surface2)">Card</div></div>
+<h2>Text</h2>
+<div class="panel"><b>Main text</b> &nbsp; <span style="color:var(--muted)">Second-line text</span><br><span style="color:var(--primary-text)">Amber text</span> &nbsp; <span style="color:var(--secondary)">Progress</span> &nbsp; <span style="color:var(--tertiary)">Approved</span> &nbsp; <span style="color:var(--danger)">Something failed</span></div>
+<h2>Together</h2>
+<div class="panel"><div class="row"><span class="pill" style="background:var(--primary);color:var(--on-primary)">Today</span><span class="pill">Fri</span><span class="pill">Sat</span></div>
+<div class="card"><b>Example Tavern</b><br><span style="color:var(--primary-mark)">★★★★</span><span style="color:var(--faint)">★</span> &nbsp; <b>On until 7 PM</b></div>
+<div class="card" style="border-color:transparent"><div style="display:flex;justify-content:space-between"><b>Fishtown</b><b style="color:var(--secondary)">Local</b></div><div class="bar"><i></i></div></div>
+<p style="margin-top:12px;color:var(--tertiary);font-weight:700">Sent. We will check it.</p></div>
+</template>
+<section><div></div></section><section data-theme="light"><div></div></section>
+<script>document.querySelectorAll('section').forEach((s, i) => { s.firstChild.replaceWith(document.getElementById('guide').content.cloneNode(true)); s.querySelector('h1').textContent = i ? 'Light, by choice' : 'Dark, the default'; });</script>
+</body></html>

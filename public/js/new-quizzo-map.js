@@ -15,9 +15,9 @@ leafletmap.zoomControl.setPosition("bottomright");
 //     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 // }).addTo(leafletmap);
 
-var quizzoBasemapLayer = MappyBasemap.create(leafletmap, 'light');
+var quizzoBasemapLayer = MappyBasemap.create(leafletmap, 'dark');   // dark first, like the other maps and the app
 
-var quizzoIsLightMode = true;
+var quizzoIsLightMode = false;
 
 // ─── Basemap toggle functionality ─────────────────────────────────────────
 function toggleQuizzoBasemap() {
@@ -40,7 +40,7 @@ if (quizzoToggleBtn) {
   quizzoToggleBtn.addEventListener('click', toggleQuizzoBasemap);
 }
 
-function createMartiniIcon(color = "green") {
+function createMartiniIcon(color = "var(--primary)") {
   return L.divIcon({
     html: `
     <div class="custom-pin">
@@ -351,8 +351,8 @@ fetch(`${API_BASE}/api/quizzo`)
           leafletmap.fitBounds([[bbox[1], bbox[0]], [bbox[3], bbox[2]]], { padding: [30, 30] });
         }
 
-        const DD_STYLE = 'padding:7px 12px;cursor:pointer;color:#e2e8f0;';
-        const DD_HOVER_IN  = function() { this.style.background = 'rgba(255,255,255,0.08)'; };
+        const DD_STYLE = 'padding:7px 12px;cursor:pointer;color:var(--ink);';
+        const DD_HOVER_IN  = function() { this.style.background = 'color-mix(in srgb,var(--ink) 8%,transparent)'; };
         const DD_HOVER_OUT = function() { this.style.background = ''; };
 
         function makeLi(text, onClick) {
@@ -478,35 +478,39 @@ fetch(`${API_BASE}/api/quizzo`)
 
         var popupContent = `
           <div style="font-family: 'Red Hat Text', sans-serif; width: 240px; overflow: hidden; border-radius: 8px;">
-            <div style="background: #1a6b4a; padding: 14px 16px 12px;">
-              <p style="margin: 0; font-size: 15px; font-weight: 600; color: #fff;">${mhEsc(row.BUSINESS)}</p>
-              <p style="margin: 4px 0 0; font-size: 12px; color: rgba(255,255,255,0.75);">${mhEsc(locationLine)}</p>
-              <p style="margin: 4px 0 0; font-size: 12px; color: rgba(255, 255, 255);">${mhEsc(row.NEIGHBORHOOD)}</p>
+            <div style="background: var(--surface2); padding: 14px 16px 12px;">
+              <p style="margin: 0; font-size: 15px; font-weight: 600; color: var(--ink);">${mhEsc(row.BUSINESS)}</p>
+              <p style="margin: 4px 0 0; font-size: 12px; color: var(--muted);">${mhEsc(locationLine)}</p>
+              <p style="margin: 4px 0 0; font-size: 12px; color: var(--ink);">${mhEsc(row.NEIGHBORHOOD)}</p>
             </div>
-            <div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; background: #fff;">
-              <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #555;">
+            <div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; background: var(--surface);">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted);">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                <span style="color: #111; font-weight: 600;">${mhEsc(row.WEEKDAY)}</span>
-                <span style="color: #ccc;">·</span>
+                <span style="color: var(--ink); font-weight: 600;">${mhEsc(row.WEEKDAY)}</span>
+                <span style="color: var(--mh-line);">·</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                <span style="color: #111; font-weight: 600;">${mhEsc(row.TIME)}</span>
+                <span style="color: var(--ink); font-weight: 600;">${mhEsc(row.TIME)}</span>
               </div>
               ${row.HOST ? `
-              <div style="font-size: 12px; color: #555;">
+              <div style="font-size: 12px; color: var(--muted);">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                Host: <span style="color: #111; font-weight: 600;">${mhEsc(row.HOST)}</span>
+                Host: <span style="color: var(--ink); font-weight: 600;">${mhEsc(row.HOST)}</span>
               </div>` : ''}
               ${firstPrize || secondPrize ? `
-              <div style="border-top: 1px solid #eee; padding-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">
-                ${firstPrize ? `<span style="background: #e8f5ee; color: #0f6e56; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px;">🥇 ${mhEsc(firstPrize)}${row.PRIZE_1_AMOUNT ? ' · $' + mhEsc(row.PRIZE_1_AMOUNT) : ''}</span>` : ''}
-                ${secondPrize ? `<span style="background: #f1f5e8; color: #3b6d11; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px;">🥈 ${mhEsc(secondPrize)}${row.PRIZE_2_AMOUNT ? ' · $' + mhEsc(row.PRIZE_2_AMOUNT) : ''}</span>` : ''}
+              <div style="border-top: 1px solid var(--mh-line); padding-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">
+                ${firstPrize ? `<span style="background: var(--surface2); color: var(--ink); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px;">🥇 ${mhEsc(firstPrize)}${row.PRIZE_1_AMOUNT ? ' · $' + mhEsc(row.PRIZE_1_AMOUNT) : ''}</span>` : ''}
+                ${secondPrize ? `<span style="background: var(--surface2); color: var(--ink); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px;">🥈 ${mhEsc(secondPrize)}${row.PRIZE_2_AMOUNT ? ' · $' + mhEsc(row.PRIZE_2_AMOUNT) : ''}</span>` : ''}
               </div>` : ''}
             </div>
           </div>
         `;
         var marker = L.marker([lat, lng], {
-          icon: createMartiniIcon("darkgreen"),
-        }).bindPopup(popupContent);
+          icon: createMartiniIcon(),
+        }).bindPopup(function () {
+          // Every night this bar runs, the clicked one first, so "Fix info" can offer them all.
+          var nights = data.filter(function (r) { return r !== row && r.BUSINESS === row.BUSINESS && r.ADDRESS_STREET === row.ADDRESS_STREET; });
+          return popupContent + (window.MappySite ? MappySite.strip('qz', { n: row.BUSINESS, p: [lat, lng] }, { rows: [row].concat(nights) }) : '');
+        });
         marker.weekday = weekday;
         marker.time = time;
         marker.firstPrize = firstPrize;
@@ -684,28 +688,30 @@ document.querySelectorAll(".weekday-option").forEach((option) => {
 
 // Open Add New Bar modal
 const addBarButton = document.getElementById("add-bar-button");
-addBarButton.addEventListener("click", () => {
+// 2026-12-24: the shared form (bar-form.js, through site-kit.js) replaced the two dialogs in index.html.
+// Those stay as the fallback for when site-kit.js did not load.
+function openQuizzoAdd() {
+  if (window.MappySite) return MappySite.add("qz");
   new bootstrap.Modal(document.getElementById("addBarModal")).show();
-});
+}
+function openQuizzoEdit() {
+  if (window.MappySite) return MappySite.fix("qz", liveData);
+  new bootstrap.Modal(document.getElementById("editBarModal")).show();
+}
+addBarButton.addEventListener("click", openQuizzoAdd);
 
 // Open Edit Bar modal
 const editBarButton = document.getElementById("edit-bar-button");
-editBarButton.addEventListener("click", () => {
-  new bootstrap.Modal(document.getElementById("editBarModal")).show();
-});
+editBarButton.addEventListener("click", openQuizzoEdit);
 
 // Mobile buttons for Add/Edit (visible only on mobile)
 const mobileAddBtn = document.getElementById("quizzo-mobile-add-btn");
 const mobileEditBtn = document.getElementById("quizzo-mobile-edit-btn");
 if (mobileAddBtn) {
-  mobileAddBtn.addEventListener("click", () => {
-    new bootstrap.Modal(document.getElementById("addBarModal")).show();
-  });
+  mobileAddBtn.addEventListener("click", openQuizzoAdd);
 }
 if (mobileEditBtn) {
-  mobileEditBtn.addEventListener("click", () => {
-    new bootstrap.Modal(document.getElementById("editBarModal")).show();
-  });
+  mobileEditBtn.addEventListener("click", openQuizzoEdit);
 }
 
 // ── Search-from-bars for Add Bar modal ────────────────────────────────────────
@@ -722,8 +728,8 @@ if (quizzoSearchInput && quizzoSearchResultsList) {
       quizzoSearchResultsList.innerHTML = '';
       bars.forEach(bar => {
         const li = document.createElement('li');
-        li.style.cssText = 'padding:10px;cursor:pointer;border-bottom:1px solid #334155;';
-        li.innerHTML = `<strong>${mhEsc(bar.Name)}</strong><br><small style="color:#94a3b8">${mhEsc(bar.Address)}</small>`;
+        li.style.cssText = 'padding:10px;cursor:pointer;border-bottom:1px solid var(--mh-line);';
+        li.innerHTML = `<strong>${mhEsc(bar.Name)}</strong><br><small style="color:var(--muted)">${mhEsc(bar.Address)}</small>`;
         li.onclick = () => {
           document.getElementById('business-name').value  = bar.Name    || '';
           document.getElementById('street-address').value = bar.Address || '';
@@ -1198,7 +1204,7 @@ editBarForm.addEventListener("submit", throttleSubmit(editBarForm, async functio
     });
 
     if (filtered.length === 0) {
-      row.innerHTML = '<p style="color:#64748b;padding:20px;font-size:0.85rem;">No bars match your search.</p>';
+      row.innerHTML = '<p style="color:var(--muted);padding:20px;font-size:0.85rem;">No bars match your search.</p>';
       return;
     }
 
