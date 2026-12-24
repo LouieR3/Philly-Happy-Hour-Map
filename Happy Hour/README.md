@@ -51,6 +51,8 @@ bars ──pass1──> happy_hours ──pass2──> happy_hour_items
 | `drink_normalizer.py` | The stdlib type system for drink normalization (corpus + `difflib`; optional scikit-learn). |
 | `db.py` | Mongo connection (`mappy_hour`), reads `MONGODB_URI` from env or `../.env`. |
 | `bakeoff.py`, `bakeoff_models.json` | **Model bake-off.** Draw a fixed sample, label it by hand, run candidate models on identical inputs, score them. Read-only on Mongo. See the Bake-off section. |
+| `review.py` | **Review dashboard.** Local page to check drafts, model results and database values side by side, fix them in place, and turn the fixes into typed lessons (`bakeoff/lessons.md`) and gold answers. |
+| `hh_knowledge.md`, `examples_pass1.jsonl`, `examples_pass2.jsonl` | Reading rules and few-shot examples. `examples_pass1.jsonl` is loaded automatically by `pass1_llm.py`; `examples_pass2.jsonl` is not wired in yet. |
 
 ### LLM backend (local by default — no Anthropic cost)
 `pass1_llm.py` calls whatever `llm_client.py` is pointed at. The default is a
@@ -58,7 +60,7 @@ bars ──pass1──> happy_hours ──pass2──> happy_hour_items
 
 ```bash
 # one-time: install Ollama from https://ollama.com, then pull a model
-ollama pull llama3.1            # ~4.7GB; good default. Alts: qwen2.5, llama3.2:3b (faster/smaller)
+ollama pull llama3.1:8b         # ~4.9GB; the pipeline default (set in llm_client.DEFAULT_OLLAMA_MODEL). Alts: qwen2.5, llama3.2:3b (faster/smaller)
 python pass1_llm.py --check-llm # sends one tiny structured prompt to confirm it works
 ```
 
@@ -74,7 +76,7 @@ $env:LLM_PROVIDER="anthropic"                   # opt-in, COSTS TOKENS
 > `examples_pass1.jsonl` few-shots improve the next run. Start with `--limit`/`--neighborhood`.
 
 ### Recommended workflow (accuracy first, then scale)
-1. Install Ollama + `ollama pull llama3.1`; `pip install -r requirements.txt && python -m playwright install chromium`; set `MONGODB_URI`.
+1. Install Ollama + `ollama pull llama3.1:8b`; `pip install -r requirements.txt && python -m playwright install chromium`; set `MONGODB_URI`.
 2. **Small batch:** `python pass1_llm.py --limit 30` → review the results (esp. `needs_review`/`uncertain`) in the admin queue. Scope to one neighborhood with `--neighborhood Rittenhouse` (point-in-polygon against `philadelphia-neighborhoods.geojson`; the cap applies *after* the filter, so `--limit 30 --neighborhood Rittenhouse` = up to 30 Rittenhouse bars).
 3. **Correct + teach:** append each human correction as a line in `examples_pass1.jsonl` — those become few-shot examples that improve the next run (the learning loop).
 4. Once pass 1 is reliable on the batch, ship the **day/time map** (no menu items needed), then run pass 2 for items on the same neighborhood (below), and widen the batch.
@@ -99,6 +101,16 @@ python pass2_extract.py --stats                                      # coverage:
   (counted in the run summary). Prices outside sane ranges and drinks over $30 are flagged `needs_review`.
 - **Safe replace.** New items are written first, then the bar's older items are removed. A model error
   leaves the old items alone and records `items_status: "error"`.
+- **Replace guard (`items_status: "held"`).** The old items are also kept, and nothing is written for that bar,
+  when the new run found **no deals**, kept **under half** of the bar's earlier pass-2 items (bars with at least 5),
+  or **copied the prompt's own examples** (the model returned "Merlot" for a bar that has no Merlot). The reason is in
+  `items_hold_reason` and in the run output (`[HELD (...): N old item(s) kept; the model proposed M, none written]`),
+  and a dry run decides exactly as a real run does. Old whole-page junk (items with no `batch`) is still replaced by
+  a smaller clean set, just never by nothing. `--force-replace` skips the guard: read the dry run first.
+- **Clean-up after the model (`hh_deals.refine`).** Rules for mistakes the model repeats: a priced heading it listed
+  as an item ("SUSHI $15" over eight rolls) is dropped, well drinks and house liquor are `spirit`, and a "beer" that is
+  plainly a margarita or a G&T becomes a cocktail. The prompt version is printed at the start of a run
+  (`llm_extract.PROMPT_VERSION`).
 - **Local model:** Ollama by default. Context is set with `OLLAMA_NUM_CTX` (default 8192); the stock
   Ollama window is small enough to silently drop the instructions from a long prompt.
 
@@ -133,6 +145,28 @@ python bakeoff.py score                  # 5. reports/YYYY-MM-DD/bakeoff/summary
 - **Cost control:** `run --dry-run` first. Hosted runs cost real money; a re-run costs nothing because calls are cached.
 - **Files:** `bakeoff/gold.jsonl` (your labels, commit it) and the git-ignored `sample.jsonl`, `cache/`, `runs/`.
 
+### Review dashboard: fix an answer and say why (`review.py`)
+
+At its core: **the correction is the gold answer, and the difference between the answer and the correction is the lesson.**
+`python review.py` opens `http://127.0.0.1:8770/` (local only, no model, no Mongo). Each bar has tabs for the answers
+you can review: the **Claude draft** (`bakeoff/teacher_draft.jsonl`), each **model run** (`bakeoff/runs/<model>.json`)
+and **Database now**, with the page text beside them and a one-line comparison of all of them at the top.
+
+- **Fix in place:** the verdict, the link, every window and every deal are editable with separate fields (day buttons
+  and time pickers for windows; name, type, value, category and a drink-type box with suggestions for deals).
+  X removes a row (you pick why it didn't belong), `+ add a missed deal` adds one, and `Paste several deals` turns a
+  pasted list into rows (`name | type | value | category | drink type`, or just `Stateside 7`). Dots show same / edited
+  / removed / added.
+- **Error types are worked out from the edit:** a changed price is `wrong_price`, a changed category `wrong_category`,
+  a deleted row `extra_*`, a new row `missed_deal`, a wrong verdict `false_positive` or `false_negative`, and so on.
+- **Teach it:** each bar has a notes box and a "rule for next time" box. Tick "I checked this against the real site"
+  to also save your corrected version to `gold.jsonl`, the file `bakeoff.py score` grades models against.
+- **`bakeoff/lessons.md` is rewritten after every save** (scoreboard of what was right as written, error counts,
+  before -> after lines, your rules). Read it, then fold the rules into `hh_knowledge.md` and the few-shot examples.
+- **Files written:** `bakeoff/review.jsonl` and `lessons.md` (commit them; they are the learning data) and `gold.jsonl`
+  only for verified bars. Don't run it at the same time as `bakeoff.py label`: both write `gold.jsonl`.
+- **Check without a browser:** `python review.py --self-test`. `python review.py --lessons` rebuilds the lessons file.
+
 ## Mongo collections written
 
 ```jsonc
@@ -151,8 +185,8 @@ python bakeoff.py score                  # 5. reports/YYYY-MM-DD/bakeoff/summary
   applies_to: "item"|"category", note,   // e.g. "glass 10 / bottle 40", "Tuesday only"
   time_window, confidence, needs_review, review_reason,
   scope: "anchored"|"dedicated_whole", extracted_by: "llm:<model>"|"heuristic", batch, extracted_at }
-// happy_hours also gains: items_status (ok|empty|no_section|error), items_count, items_scope,
-//   items_needs_review, items_extracted_at, items_batch
+// happy_hours also gains: items_status (ok|empty|no_section|error|held), items_count, items_scope,
+//   items_needs_review, items_extracted_at, items_batch, items_hold_reason (only when held)
 ```
 
 ## Run

@@ -1,0 +1,1 @@
+[{"name": "$1 off Draft Beer", "deal_type": "dollars_off", "price": 0, "amount": 1, "applies_to": "category", "category": "beer", "normalized_item": "Draft Beer", "note": "Tuesday only"}, {"name": "$2 off all Wine", "deal_type": "dollars_off", "price": 0, "amount": 2, "applies_to": "category", "category": "wine", "normalized_item": "all Wine", "note": "Tuesday only"}]

@@ -1,0 +1,1593 @@
+{
+ "totals": {
+  "bars": 87,
+  "gold": 550,
+  "pred": 688,
+  "tp": 506,
+  "fn": 44,
+  "fp": 182,
+  "cat_n": 506,
+  "norm_bad": 315,
+  "cat_bad": 19,
+  "value_bad": 22,
+  "type_bad": 2
+ },
+ "precision": 0.7354651162790697,
+ "recall": 0.92,
+ "patterns": {
+  "missed_deal": [
+   [
+    "Bar Bombon",
+    "Taco Plates"
+   ],
+   [
+    "Barbuzzo",
+    "House Red"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "Red Wine"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "White Wine"
+   ],
+   [
+    "Charlie Was a Sinner",
+    "Red Wine"
+   ],
+   [
+    "Con Murphy's Irish Pub",
+    "Harp Draft"
+   ],
+   [
+    "Copabanana",
+    "Titos Lemonades"
+   ],
+   [
+    "Darling Jack's Tavern",
+    "House Red"
+   ],
+   [
+    "Darling Jack's Tavern",
+    "Rotating Selection"
+   ],
+   [
+    "Interstate Drafthouse",
+    "Wings"
+   ],
+   [
+    "La Llorona Cantina",
+    "La Llorona"
+   ],
+   [
+    "Las Bugambilias",
+    "Espolon Shots"
+   ],
+   [
+    "Las Bugambilias",
+    "Casamigos Shots"
+   ],
+   [
+    "Laser Wolf",
+    "A la Carte Food"
+   ],
+   [
+    "Lucky 13 Pub",
+    "Tacos"
+   ],
+   [
+    "Osteria",
+    "Draft Beer"
+   ],
+   [
+    "Osteria",
+    "Glass of Wine"
+   ],
+   [
+    "Osteria",
+    "Daily Cocktail"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Chips and Salsa"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Nachos"
+   ],
+   [
+    "Sampan",
+    "Mocktails"
+   ],
+   [
+    "Santucci's Original Square Pizza",
+    "Draft Beer"
+   ],
+   [
+    "Santucci's Original Square Pizza",
+    "Mocktails"
+   ],
+   [
+    "Santucci's Original Square Pizza",
+    "House Red"
+   ],
+   [
+    "Scarpetta Philadelphia",
+    "Margherita Italiana"
+   ],
+   [
+    "Scarpetta Philadelphia",
+    "San Remo"
+   ],
+   [
+    "Seafood Unlimited",
+    "Buck-A-Shuck Oysters"
+   ],
+   [
+    "Silk City Diner & Lounge",
+    "Pinot Noir"
+   ],
+   [
+    "Silk City Diner & Lounge",
+    "Pinot Grigio"
+   ],
+   [
+    "Silk City Diner & Lounge",
+    "Love City Pilsner"
+   ],
+   [
+    "Silk City Diner & Lounge",
+    "Founder's Lager"
+   ],
+   [
+    "Sor Ynez",
+    "House Vino White"
+   ],
+   [
+    "Sor Ynez",
+    "House Vino Rose"
+   ],
+   [
+    "Taproom On 19th",
+    "Cocktail Menu Cocktails"
+   ],
+   [
+    "Uptown Beer Garden",
+    "Currywurst"
+   ],
+   [
+    "Uptown Beer Garden",
+    "Red Wine"
+   ],
+   [
+    "Uptown Beer Garden",
+    "White Wine"
+   ],
+   [
+    "Uptown Beer Garden",
+    "Rose"
+   ],
+   [
+    "Wilder",
+    "Bitter Symphony N/A"
+   ],
+   [
+    "Bar Lesieur",
+    "Mac & Cheese"
+   ]
+  ],
+  "extra_in_mixed_section": [
+   [
+    "Bar Bombon",
+    "MAKE"
+   ],
+   [
+    "El Camino Real",
+    "$3 Beers"
+   ],
+   [
+    "El Camino Real",
+    "$5 Appetizers"
+   ],
+   [
+    "Harp & Crown",
+    "$6 appetizers"
+   ],
+   [
+    "Harp & Crown",
+    "15% off dinner"
+   ],
+   [
+    "Interstate Drafthouse",
+    "all wing orders"
+   ],
+   [
+    "Juno",
+    "$20.26 Per Ticket + Tax & Grat"
+   ],
+   [
+    "La Llorona Cantina",
+    "margarita"
+   ],
+   [
+    "La Llorona Cantina",
+    "rocks"
+   ],
+   [
+    "La Llorona Cantina",
+    "salt"
+   ],
+   [
+    "La Llorona Cantina",
+    "hibiscus"
+   ],
+   [
+    "La Llorona Cantina",
+    "fresh fruit"
+   ],
+   [
+    "La Llorona Cantina",
+    "Tacos"
+   ],
+   [
+    "La Llorona Cantina",
+    "Al Pastor"
+   ],
+   [
+    "La Llorona Cantina",
+    "Carnitas"
+   ],
+   [
+    "La Llorona Cantina",
+    "Cochinita"
+   ],
+   [
+    "La Llorona Cantina",
+    "Chicken Tinga"
+   ],
+   [
+    "La Llorona Cantina",
+    "Shrimp"
+   ],
+   [
+    "La Llorona Cantina",
+    "Vegetarian/Vegan: Chef's Choice"
+   ],
+   [
+    "La Llorona Cantina",
+    "Birria (2) with mini consommé"
+   ],
+   [
+    "La Llorona Cantina",
+    "chicken tinga"
+   ],
+   [
+    "La Llorona Cantina",
+    "frito beans"
+   ],
+   [
+    "La Llorona Cantina",
+    "lettuce"
+   ],
+   [
+    "La Llorona Cantina",
+    "habanero crema"
+   ],
+   [
+    "La Llorona Cantina",
+    "smoked chipotle sauce"
+   ],
+   [
+    "La Llorona Cantina",
+    "corn"
+   ],
+   [
+    "La Llorona Cantina",
+    "queso fresco"
+   ],
+   [
+    "La Llorona Cantina",
+    "mayo"
+   ],
+   [
+    "La Llorona Cantina",
+    "fresh lime juice"
+   ],
+   [
+    "La Llorona Cantina",
+    "epazote"
+   ],
+   [
+    "La Llorona Cantina",
+    "chile pepper"
+   ],
+   [
+    "Sampan",
+    "Hornitos Tequila"
+   ],
+   [
+    "Sampan",
+    "Kim Crawford"
+   ],
+   [
+    "Sampan",
+    "appetizers"
+   ],
+   [
+    "Santucci's Original Square Pizza",
+    "$2 off all beer"
+   ],
+   [
+    "Santucci's Original Square Pizza",
+    "$2 off all wine"
+   ],
+   [
+    "Santucci's Original Square Pizza",
+    "$2 off all signature cocktails"
+   ],
+   [
+    "Santucci's Original Square Pizza",
+    "$3 off personal pies"
+   ],
+   [
+    "Santucci's Original Square Pizza",
+    "$3 off all starters"
+   ],
+   [
+    "Santucci's Original Square Pizza",
+    "$3 off all sides"
+   ]
+  ],
+  "extra_on_bar_teacher_says_no_deals": [
+   [
+    "Barra Rossa",
+    "10% off"
+   ],
+   [
+    "Cafe Ynez",
+    "Tacos"
+   ],
+   [
+    "Positano Coast by Aldo Lamberti",
+    "ANTIPASTO ALL'ITALIANA"
+   ],
+   [
+    "Positano Coast by Aldo Lamberti",
+    "FRITTO MISTO"
+   ],
+   [
+    "Positano Coast by Aldo Lamberti",
+    "BURRATA"
+   ],
+   [
+    "Positano Coast by Aldo Lamberti",
+    "FOUR CHEESE ARANCINI"
+   ],
+   [
+    "Positano Coast by Aldo Lamberti",
+    "MOZZARELLA FRITTA"
+   ],
+   [
+    "Positano Coast by Aldo Lamberti",
+    "GRILLED OCTOPUS"
+   ],
+   [
+    "Positano Coast by Aldo Lamberti",
+    "SPICY FRIED CALAMARI"
+   ],
+   [
+    "Positano Coast by Aldo Lamberti",
+    "PERUVIAN SCALLOPS"
+   ],
+   [
+    "Positano Coast by Aldo Lamberti",
+    "CLAMS & MUSSELS"
+   ],
+   [
+    "Positano Coast by Aldo Lamberti",
+    "STRACCIATELLA"
+   ]
+  ],
+  "category_mismatch": [
+   [
+    "Booker's Restaurant and Bar",
+    "Whiskey Ginger: teacher cocktail / model spirit"
+   ],
+   [
+    "Booker's Restaurant and Bar",
+    "Angry Orchard: teacher cider / model beer"
+   ],
+   [
+    "Booker's Restaurant and Bar",
+    "Bookers City Wide Special: teacher beer / model food"
+   ],
+   [
+    "City Winery",
+    "Burger + Glass of Tap Wine Pairing: teacher wine / model food"
+   ],
+   [
+    "Harp & Crown",
+    "$6 mocktails: teacher other / model cocktail"
+   ],
+   [
+    "La Llorona Cantina",
+    "Victoria: teacher beer / model cocktail"
+   ],
+   [
+    "Sor Ynez",
+    "City Wide Special: teacher beer / model cocktail"
+   ],
+   [
+    "Taproom On 19th",
+    "$2 off cocktail menu cocktails and/or wine: teacher wine / model cocktail"
+   ],
+   [
+    "Top Tomato Bar & Pizza",
+    "Surfsides: teacher seltzer / model food"
+   ],
+   [
+    "Top Tomato Bar & Pizza",
+    "Citywides: teacher beer / model spirit"
+   ],
+   [
+    "Vedge",
+    "CREME SODA: teacher other / model seltzer"
+   ],
+   [
+    "Wilder",
+    "Prickly Pear Kombucha: teacher other / model spirit"
+   ],
+   [
+    "Sura Indian Bistro",
+    "CHAI RYE: teacher cocktail / model spirit"
+   ],
+   [
+    "SCHILEEN'S IRISH PUB",
+    "$5 U Call It Tito’s: teacher spirit / model cocktail"
+   ],
+   [
+    "SCHILEEN'S IRISH PUB",
+    "$6 U Call It Bombs: teacher spirit / model cocktail"
+   ],
+   [
+    "Midnight & The Wicked",
+    "HEINEKEN 0.0: teacher other / model beer"
+   ],
+   [
+    "Blue Monkey Tavern",
+    "$6 High Noon Cans: teacher seltzer / model beer"
+   ],
+   [
+    "Blue Monkey Tavern",
+    "$5 Cider Drafts: teacher cider / model beer"
+   ],
+   [
+    "Blue Monkey Tavern",
+    "$6 Stateside & Surfside Cans: teacher seltzer / model beer"
+   ]
+  ],
+  "wrong_price": [
+   [
+    "Brü Craft & Wurst",
+    "Margarita: 7.0 vs 6.0"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "Espresso Martini: 7.0 vs 6.0"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "Moscow Mule: 7.0 vs 6.0"
+   ],
+   [
+    "Devon Seafood Grill",
+    "Crab & Lobster Rolls: 15.0 vs 2.0"
+   ],
+   [
+    "Devon Seafood Grill",
+    "Tuna Poke Tacos: 15.0 vs 3.0"
+   ],
+   [
+    "La Llorona Cantina",
+    "Tacos: 3.5 vs 10.0"
+   ],
+   [
+    "La Llorona Cantina",
+    "Birria Tacos: 10.0 vs 4.0"
+   ],
+   [
+    "Osteria",
+    "Margherita Pizza: 10.0 vs 12.0"
+   ],
+   [
+    "Osteria",
+    "Bucatini Cacio e Pepe: 11.0 vs 10.0"
+   ],
+   [
+    "Osteria",
+    "Rigatoni: 10.0 vs 11.0"
+   ],
+   [
+    "Osteria",
+    "Hand Cut Beef Tartare: 12.0 vs 10.0"
+   ],
+   [
+    "Osteria",
+    "Grilled Octopus: 11.0 vs 12.0"
+   ],
+   [
+    "Osteria",
+    "Charred Broccolini Caesar: 12.0 vs 11.0"
+   ],
+   [
+    "Osteria",
+    "Filet Spiedini: 9.0 vs 12.0"
+   ],
+   [
+    "Scarpetta Philadelphia",
+    "French Fries: 5.0 vs 10.0"
+   ],
+   [
+    "Scarpetta Philadelphia",
+    "Arugula Salad: 12.0 vs 25.0"
+   ],
+   [
+    "Scarpetta Philadelphia",
+    "Eggplant Polpette: 14.0 vs 22.0"
+   ],
+   [
+    "Scarpetta Philadelphia",
+    "Cheese Plate: 13.0 vs 24.0"
+   ],
+   [
+    "Uptown Beer Garden",
+    "Margarita: 7.0 vs 6.0"
+   ],
+   [
+    "Uptown Beer Garden",
+    "Espresso Martini: 7.0 vs 6.0"
+   ],
+   [
+    "Uptown Beer Garden",
+    "Moscow Mule: 7.0 vs 6.0"
+   ],
+   [
+    "Wilder",
+    "Kenwood Light Lager: 5.0 vs 4.0"
+   ]
+  ],
+  "extra_deal": [
+   [
+    "Brü Craft & Wurst",
+    "$5 SNACKS"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "$8 BITES"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "tempura battered cauliﬂower, celery, carrots"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "$7 Cocktails"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "$6 Wine"
+   ],
+   [
+    "Con Murphy's Irish Pub",
+    "Select Appetizers"
+   ],
+   [
+    "Darling Jack's Tavern",
+    "Cocktails"
+   ],
+   [
+    "Darling Jack's Tavern",
+    "Wine"
+   ],
+   [
+    "Darling Jack's Tavern",
+    "Beer"
+   ],
+   [
+    "Giuseppe and Sons",
+    "WINE"
+   ],
+   [
+    "Giuseppe and Sons",
+    "COCKTAILS"
+   ],
+   [
+    "Giuseppe and Sons",
+    "BEER"
+   ],
+   [
+    "Giuseppe and Sons",
+    "ROTATING"
+   ],
+   [
+    "Giuseppe and Sons",
+    "tomato, parmigiano, garlic"
+   ],
+   [
+    "Giuseppe and Sons",
+    "pea, fava, sourdough"
+   ],
+   [
+    "Giuseppe and Sons",
+    "romaine, parmigiano, crouton"
+   ],
+   [
+    "Lucky 13 Pub",
+    "$3 Taco"
+   ],
+   [
+    "Osteria",
+    "$10"
+   ],
+   [
+    "Osteria",
+    "$12"
+   ],
+   [
+    "Osteria",
+    "$11"
+   ],
+   [
+    "Seafood Unlimited",
+    "$1 Oysters on the half shell with cocktail or mignonette sauce"
+   ],
+   [
+    "Silk City Diner & Lounge",
+    "WINES"
+   ],
+   [
+    "Silk City Diner & Lounge",
+    "SELECT DRAFT BEER"
+   ],
+   [
+    "Wilder",
+    "Pathfinder"
+   ],
+   [
+    "Wilder",
+    "Brooklyn West Coast IPA"
+   ],
+   [
+    "Wilder",
+    "Seasonal Crudité"
+   ],
+   [
+    "PJ'S PUB HADDON TWP",
+    "$6 House Red"
+   ]
+  ],
+  "extra_price_from_heading": [
+   [
+    "Brü Craft & Wurst",
+    "hot honey, herbs"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "pecorino, spicy tomato jam"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "bacon & sausage gravy, muenster"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "special sauce"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "bratwurst w/"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "bavarian mustard & beer kraut"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "spicy fennel w/ sweet mustard"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "arugula, & caramelized onion"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "bacon, crispy onion"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "hummus, mozzarella, celery, carrots"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "roasted red peppers, grilled pita"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "ranch"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "rye, sugar, angostura"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "vodka, ginger beer, lime"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "vanilla vodka, cold brew, coﬀee liqueur"
+   ],
+   [
+    "Brü Craft & Wurst",
+    "blanco tequila, triple sec, lime"
+   ],
+   [
+    "Charlie Was a Sinner",
+    "green goddess hummus"
+   ],
+   [
+    "Charlie Was a Sinner",
+    "our ricotta, sunflower seed pesto"
+   ],
+   [
+    "Charlie Was a Sinner",
+    "summer herb and caper chimichurri"
+   ],
+   [
+    "Darling Jack's Tavern",
+    "PIZZA ADD ONS"
+   ],
+   [
+    "Devon Seafood Grill",
+    "BOTTLED CRAFT BEER & SELTZERS"
+   ],
+   [
+    "Devon Seafood Grill",
+    "CHARDONNAY & CABERNET SAUVIGNON"
+   ],
+   [
+    "Giuseppe and Sons",
+    "vodka, pomegranate, soda"
+   ],
+   [
+    "Giuseppe and Sons",
+    "vodka, limoncello, basil"
+   ],
+   [
+    "Giuseppe and Sons",
+    "rum, pineapple, apricot"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Tortilla Chips"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Salsa Roja"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Melted Chihuahua & Monterey"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Salsa Verde"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Pico de Gallo"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Black Beans"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Jalapeño"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Crema"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Guacamole"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Half Order"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Chicken Tinga, Shaved Radish"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Queso Fresco"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Mixed Cheeses"
+   ],
+   [
+    "Rosy's Taco Bar",
+    "Flour Tortilla"
+   ],
+   [
+    "Stateside",
+    "East Coast Oysters"
+   ]
+  ],
+  "wrong_deal_type": [
+   [
+    "City Winery",
+    "Tap Wine: percent_off vs fixed_price"
+   ],
+   [
+    "Interstate Drafthouse",
+    "Drafts: fixed_price vs dollars_off"
+   ]
+  ],
+  "missed_all_model_returned_nothing": [
+   [
+    "Fogo de Chão Brazilian Steakhouse",
+    "South American Wine Bottles"
+   ],
+   [
+    "Nemi Restaurant",
+    "Half Off Drafts"
+   ]
+  ],
+  "model_error_timeout": [
+   [
+    "White Dog Cafe",
+    "JSONDecodeError: Unterminated string starting at: line 65 co"
+   ],
+   [
+    "MilkBoy",
+    "JSONDecodeError: Unterminated string starting at: line 555 c"
+   ],
+   [
+    "White Dog Cafe - University City",
+    "JSONDecodeError: Expecting value: line 65 column 180 (char 1"
+   ]
+  ]
+ },
+ "pattern_counts": {
+  "missed_deal": 42,
+  "extra_in_mixed_section": 69,
+  "extra_on_bar_teacher_says_no_deals": 12,
+  "category_mismatch": 19,
+  "wrong_price": 22,
+  "extra_deal": 27,
+  "extra_price_from_heading": 74,
+  "wrong_deal_type": 2,
+  "missed_all_model_returned_nothing": 2,
+  "model_error_timeout": 3
+ },
+ "category_confusion": {
+  "cocktail->spirit": 2,
+  "cider->beer": 2,
+  "beer->food": 1,
+  "wine->food": 1,
+  "other->cocktail": 1,
+  "beer->cocktail": 2,
+  "wine->cocktail": 1,
+  "seltzer->food": 1,
+  "beer->spirit": 1,
+  "other->seltzer": 1,
+  "other->spirit": 1,
+  "spirit->cocktail": 2,
+  "other->beer": 1,
+  "seltzer->beer": 2
+ },
+ "per_bar": {
+  "1518-bar-and-grill-dfc628": {
+   "bar": "1518 Bar and Grill",
+   "teacher": 20,
+   "student": 20,
+   "tp": 20,
+   "fn": 0,
+   "fp": 0
+  },
+  "attico-rooftop-57e59f": {
+   "bar": "Attico Rooftop",
+   "teacher": 14,
+   "student": 14,
+   "tp": 14,
+   "fn": 0,
+   "fp": 0
+  },
+  "bar-bombon-21a6f1": {
+   "bar": "Bar Bombon",
+   "teacher": 10,
+   "student": 10,
+   "tp": 9,
+   "fn": 1,
+   "fp": 1
+  },
+  "barbuzzo-fe47db": {
+   "bar": "Barbuzzo",
+   "teacher": 13,
+   "student": 12,
+   "tp": 12,
+   "fn": 1,
+   "fp": 0
+  },
+  "barra-rossa-fc071c": {
+   "bar": "Barra Rossa",
+   "teacher": 0,
+   "student": 1,
+   "tp": 0,
+   "fn": 0,
+   "fp": 1
+  },
+  "bellini-7bab78": {
+   "bar": "Bellini",
+   "teacher": 13,
+   "student": 13,
+   "tp": 13,
+   "fn": 0,
+   "fp": 0
+  },
+  "booker-s-restaurant-and-bar-dcf88d": {
+   "bar": "Booker's Restaurant and Bar",
+   "teacher": 23,
+   "student": 23,
+   "tp": 23,
+   "fn": 0,
+   "fp": 0
+  },
+  "br-craft-wurst-81c54f": {
+   "bar": "Brü Craft & Wurst",
+   "teacher": 18,
+   "student": 37,
+   "tp": 16,
+   "fn": 2,
+   "fp": 21
+  },
+  "bud-marilyn-s-d18939": {
+   "bar": "Bud & Marilyn's",
+   "teacher": 6,
+   "student": 6,
+   "tp": 6,
+   "fn": 0,
+   "fp": 0
+  },
+  "cafe-ynez-ea5d99": {
+   "bar": "Cafe Ynez",
+   "teacher": 0,
+   "student": 1,
+   "tp": 0,
+   "fn": 0,
+   "fp": 1
+  },
+  "charlie-was-a-sinner-02b4dd": {
+   "bar": "Charlie Was a Sinner",
+   "teacher": 9,
+   "student": 11,
+   "tp": 8,
+   "fn": 1,
+   "fp": 3
+  },
+  "city-winery-f25b08": {
+   "bar": "City Winery",
+   "teacher": 1,
+   "student": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0
+  },
+  "con-murphy-s-irish-pub-c61774": {
+   "bar": "Con Murphy's Irish Pub",
+   "teacher": 10,
+   "student": 10,
+   "tp": 9,
+   "fn": 1,
+   "fp": 1
+  },
+  "copabanana-ed7a04": {
+   "bar": "Copabanana",
+   "teacher": 6,
+   "student": 5,
+   "tp": 5,
+   "fn": 1,
+   "fp": 0
+  },
+  "cry-baby-pasta-9fd20c": {
+   "bar": "Cry Baby Pasta",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "dankbaar-7248ab": {
+   "bar": "Dankbaar",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "darling-jack-s-tavern-cb2a9f": {
+   "bar": "Darling Jack's Tavern",
+   "teacher": 13,
+   "student": 15,
+   "tp": 11,
+   "fn": 2,
+   "fp": 4
+  },
+  "devil-s-alley-04d450": {
+   "bar": "Devil's Alley",
+   "teacher": 3,
+   "student": 3,
+   "tp": 3,
+   "fn": 0,
+   "fp": 0
+  },
+  "devon-seafood-grill-523117": {
+   "bar": "Devon Seafood Grill",
+   "teacher": 20,
+   "student": 22,
+   "tp": 20,
+   "fn": 0,
+   "fp": 2
+  },
+  "dolce-italian-7b6edc": {
+   "bar": "Dolce Italian",
+   "teacher": 11,
+   "student": 11,
+   "tp": 11,
+   "fn": 0,
+   "fp": 0
+  },
+  "el-camino-real-96f1f8": {
+   "bar": "El Camino Real",
+   "teacher": 2,
+   "student": 4,
+   "tp": 2,
+   "fn": 0,
+   "fp": 2
+  },
+  "el-rey-a09ba5": {
+   "bar": "El Rey",
+   "teacher": 16,
+   "student": 16,
+   "tp": 16,
+   "fn": 0,
+   "fp": 0
+  },
+  "el-vez-60aff4": {
+   "bar": "El Vez",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "emmy-squared-pizza-queen-village-38d8ed": {
+   "bar": "Emmy Squared Pizza - Queen Village",
+   "teacher": 3,
+   "student": 3,
+   "tp": 3,
+   "fn": 0,
+   "fp": 0
+  },
+  "fogo-de-ch-o-brazilian-steakhouse-4b5d17": {
+   "bar": "Fogo de Chão Brazilian Steakhouse",
+   "teacher": 1,
+   "student": 0,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0
+  },
+  "giuseppe-and-sons-410ec3": {
+   "bar": "Giuseppe and Sons",
+   "teacher": 10,
+   "student": 20,
+   "tp": 10,
+   "fn": 0,
+   "fp": 10
+  },
+  "grandmas-philly-15d6f9": {
+   "bar": "Grandmas Philly",
+   "teacher": 10,
+   "student": 10,
+   "tp": 10,
+   "fn": 0,
+   "fp": 0
+  },
+  "hard-rock-cafe-5b67a7": {
+   "bar": "Hard Rock Cafe",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "harp-crown-77d199": {
+   "bar": "Harp & Crown",
+   "teacher": 4,
+   "student": 6,
+   "tp": 4,
+   "fn": 0,
+   "fp": 2
+  },
+  "harper-s-garden-9440c6": {
+   "bar": "Harper's Garden",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "heritage-f19976": {
+   "bar": "Heritage",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "interstate-drafthouse-89defd": {
+   "bar": "Interstate Drafthouse",
+   "teacher": 4,
+   "student": 4,
+   "tp": 3,
+   "fn": 1,
+   "fp": 1
+  },
+  "jerry-s-bar-34fac9": {
+   "bar": "Jerry's Bar",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "juno-00b9ff": {
+   "bar": "Juno",
+   "teacher": 5,
+   "student": 6,
+   "tp": 5,
+   "fn": 0,
+   "fp": 1
+  },
+  "kelliann-s-bar-grill-6ac326": {
+   "bar": "Kelliann's Bar & Grill",
+   "teacher": 2,
+   "student": 2,
+   "tp": 2,
+   "fn": 0,
+   "fp": 0
+  },
+  "la-llorona-cantina-7fc19e": {
+   "bar": "La Llorona Cantina",
+   "teacher": 11,
+   "student": 34,
+   "tp": 10,
+   "fn": 1,
+   "fp": 24
+  },
+  "la-roma-f637db": {
+   "bar": "La Roma",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "las-bugambilias-ab9a6b": {
+   "bar": "Las Bugambilias",
+   "teacher": 3,
+   "student": 1,
+   "tp": 1,
+   "fn": 2,
+   "fp": 0
+  },
+  "laser-wolf-3944b7": {
+   "bar": "Laser Wolf",
+   "teacher": 4,
+   "student": 3,
+   "tp": 3,
+   "fn": 1,
+   "fp": 0
+  },
+  "lloyd-whiskey-bar-cd0787": {
+   "bar": "Lloyd Whiskey Bar",
+   "teacher": 13,
+   "student": 13,
+   "tp": 13,
+   "fn": 0,
+   "fp": 0
+  },
+  "los-camaradas-3190d5": {
+   "bar": "Los Camaradas",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "lucky-13-pub-45de95": {
+   "bar": "Lucky 13 Pub",
+   "teacher": 2,
+   "student": 2,
+   "tp": 1,
+   "fn": 1,
+   "fp": 1
+  },
+  "madira-bar-grill-cb0876": {
+   "bar": "Madira Bar & Grill",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "mission-taqueria-ce8dfb": {
+   "bar": "Mission Taqueria",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "moonshine-philly-41cd41": {
+   "bar": "Moonshine Philly",
+   "teacher": 5,
+   "student": 5,
+   "tp": 5,
+   "fn": 0,
+   "fp": 0
+  },
+  "national-mechanics-64e9cb": {
+   "bar": "National Mechanics",
+   "teacher": 10,
+   "student": 10,
+   "tp": 10,
+   "fn": 0,
+   "fp": 0
+  },
+  "nemi-restaurant-3fa246": {
+   "bar": "Nemi Restaurant",
+   "teacher": 1,
+   "student": 0,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0
+  },
+  "north-third-253726": {
+   "bar": "North Third",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "ocean-prime-073a7f": {
+   "bar": "Ocean Prime",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "osteria-db1bfa": {
+   "bar": "Osteria",
+   "teacher": 15,
+   "student": 15,
+   "tp": 12,
+   "fn": 3,
+   "fp": 3
+  },
+  "oyster-house-4ebfa5": {
+   "bar": "Oyster House",
+   "teacher": 1,
+   "student": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0
+  },
+  "pagano-s-market-and-bar-585caf": {
+   "bar": "Pagano's Market and Bar",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "patchwork-247504": {
+   "bar": "Patchwork",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "philadelphia-museum-of-art-b30ecb": {
+   "bar": "Philadelphia Museum of Art",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "positano-coast-by-aldo-lamberti-62e6d8": {
+   "bar": "Positano Coast by Aldo Lamberti",
+   "teacher": 0,
+   "student": 10,
+   "tp": 0,
+   "fn": 0,
+   "fp": 10
+  },
+  "pub-webb-5fea22": {
+   "bar": "Pub Webb",
+   "teacher": 4,
+   "student": 4,
+   "tp": 4,
+   "fn": 0,
+   "fp": 0
+  },
+  "revolution-house-c2da3e": {
+   "bar": "Revolution House",
+   "teacher": 4,
+   "student": 4,
+   "tp": 4,
+   "fn": 0,
+   "fp": 0
+  },
+  "rosy-s-taco-bar-618e3a": {
+   "bar": "Rosy's Taco Bar",
+   "teacher": 13,
+   "student": 25,
+   "tp": 11,
+   "fn": 2,
+   "fp": 14
+  },
+  "sampan-487160": {
+   "bar": "Sampan",
+   "teacher": 4,
+   "student": 6,
+   "tp": 3,
+   "fn": 1,
+   "fp": 3
+  },
+  "sancho-pistola-s-612160": {
+   "bar": "Sancho Pistola's",
+   "teacher": 7,
+   "student": 7,
+   "tp": 7,
+   "fn": 0,
+   "fp": 0
+  },
+  "santucci-s-original-square-pizza-21ab15": {
+   "bar": "Santucci's Original Square Pizza",
+   "teacher": 9,
+   "student": 13,
+   "tp": 6,
+   "fn": 3,
+   "fp": 7
+  },
+  "scarpetta-philadelphia-1e6119": {
+   "bar": "Scarpetta Philadelphia",
+   "teacher": 17,
+   "student": 21,
+   "tp": 15,
+   "fn": 2,
+   "fp": 6
+  },
+  "seafood-unlimited-edd788": {
+   "bar": "Seafood Unlimited",
+   "teacher": 20,
+   "student": 20,
+   "tp": 19,
+   "fn": 1,
+   "fp": 1
+  },
+  "silk-city-diner-lounge-a59416": {
+   "bar": "Silk City Diner & Lounge",
+   "teacher": 11,
+   "student": 9,
+   "tp": 7,
+   "fn": 4,
+   "fp": 2
+  },
+  "sor-ynez-ff4874": {
+   "bar": "Sor Ynez",
+   "teacher": 9,
+   "student": 7,
+   "tp": 7,
+   "fn": 2,
+   "fp": 0
+  },
+  "south-philadelphia-tap-room-9662cc": {
+   "bar": "South Philadelphia Tap Room",
+   "teacher": 1,
+   "student": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0
+  },
+  "spasso-italian-grill-579b12": {
+   "bar": "Spasso Italian Grill",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "stateside-b85b72": {
+   "bar": "Stateside",
+   "teacher": 2,
+   "student": 10,
+   "tp": 2,
+   "fn": 0,
+   "fp": 8
+  },
+  "taproom-on-19th-cff236": {
+   "bar": "Taproom On 19th",
+   "teacher": 4,
+   "student": 3,
+   "tp": 3,
+   "fn": 1,
+   "fp": 0
+  },
+  "the-good-king-tavern-2d0bd5": {
+   "bar": "The Good King Tavern",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "the-plough-the-stars-485230": {
+   "bar": "The Plough & the Stars",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "the-sidecar-bar-grille-ee0fcd": {
+   "bar": "The Sidecar Bar & Grille",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "top-tomato-bar-pizza-f104bb": {
+   "bar": "Top Tomato Bar & Pizza",
+   "teacher": 9,
+   "student": 14,
+   "tp": 9,
+   "fn": 0,
+   "fp": 5
+  },
+  "tria-cafe-rittenhouse-947505": {
+   "bar": "Tria Cafe Rittenhouse",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "tria-cafe-wash-west-945b40": {
+   "bar": "Tria Cafe Wash West",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "uptown-beer-garden-93defd": {
+   "bar": "Uptown Beer Garden",
+   "teacher": 18,
+   "student": 40,
+   "tp": 14,
+   "fn": 4,
+   "fp": 26
+  },
+  "veda-modern-indian-bistro-563d55": {
+   "bar": "Veda - Modern Indian Bistro",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "vedge-21e16d": {
+   "bar": "Vedge",
+   "teacher": 10,
+   "student": 10,
+   "tp": 10,
+   "fn": 0,
+   "fp": 0
+  },
+  "via-locusta-9a738e": {
+   "bar": "Via Locusta",
+   "teacher": 0,
+   "student": 0,
+   "tp": 0,
+   "fn": 0,
+   "fp": 0
+  },
+  "wilder-c99dc2": {
+   "bar": "Wilder",
+   "teacher": 19,
+   "student": 21,
+   "tp": 18,
+   "fn": 1,
+   "fp": 3
+  },
+  "bar-lesieur-d45f99": {
+   "bar": "Bar Lesieur",
+   "teacher": 12,
+   "student": 11,
+   "tp": 11,
+   "fn": 1,
+   "fp": 0
+  },
+  "sura-indian-bistro-8565cf": {
+   "bar": "Sura Indian Bistro",
+   "teacher": 15,
+   "student": 15,
+   "tp": 15,
+   "fn": 0,
+   "fp": 0
+  },
+  "pj-s-pub-haddon-twp-b3bb22": {
+   "bar": "PJ'S PUB HADDON TWP",
+   "teacher": 8,
+   "student": 8,
+   "tp": 7,
+   "fn": 1,
+   "fp": 1
+  },
+  "ryan-s-pub-84f821": {
+   "bar": "RYAN'S PUB",
+   "teacher": 3,
+   "student": 3,
+   "tp": 3,
+   "fn": 0,
+   "fp": 0
+  },
+  "schileen-s-irish-pub-75340d": {
+   "bar": "SCHILEEN'S IRISH PUB",
+   "teacher": 6,
+   "student": 23,
+   "tp": 6,
+   "fn": 0,
+   "fp": 17
+  },
+  "midnight-the-wicked-c43a82": {
+   "bar": "Midnight & The Wicked",
+   "teacher": 20,
+   "student": 21,
+   "tp": 20,
+   "fn": 0,
+   "fp": 1
+  },
+  "blue-monkey-tavern-c868c2": {
+   "bar": "Blue Monkey Tavern",
+   "teacher": 13,
+   "student": 12,
+   "tp": 12,
+   "fn": 1,
+   "fp": 0
+  }
+ }
+}

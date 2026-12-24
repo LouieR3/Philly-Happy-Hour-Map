@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mappy Hour</title>
+<meta name="description" content="Happy hours, Quizzo, pool tables and sports bars in Philadelphia, on one map.">
+<link rel="icon" type="image/svg+xml" href="assets/logo/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+<link href="css/app.css" rel="stylesheet">
+</head>
+<body data-theme="lastcall" data-line="hh">
+
+<div id="loader" role="status"><svg viewBox="0 0 100 120" width="96" height="115" aria-hidden="true">
+  <g class="drop"><path d="M50 4C24.6 4 6 23.4 6 47.2C6 79 50 116 50 116S94 79 94 47.2C94 23.4 75.4 4 50 4Z" fill="var(--accent)"/>
+  <circle cx="50" cy="47" r="30" fill="#FFF8EA"/>
+  <path class="hand min" d="M50 47V27" stroke="#1D1838" stroke-width="5.5" stroke-linecap="round"/>
+  <path class="hand hr" d="M50 47V33" stroke="#1D1838" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="47" r="5" fill="#1D1838"/></g>
+  </svg><div class="ripple"></div><p>Finding happy hours</p></div>
+
+<header class="top">
+  <a class="brand" href="app.html" aria-label="Mappy Hour home"><img id="mark" src="assets/logo/icon.svg" alt=""><img id="word" src="assets/logo/wordmark.svg" alt="mappy hour"></a>
+  <nav class="lines" aria-label="Maps">
+    <button class="line hh" data-line="hh">Happy hour</button><button class="line qz" data-line="qz">Quizzo</button>
+    <button class="line pl" data-line="pl">Pool</button><button class="line sp" data-line="sp">Sports</button>
+  </nav>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <input id="q" type="search" placeholder="Search bars or neighborhoods" autocomplete="off"></label>
+  <button id="account" aria-haspopup="dialog">Sign in</button>
+</header>
+
+<aside id="sheet" aria-label="Bars">
+  <button id="grip" aria-label="Expand or collapse the list"><span></span></button>
+  <div class="head">
+    <h1><span id="count">0</span> <span id="countLabel">happy hours on</span></h1>
+    <p id="when"></p>
+  </div>
+  <div id="ribbonSlot"></div>
+  <div class="chips" id="days" role="group" aria-label="Day"></div>
+  <div class="chips" id="filters" role="group" aria-label="Filters"></div>
+  <div class="rail" id="teams" role="group" aria-label="Pick a team" hidden></div>
+  <ul id="list"></ul>
+</aside>
+
+<main id="map" aria-label="Map"></main>
+
+<section id="ribbon" aria-label="Time of day">
+  <output id="clock">5 PM</output>
+  <div class="track"><svg id="hist" preserveAspectRatio="none" viewBox="0 0 300 40" aria-hidden="true"></svg>
+    <input id="time" type="range" min="660" max="1560" step="15" value="1020" aria-label="Time of day"></div>
+  <button id="now">Now</button>
+</section>
+
+<nav class="tabbar" aria-label="Maps">
+  <button class="line hh" data-line="hh">Happy hour</button><button class="line qz" data-line="qz">Quizzo</button>
+  <button class="line pl" data-line="pl">Pool</button><button class="line sp" data-line="sp">Sports</button>
+</nav>
+
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-head"><h2 id="panel-title">You</h2><button class="x" data-close aria-label="Close">Close</button></div>
+  <nav class="tabs" id="panel-tabs">
+    <button data-tab="you" class="on">You</button><button data-tab="friends">Friends</button><button data-tab="board">Leaderboard</button>
+  </nav>
+  <div id="panel-body"></div>
+</dialog>
+
+<dialog id="authModal" aria-labelledby="auth-modal-title">
+  <div class="panel-head"><h2 id="auth-modal-title">Sign in</h2><button class="x" data-close aria-label="Close">Close</button></div>
+  <p class="soft" id="auth-why">Sign in to keep lists, write reviews and add friends.</p>
+  <button type="button" id="auth-google-modal-btn" class="btn wide">Continue with Google</button>
+  <p class="soft or">or use email</p>
+  <form id="auth-email-form">
+    <input type="email" id="auth-email" placeholder="Email" autocomplete="email" required>
+    <input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" required>
+    <div id="auth-error" role="alert"></div><div id="auth-info" role="status"></div>
+    <button type="submit" id="auth-submit-btn" class="btn primary wide">Sign in</button>
+  </form>
+  <p id="auth-forgot" class="soft"><a href="#" role="button">Forgot password?</a></p>
+  <p id="auth-toggle-mode" class="soft">New here? <a href="#" role="button">Create an account</a></p>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/mh-escape.js"></script>
+<script src="js/basemap-tiles.js"></script>
+<script src="js/app/data.js"></script>
+<script src="js/app/social.js"></script>
+<script src="js/app/app.js"></script>
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>

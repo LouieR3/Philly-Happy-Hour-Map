@@ -7,7 +7,7 @@ It is free, private, and costs **no Anthropic tokens** — nothing leaves the bo
 Pick the provider with the env var LLM_PROVIDER:
 
     ollama     (default)  Local Ollama daemon. Install once: https://ollama.com
-                          then `ollama pull llama3.1` (or qwen2.5, llama3.2:3b…).
+                          then `ollama pull llama3.1:8b` (or qwen2.5, llama3.2:3b…).
     openai                Any OpenAI-compatible endpoint — LM Studio, a free
                           Groq tier, etc. Still no Anthropic cost.
     anthropic             Claude API. Costs tokens. Kept only as an opt-in.
@@ -16,7 +16,7 @@ Relevant env vars:
     LLM_PROVIDER      ollama | openai | anthropic            (default: ollama)
   Ollama:
     OLLAMA_HOST       default http://localhost:11434
-    OLLAMA_MODEL      default llama3.1
+    OLLAMA_MODEL      default llama3.1:8b  (DEFAULT_OLLAMA_MODEL below)
   OpenAI-compatible:
     OPENAI_BASE_URL   e.g. http://localhost:1234/v1  |  https://api.groq.com/openai/v1
     OPENAI_API_KEY    key for that endpoint ("not-needed" works for most local ones)
@@ -34,11 +34,16 @@ import os
 
 PROVIDER = os.environ.get('LLM_PROVIDER', 'ollama').lower()
 
+# The full tag, not the bare family name. Ollama's chat call matches the name exactly: the bare
+# "llama3.1" returned 404 on a machine that only had "llama3.1:8b" pulled (2026-12-23), even though
+# preflight() accepted it. Change this one line to move the whole pipeline to another model.
+DEFAULT_OLLAMA_MODEL = 'llama3.1:8b'
+
 
 def model_name():
     """Just the model id for the configured provider, for stamping extracted rows."""
     if PROVIDER == 'ollama':
-        return os.environ.get('OLLAMA_MODEL', 'llama3.1')
+        return os.environ.get('OLLAMA_MODEL', DEFAULT_OLLAMA_MODEL)
     if PROVIDER == 'anthropic':
         return os.environ.get('ANTHROPIC_MODEL', 'claude-opus-4-8')
     return os.environ.get('OPENAI_MODEL', 'local-model')
@@ -47,7 +52,7 @@ def model_name():
 def provider_info():
     """Human-readable 'who am I using' string for startup logging."""
     if PROVIDER == 'ollama':
-        return (f"ollama / {os.environ.get('OLLAMA_MODEL', 'llama3.1')} "
+        return (f"ollama / {os.environ.get('OLLAMA_MODEL', DEFAULT_OLLAMA_MODEL)} "
                 f"@ {os.environ.get('OLLAMA_HOST', 'http://localhost:11434')}  (local, no token cost)")
     if PROVIDER == 'anthropic':
         return f"anthropic / {os.environ.get('ANTHROPIC_MODEL', 'claude-opus-4-8')}  (COSTS TOKENS)"
@@ -71,7 +76,7 @@ def preflight():
     if PROVIDER == 'ollama':
         import requests
         host = os.environ.get('OLLAMA_HOST', 'http://localhost:11434').rstrip('/')
-        model = os.environ.get('OLLAMA_MODEL', 'llama3.1')
+        model = os.environ.get('OLLAMA_MODEL', DEFAULT_OLLAMA_MODEL)
         try:
             tags = requests.get(f'{host}/api/tags', timeout=5).json().get('models', [])
         except Exception as e:
@@ -95,8 +100,9 @@ def preflight():
 def _ollama(system, user, schema, max_tokens):
     import requests
     host = os.environ.get('OLLAMA_HOST', 'http://localhost:11434').rstrip('/')
-    model = os.environ.get('OLLAMA_MODEL', 'llama3.1')
-    r = requests.post(f'{host}/api/chat', timeout=600, json={
+    model = os.environ.get('OLLAMA_MODEL', DEFAULT_OLLAMA_MODEL)
+    # 600s default; two Rittenhouse bars timed out on this 4 GB GPU (2026-12-23). Raise with OLLAMA_TIMEOUT.
+    r = requests.post(f'{host}/api/chat', timeout=int(os.environ.get('OLLAMA_TIMEOUT', '600')), json={
         'model': model,
         'messages': [{'role': 'system', 'content': system},
                      {'role': 'user', 'content': user}],

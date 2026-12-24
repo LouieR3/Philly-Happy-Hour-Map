@@ -4,8 +4,32 @@
     {
       "name": "static-public",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8080", "--directory", "public"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8080",
+        "--directory",
+        "public"
+      ],
       "port": 8080
+    },
+    {
+      "name": "design-demo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8081",
+        "--directory",
+        "design"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "app-local",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["dev/app-local.js"],
+      "port": 3000
     }
   ]
 }

@@ -48,7 +48,9 @@ _DAY = re.compile(r"\b" + _D + r"\b|\bweekdays?\b|\bweekends?\b|\bdaily\b|\bever
 _MONEY = re.compile(
     r"\$\s?\d|\b\d+(?:\.\d+)?\s*(?:%|percent)\s*off\b|\boff\b|half[\s\-]*(?:price|off)|\bbogo\b|"
     r"buy\s+(?:one|1)\b|\b2\s*(?:for|4)\s*1\b", re.I)
-_PRICEISH = re.compile(r"\$\s?\d|(?<![\w/.])\d{1,3}(?:\.\d{1,2})?(?:\s*(?:ea\.?|each))?\s*$", re.I)
+# A dot leader ("BEERS ...5", "CHEESE FRIES...5") ends in a price too: allow a number right after 2+ dots.
+# 2026-12-23: Urban Village's whole priced list was invisible to the section finder because of it.
+_PRICEISH = re.compile(r"\$\s?\d|(?:(?<![\w/.])|(?<=\.\.))\d{1,3}(?:\.\d{1,2})?(?:\s*(?:ea\.?|each))?\s*$", re.I)
 
 # Letter-spaced PDF text ("M O N W E D 5 T O 6 P M"): match on the squeezed line instead.
 _TIME_SQ = re.compile(r"\d{1,2}(?::?\d{2})?(?:am|pm)")
@@ -432,6 +434,16 @@ def _self_test():
     r = isolate(big)
     assert r["scope"] == "anchored" and r["capped"] and len(r["text"]) <= MAX_TOTAL_CHARS, (r["scope"], r["capped"], len(r["text"]))
     print("PASS runaway section is capped and flagged")
+
+    # dot-leader prices (Urban Village, 2026-12-23): no "$", number after "..."
+    dots = ("TRIVIA NIGHT: EVERY THURSDAY STARTING AT 8PM\nHAPPY HOUR\nMONDAY-FRIDAY 3PM-6PM\nDRINKS\n"
+            "\"MONEY\" LIGHT PILSNER ...4\nBEERS ...5\nAPEROL SPRITZ ...6\nCHEESE FRIES...5\nFOOD\nBEER\nGROUP DINING\n"
+            "KITCHEN HOURS\nSUNDAY - THURSDAY\n12pm - 10pm")
+    r = isolate(dots)
+    assert r["scope"] == "anchored" and "BEERS ...5" in r["text"] and "CHEESE FRIES...5" in r["text"], r
+    assert isolate("HAPPY HOUR\nMONDAY-FRIDAY 3PM-6PM\nOur chef trained for 1.5 years\nWe opened in 2.5")["scope"] == "none", \
+        "a single dot before a digit (a decimal) is not a dot leader"
+    print("PASS dot-leader prices confirm a section; decimals do not")
     print("\nOK (hh_section self-test: offline, no network/DB).")
 
 

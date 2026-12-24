@@ -1,0 +1,246 @@
+﻿bar,kind,teacher,student
+Bar Bombon,missed_deal,Taco Plates | food | 4.0,
+Bar Bombon,extra_in_mixed_section,,MAKE | cocktail | 15.0
+Barbuzzo,missed_deal,House Red | wine | 7.0,
+Barra Rossa,extra_on_bar_teacher_says_no_deals,,10% off | spirit | 10.0
+Booker's Restaurant and Bar,category,Whiskey Ginger | cocktail,Whiskey Ginger | spirit
+Booker's Restaurant and Bar,category,Angry Orchard | cider,Angry Orchard | beer
+Booker's Restaurant and Bar,category,Bookers City Wide Special | beer,Bookers City Wide Special | food
+Brü Craft & Wurst,missed_deal,Red Wine | wine | 6.0,
+Brü Craft & Wurst,missed_deal,White Wine | wine | 6.0,
+Brü Craft & Wurst,extra_deal,,$5 SNACKS | food | 5.0
+Brü Craft & Wurst,extra_price_from_heading,,"hot honey, herbs | food | 5.0"
+Brü Craft & Wurst,extra_price_from_heading,,"pecorino, spicy tomato jam | food | 5.0"
+Brü Craft & Wurst,extra_price_from_heading,,"bacon & sausage gravy, muenster | food | 5.0"
+Brü Craft & Wurst,extra_price_from_heading,,special sauce | food | 5.0
+Brü Craft & Wurst,extra_deal,,$8 BITES | food | 8.0
+Brü Craft & Wurst,extra_price_from_heading,,bratwurst w/ | food | 8.0
+Brü Craft & Wurst,extra_price_from_heading,,bavarian mustard & beer kraut | food | 8.0
+Brü Craft & Wurst,extra_price_from_heading,,spicy fennel w/ sweet mustard | food | 8.0
+Brü Craft & Wurst,extra_price_from_heading,,"arugula, & caramelized onion | food | 8.0"
+Brü Craft & Wurst,extra_price_from_heading,,"bacon, crispy onion | food | 8.0"
+Brü Craft & Wurst,extra_price_from_heading,,"hummus, mozzarella, celery, carrots | food | 8.0"
+Brü Craft & Wurst,extra_price_from_heading,,"roasted red peppers, grilled pita | food | 8.0"
+Brü Craft & Wurst,extra_deal,,"tempura battered cauliﬂower, celery, carrots | food | 8.0"
+Brü Craft & Wurst,extra_price_from_heading,,ranch | food | 8.0
+Brü Craft & Wurst,extra_deal,,$7 Cocktails | cocktail | 7.0
+Brü Craft & Wurst,extra_price_from_heading,,"rye, sugar, angostura | cocktail | 7.0"
+Brü Craft & Wurst,extra_deal,,$6 Wine | wine | 6.0
+Brü Craft & Wurst,extra_price_from_heading,,"vodka, ginger beer, lime | cocktail | 6.0"
+Brü Craft & Wurst,extra_price_from_heading,,"vanilla vodka, cold brew, coﬀee liqueur | cocktail | 6.0"
+Brü Craft & Wurst,extra_price_from_heading,,"blanco tequila, triple sec, lime | cocktail | 6.0"
+Cafe Ynez,extra_on_bar_teacher_says_no_deals,,Tacos | food | 25.0
+Charlie Was a Sinner,missed_deal,Red Wine | wine | 10.0,
+Charlie Was a Sinner,extra_price_from_heading,,green goddess hummus | food | 10.0
+Charlie Was a Sinner,extra_price_from_heading,,"our ricotta, sunflower seed pesto | food | 10.0"
+Charlie Was a Sinner,extra_price_from_heading,,summer herb and caper chimichurri | food | 10.0
+City Winery,category,Tap Wine | wine,Burger + Glass of Tap Wine Pairing | food
+Con Murphy's Irish Pub,missed_deal,Harp Draft | beer | 5.0,
+Con Murphy's Irish Pub,extra_deal,,Select Appetizers | food | 8.0
+Copabanana,missed_deal,Titos Lemonades | cocktail | 12.0,
+Darling Jack's Tavern,missed_deal,House Red | wine | 7.0,
+Darling Jack's Tavern,missed_deal,Rotating Selection | beer | 5.0,
+Darling Jack's Tavern,extra_deal,,Cocktails | cocktail | 8.0
+Darling Jack's Tavern,extra_deal,,Wine | wine | 7.0
+Darling Jack's Tavern,extra_deal,,Beer | beer | 5.0
+Darling Jack's Tavern,extra_price_from_heading,,PIZZA ADD ONS | food | 4.0
+Devon Seafood Grill,extra_price_from_heading,,BOTTLED CRAFT BEER & SELTZERS | beer | 15.0
+Devon Seafood Grill,extra_price_from_heading,,CHARDONNAY & CABERNET SAUVIGNON | wine | 15.0
+El Camino Real,extra_in_mixed_section,,$3 Beers | beer | 3.0
+El Camino Real,extra_in_mixed_section,,$5 Appetizers | food | 5.0
+Fogo de Chão Brazilian Steakhouse,missed_all_model_returned_nothing,South American Wine Bottles | wine | 50.0,
+Giuseppe and Sons,extra_deal,,WINE | wine | 6.0
+Giuseppe and Sons,extra_deal,,COCKTAILS | cocktail | 7.0
+Giuseppe and Sons,extra_price_from_heading,,"vodka, pomegranate, soda | cocktail | 7.0"
+Giuseppe and Sons,extra_price_from_heading,,"vodka, limoncello, basil | cocktail | 7.0"
+Giuseppe and Sons,extra_price_from_heading,,"rum, pineapple, apricot | cocktail | 7.0"
+Giuseppe and Sons,extra_deal,,BEER | beer | 6.0
+Giuseppe and Sons,extra_deal,,ROTATING | beer | 6.0
+Giuseppe and Sons,extra_deal,,"tomato, parmigiano, garlic | food | 8.0"
+Giuseppe and Sons,extra_deal,,"pea, fava, sourdough | food | 7.0"
+Giuseppe and Sons,extra_deal,,"romaine, parmigiano, crouton | food | 7.0"
+Harp & Crown,category,Mocktails | other,$6 mocktails | cocktail
+Harp & Crown,extra_in_mixed_section,,$6 appetizers | food | 6.0
+Harp & Crown,extra_in_mixed_section,,15% off dinner | food | 15.0
+Interstate Drafthouse,missed_deal,Wings | food | 5.0,
+Interstate Drafthouse,extra_in_mixed_section,,all wing orders | food | 5.0
+Juno,extra_in_mixed_section,,$20.26 Per Ticket + Tax & Grat | cocktail | 20.26
+La Llorona Cantina,category,Victoria | beer,Victoria | cocktail
+La Llorona Cantina,missed_deal,La Llorona | cocktail | 7.0,
+La Llorona Cantina,extra_in_mixed_section,,margarita | cocktail | 7.0
+La Llorona Cantina,extra_in_mixed_section,,rocks | cocktail | 7.0
+La Llorona Cantina,extra_in_mixed_section,,salt | cocktail | 7.0
+La Llorona Cantina,extra_in_mixed_section,,hibiscus | wine | 7.0
+La Llorona Cantina,extra_in_mixed_section,,fresh fruit | wine | 7.0
+La Llorona Cantina,extra_in_mixed_section,,Tacos | food | 3.5
+La Llorona Cantina,extra_in_mixed_section,,Al Pastor | food | 3.5
+La Llorona Cantina,extra_in_mixed_section,,Carnitas | food | 3.5
+La Llorona Cantina,extra_in_mixed_section,,Cochinita | food | 3.5
+La Llorona Cantina,extra_in_mixed_section,,Chicken Tinga | food | 3.5
+La Llorona Cantina,extra_in_mixed_section,,Shrimp | food | 3.5
+La Llorona Cantina,extra_in_mixed_section,,Vegetarian/Vegan: Chef's Choice | food | 3.5
+La Llorona Cantina,extra_in_mixed_section,,Birria (2) with mini consommé | food | 10.0
+La Llorona Cantina,extra_in_mixed_section,,chicken tinga | food | 6.0
+La Llorona Cantina,extra_in_mixed_section,,frito beans | food | 6.0
+La Llorona Cantina,extra_in_mixed_section,,lettuce | food | 6.0
+La Llorona Cantina,extra_in_mixed_section,,habanero crema | food | 6.0
+La Llorona Cantina,extra_in_mixed_section,,smoked chipotle sauce | food | 7.0
+La Llorona Cantina,extra_in_mixed_section,,corn | food | 8.0
+La Llorona Cantina,extra_in_mixed_section,,queso fresco | food | 8.0
+La Llorona Cantina,extra_in_mixed_section,,mayo | food | 8.0
+La Llorona Cantina,extra_in_mixed_section,,fresh lime juice | food | 8.0
+La Llorona Cantina,extra_in_mixed_section,,epazote | food | 8.0
+La Llorona Cantina,extra_in_mixed_section,,chile pepper | food | 8.0
+Las Bugambilias,missed_deal,Espolon Shots | spirit | 50.0,
+Las Bugambilias,missed_deal,Casamigos Shots | spirit | 50.0,
+Laser Wolf,missed_deal,A la Carte Food | food | 50.0,
+Lucky 13 Pub,missed_deal,Tacos | food | 3.0,
+Lucky 13 Pub,extra_deal,,$3 Taco | food | 3.0
+Nemi Restaurant,missed_all_model_returned_nothing,Half Off Drafts | beer | 50.0,
+Osteria,missed_deal,Draft Beer | beer | 7.0,
+Osteria,missed_deal,Glass of Wine | wine | 7.0,
+Osteria,missed_deal,Daily Cocktail | cocktail | 8.0,
+Osteria,extra_deal,,$10 | food | 10.0
+Osteria,extra_deal,,$12 | food | 12.0
+Osteria,extra_deal,,$11 | food | 11.0
+Positano Coast by Aldo Lamberti,extra_on_bar_teacher_says_no_deals,,ANTIPASTO ALL'ITALIANA | food | 30.0
+Positano Coast by Aldo Lamberti,extra_on_bar_teacher_says_no_deals,,FRITTO MISTO | food | 24.0
+Positano Coast by Aldo Lamberti,extra_on_bar_teacher_says_no_deals,,BURRATA | food | 20.0
+Positano Coast by Aldo Lamberti,extra_on_bar_teacher_says_no_deals,,FOUR CHEESE ARANCINI | food | 13.0
+Positano Coast by Aldo Lamberti,extra_on_bar_teacher_says_no_deals,,MOZZARELLA FRITTA | food | 14.0
+Positano Coast by Aldo Lamberti,extra_on_bar_teacher_says_no_deals,,GRILLED OCTOPUS | food | 19.0
+Positano Coast by Aldo Lamberti,extra_on_bar_teacher_says_no_deals,,SPICY FRIED CALAMARI | food | 19.0
+Positano Coast by Aldo Lamberti,extra_on_bar_teacher_says_no_deals,,PERUVIAN SCALLOPS | food | 20.0
+Positano Coast by Aldo Lamberti,extra_on_bar_teacher_says_no_deals,,CLAMS & MUSSELS | food | 19.0
+Positano Coast by Aldo Lamberti,extra_on_bar_teacher_says_no_deals,,STRACCIATELLA | food | 12.0
+Rosy's Taco Bar,missed_deal,Chips and Salsa | food | 5.0,
+Rosy's Taco Bar,missed_deal,Nachos | food | 5.0,
+Rosy's Taco Bar,extra_price_from_heading,,Tortilla Chips | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Salsa Roja | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Melted Chihuahua & Monterey | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Salsa Verde | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Pico de Gallo | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Black Beans | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Jalapeño | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Crema | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Guacamole | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Half Order | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,"Chicken Tinga, Shaved Radish | food | 5.0"
+Rosy's Taco Bar,extra_price_from_heading,,Queso Fresco | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Mixed Cheeses | food | 5.0
+Rosy's Taco Bar,extra_price_from_heading,,Flour Tortilla | food | 5.0
+Sampan,missed_deal,Mocktails | other | 6.0,
+Sampan,extra_in_mixed_section,,Hornitos Tequila | cocktail | 8.0
+Sampan,extra_in_mixed_section,,Kim Crawford | wine | 7.0
+Sampan,extra_in_mixed_section,,appetizers | food | 10.0
+Santucci's Original Square Pizza,missed_deal,Draft Beer | beer | 2.0,
+Santucci's Original Square Pizza,missed_deal,Mocktails | other | 2.0,
+Santucci's Original Square Pizza,missed_deal,House Red | wine | 6.0,
+Santucci's Original Square Pizza,extra_in_mixed_section,,$2 off all beer | beer | 2.0
+Santucci's Original Square Pizza,extra_in_mixed_section,,$2 off all wine | wine | 2.0
+Santucci's Original Square Pizza,extra_in_mixed_section,,$2 off all signature cocktails | cocktail | 2.0
+Santucci's Original Square Pizza,extra_in_mixed_section,,$3 off personal pies | food | 3.0
+Santucci's Original Square Pizza,extra_in_mixed_section,,$3 off all starters | food | 3.0
+Santucci's Original Square Pizza,extra_in_mixed_section,,$3 off all sides | food | 3.0
+Santucci's Original Square Pizza,extra_in_mixed_section,,$3 Green Tea Shots | cocktail | 3.0
+Scarpetta Philadelphia,missed_deal,Margherita Italiana | cocktail | 12.0,
+Scarpetta Philadelphia,missed_deal,San Remo | cocktail | 12.0,
+Scarpetta Philadelphia,extra_in_mixed_section,,CHEESE PLATE | food | 13.0
+Scarpetta Philadelphia,extra_in_mixed_section,,EGGPLANT POLPETTE | food | 14.0
+Scarpetta Philadelphia,extra_in_mixed_section,,ARUGULA SALAD | food | 12.0
+Scarpetta Philadelphia,extra_in_mixed_section,,"chicken, shrimp, hanger steak | food | 15.0"
+Scarpetta Philadelphia,extra_in_mixed_section,,FRENCH FRIES | food | 5.0
+Scarpetta Philadelphia,extra_in_mixed_section,,HANGER STEAK & FRIES | food | 25.0
+Seafood Unlimited,missed_deal,Buck-A-Shuck Oysters | food | 1.0,
+Seafood Unlimited,extra_deal,,$1 Oysters on the half shell with cocktail or mignonette sauce | food | 1.0
+Silk City Diner & Lounge,missed_deal,Pinot Noir | wine | 6.0,
+Silk City Diner & Lounge,missed_deal,Pinot Grigio | wine | 6.0,
+Silk City Diner & Lounge,missed_deal,Love City Pilsner | beer | 5.0,
+Silk City Diner & Lounge,missed_deal,Founder's Lager | beer | 5.0,
+Silk City Diner & Lounge,extra_deal,,WINES | wine | 6.0
+Silk City Diner & Lounge,extra_deal,,SELECT DRAFT BEER | beer | 5.0
+Sor Ynez,category,Citywide Especial | beer,City Wide Special | cocktail
+Sor Ynez,missed_deal,House Vino White | wine | 8.0,
+Sor Ynez,missed_deal,House Vino Rose | wine | 8.0,
+Stateside,extra_price_from_heading,,East Coast Oysters | food | 15.0
+Stateside,extra_price_from_heading,,Mignonette | food | 15.0
+Stateside,extra_price_from_heading,,Cocktail Sauce | food | 15.0
+Stateside,extra_price_from_heading,,Tobasco | food | 15.0
+Stateside,extra_price_from_heading,,East Coast Oysters | food | 23.0
+Stateside,extra_price_from_heading,,Mignonette | food | 23.0
+Stateside,extra_price_from_heading,,Cocktail Sauce | food | 23.0
+Stateside,extra_price_from_heading,,Tabasco | food | 23.0
+Taproom On 19th,category,Wine | wine,$2 off cocktail menu cocktails and/or wine | cocktail
+Taproom On 19th,missed_deal,Cocktail Menu Cocktails | cocktail | 2.0,
+Top Tomato Bar & Pizza,category,Surfsides | seltzer,Surfsides | food
+Top Tomato Bar & Pizza,category,Citywides | beer,Citywides | spirit
+Top Tomato Bar & Pizza,extra_in_mixed_section,,Mimosas | cocktail | 4.0
+Top Tomato Bar & Pizza,extra_in_mixed_section,,Bloodys | cocktail | 5.0
+Top Tomato Bar & Pizza,extra_in_mixed_section,,Mimosa Carafes | cocktail | 25.0
+Top Tomato Bar & Pizza,extra_in_mixed_section,,Bud Light Drafts | beer | 5.0
+Top Tomato Bar & Pizza,extra_in_mixed_section,,Narragansett Lagers | beer | 3.5
+Uptown Beer Garden,missed_deal,Currywurst | food | 5.0,
+Uptown Beer Garden,missed_deal,Red Wine | wine | 6.0,
+Uptown Beer Garden,missed_deal,White Wine | wine | 6.0,
+Uptown Beer Garden,missed_deal,Rose | wine | 6.0,
+Uptown Beer Garden,extra_price_from_heading,,hot honey | food | 5.0
+Uptown Beer Garden,extra_price_from_heading,,herbs | food | 5.0
+Uptown Beer Garden,extra_price_from_heading,,pecorino | food | 5.0
+Uptown Beer Garden,extra_price_from_heading,,spicy tomato jam | food | 5.0
+Uptown Beer Garden,extra_price_from_heading,,bacon & sausage gravy | food | 5.0
+Uptown Beer Garden,extra_price_from_heading,,muenster | food | 5.0
+Uptown Beer Garden,extra_price_from_heading,,pale ale battered sweet pickles | food | 5.0
+Uptown Beer Garden,extra_price_from_heading,,special sauce | food | 5.0
+Uptown Beer Garden,extra_price_from_heading,,bratwurst w/ | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,bavarian mustard & beer kraut | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,spicy fennel w/ sweet mustard | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,"arugula, & caramelized onion | food | 8.0"
+Uptown Beer Garden,extra_price_from_heading,,"bacon, crispy onion | food | 8.0"
+Uptown Beer Garden,extra_price_from_heading,,dill sour cream | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,hummus | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,mozzarella | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,celery | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,carrots | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,roasted red peppers | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,grilled pita | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,tempura battered cauliﬂower | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,ranch | food | 8.0
+Uptown Beer Garden,extra_price_from_heading,,"rye, sugar, angostura | cocktail | 7.0"
+Uptown Beer Garden,extra_price_from_heading,,"vodka, ginger beer, lime | cocktail | 6.0"
+Uptown Beer Garden,extra_price_from_heading,,"vanilla vodka, cold brew, coﬀee liqueur | cocktail | 6.0"
+Uptown Beer Garden,extra_price_from_heading,,"blanco tequila, triple sec, lime | cocktail | 6.0"
+Vedge,category,Creme Soda | other,CREME SODA | seltzer
+Wilder,category,Inspired Brews Pineapple Prickly Pear Kombucha | other,Prickly Pear Kombucha | spirit
+Wilder,missed_deal,Bitter Symphony N/A | other | 6.0,
+Wilder,extra_deal,,Pathfinder | spirit | 5.0
+Wilder,extra_deal,,Brooklyn West Coast IPA | beer | 5.0
+Wilder,extra_deal,,Seasonal Crudité | food | 6.0
+Bar Lesieur,missed_deal,Mac & Cheese | food | 9.0,
+Sura Indian Bistro,category,Chai Rye | cocktail,CHAI RYE | spirit
+PJ'S PUB HADDON TWP,missed_deal,Tito's Mixed Drinks | cocktail | 6.0,
+PJ'S PUB HADDON TWP,extra_deal,,$6 House Red | wine | 6.0
+SCHILEEN'S IRISH PUB,category,U Call It Tito's | spirit,$5 U Call It Tito’s | cocktail
+SCHILEEN'S IRISH PUB,category,U Call It Bombs | spirit,$6 U Call It Bombs | cocktail
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$7 Pineapple NÜTRLs | beer | 7.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$8 Orange Crushes & Mimosas | cocktail | 8.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,1/2 Price Wings | food | 50.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$50 Gift Card to the Winner | other | 50.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,1/2 Price Wing Night | food | 50.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$3.50 Domestic Long Necks | beer | 3.5
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$2 Tacos | food | 2.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$2 Miller Lite Drafts | beer | 2.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$3 Pizzas | food | 3.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$3 Michelob Ultra Drafts | beer | 3.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$8 Staff Funtinis | cocktail | 8.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,Build Your Own Fries: $6.99 | food | 6.99
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$3.00 Domestic Long Necks | beer | 3.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$5.00 Wines | wine | 5.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$9.99 Wings Your Way | food | 9.99
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,1/2 Price Roast Pork | food | 50.0
+SCHILEEN'S IRISH PUB,extra_in_mixed_section,,$7.50 Surfside Teas | seltzer | 7.5
+Midnight & The Wicked,category,Heineken 0.0 | other,HEINEKEN 0.0 | beer
+Midnight & The Wicked,extra_price_from_heading,,BEER | beer | 6.0
+Blue Monkey Tavern,category,High Noon Cans | seltzer,$6 High Noon Cans | beer
+Blue Monkey Tavern,category,Cider Drafts | cider,$5 Cider Drafts | beer
+Blue Monkey Tavern,category,Surfside | seltzer,$6 Stateside & Surfside Cans | beer
+Blue Monkey Tavern,missed_deal,Stateside | seltzer | 6.0,

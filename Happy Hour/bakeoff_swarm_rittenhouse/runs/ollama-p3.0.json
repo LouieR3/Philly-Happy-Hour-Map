@@ -1,0 +1,2484 @@
+{
+ "1518-bar-and-grill-dfc628": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://1518barandgrill.com/happy-hour/"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "$1 off all draft and bottled beer",
+     "deal_type": "dollars_off",
+     "price": 0,
+     "amount": 1.0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "$5 Merlot",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Merlot"
+    },
+    {
+     "name": "$5 Chardonnay",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Chardonnay"
+    },
+    {
+     "name": "$5 Well Drinks",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "spirit",
+     "normalized_item": "Well Drink"
+    },
+    {
+     "name": "Hummus",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Hummus"
+    },
+    {
+     "name": "Wings",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Wings"
+    },
+    {
+     "name": "Shrimp Tempura",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Shrimp Tempura"
+    },
+    {
+     "name": "Calamari Fritto",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Calamari Fritto"
+    },
+    {
+     "name": "Mussels",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Mussels"
+    },
+    {
+     "name": "Chicken Tenders",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Chicken Tenders"
+    },
+    {
+     "name": "Crab Cake",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crab Cake"
+    },
+    {
+     "name": "Spring Roll",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Spring Roll"
+    },
+    {
+     "name": "Shrimp Cocktail",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Shrimp Cocktail"
+    },
+    {
+     "name": "Mozzarella Sticke",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Mozzarella Sticke"
+    },
+    {
+     "name": "Perogies",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Perogies"
+    },
+    {
+     "name": "Crab Stuffed Mushrooms",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crab Stuffed Mushrooms"
+    },
+    {
+     "name": "Meatballs",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Meatballs"
+    },
+    {
+     "name": "Mac & Cheese",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Mac & Cheese"
+    },
+    {
+     "name": "Fried Pickles",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Fried Pickles"
+    },
+    {
+     "name": "Tater Tots",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Tater Tots"
+    }
+   ]
+  }
+ },
+ "attico-rooftop-57e59f": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.atticorooftop.com/menu/happy-hour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Lychee Cosmo",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Cosmopolitan"
+    },
+    {
+     "name": "Fish House Punch",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Punch"
+    },
+    {
+     "name": "UFO White",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "Oxbow Farmhouse",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "Pinot Grigio",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Pinot Grigio"
+    },
+    {
+     "name": "Pinot Noir",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Pinot Noir"
+    },
+    {
+     "name": "Brut",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "Brut Rosé",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Rose"
+    },
+    {
+     "name": "Shrimp Cocktail",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Shrimp Cocktail"
+    },
+    {
+     "name": "Lamb Sausage Skewers",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Lamb Sausage Skewers"
+    },
+    {
+     "name": "Mixed Green Salad",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Mixed Green Salad"
+    },
+    {
+     "name": "Bacon Poutine",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bacon Poutine"
+    },
+    {
+     "name": "Crispy Cauliflower",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crispy Cauliflower"
+    },
+    {
+     "name": "Chips and Dips",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Chips and Dips"
+    }
+   ]
+  }
+ },
+ "bar-bombon-21a6f1": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://barbombon.com/wp-content/uploads/2026/04/4.14.26-menu_single_06.pdf"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "MAKE",
+     "deal_type": "fixed_price",
+     "price": 15.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "LOADED NACHOS",
+     "deal_type": "fixed_price",
+     "price": 14.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Loaded Nachos"
+    },
+    {
+     "name": "5 LAYER TACO DIP",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "5 Layer Taco Dip"
+    },
+    {
+     "name": "QUESADILLA",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Quesadilla"
+    },
+    {
+     "name": "SWEET HEAT ‘BEEF’ TACO",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Sweet Heat ‘Beef’ Taco"
+    },
+    {
+     "name": "BUFFALO CAULIFLOWER BOWL",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Buffalo Cauliflower Bowl"
+    },
+    {
+     "name": "PHILLY STEAK EMPANADA",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Philly Steak Empanada"
+    },
+    {
+     "name": "JAMAICAN JERK SEITAN WINGS",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Jamaican Jerk Seitan Wings"
+    },
+    {
+     "name": "COCKTAIL DEL DIA",
+     "deal_type": "fixed_price",
+     "price": 11.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "SELECT BEER",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    }
+   ]
+  }
+ },
+ "bellini-7bab78": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://belliniphiladelphia.com/happy-hour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Insalata di Cesare",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Insalata di Cesare"
+    },
+    {
+     "name": "Bruschetta",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bruschetta"
+    },
+    {
+     "name": "Filomena’s Meatballs",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Filomena’s Meatballs"
+    },
+    {
+     "name": "Gnocchi Ricotta",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Gnocchi Ricotta"
+    },
+    {
+     "name": "Mussels",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Mussels"
+    },
+    {
+     "name": "Fried Calamari",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Fried Calamari"
+    },
+    {
+     "name": "Miller Lite",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Pinot Grigio",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Pinot Grigio"
+    },
+    {
+     "name": "Pinot Noir",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Pinot Noir"
+    },
+    {
+     "name": "Bellini",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Bellini"
+    },
+    {
+     "name": "Aperol Spritz",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Spritz"
+    },
+    {
+     "name": "Gin Fizz",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "Forza Azzurri…",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    }
+   ]
+  }
+ },
+ "devil-s-alley-04d450": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://devilsalleybarandgrill.com/happy-hour-specials"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Select Beers",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "Wines",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "Bites",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bites"
+    }
+   ]
+  }
+ },
+ "devon-seafood-grill-523117": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.devonseafood.com/menu/happy-hour/"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "CRISPY RICE SUSHI",
+     "deal_type": "fixed_price",
+     "price": 15.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crispy Rice Sushi"
+    },
+    {
+     "name": "CRAZY SHRIMP ROLL",
+     "deal_type": "fixed_price",
+     "price": 15.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crazy Shrimp Roll"
+    },
+    {
+     "name": "MAGIC DRAGON ROLL",
+     "deal_type": "fixed_price",
+     "price": 15.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Magic Dragon Roll"
+    },
+    {
+     "name": "CRISPY CHILI CAULIFLOWER",
+     "deal_type": "fixed_price",
+     "price": 15.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crispy Chili Cauliflower"
+    },
+    {
+     "name": "TUNA POKE TACOS",
+     "deal_type": "fixed_price",
+     "price": 3.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Tuna Poke Tacos"
+    },
+    {
+     "name": "CRAB & LOBSTER ROLLS",
+     "deal_type": "fixed_price",
+     "price": 2.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crab & Lobster Rolls"
+    },
+    {
+     "name": "CALAMARI",
+     "deal_type": "fixed_price",
+     "price": 15.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Calamari"
+    },
+    {
+     "name": "BANG BANG ROCK SHRIMP & SHISHITOS",
+     "deal_type": "fixed_price",
+     "price": 15.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bang Bang Rock Shrimp & Shishitos"
+    },
+    {
+     "name": "TWO BUCK SHUCK",
+     "deal_type": "fixed_price",
+     "price": 2.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Two Buck Shuck"
+    },
+    {
+     "name": "SPARKLING BLACKBERRY MARTINI",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Martini"
+    },
+    {
+     "name": "MANGO MOJITO",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Mojito"
+    },
+    {
+     "name": "PINEAPPLE MARTINI",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Martini"
+    },
+    {
+     "name": "BLAME IT ON MEXICO",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "SIDECAR",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Sidecar"
+    },
+    {
+     "name": "BLACKBERRY JALAPEÑO MARGARITA",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Margarita"
+    },
+    {
+     "name": "WILLIAM PENN'S CHERRY NEGRONI",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Negroni"
+    },
+    {
+     "name": "ALCHEMY G&T",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Gin & Tonic"
+    },
+    {
+     "name": "LAVENDER MOJITO",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Mojito"
+    },
+    {
+     "name": "PHILLY PALOMA",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Paloma"
+    },
+    {
+     "name": "BEAST OF BOURBON",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "BOTTLED CRAFT BEER & SELTZERS",
+     "deal_type": "fixed_price",
+     "price": 15.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "CHARDONNAY & CABERNET SAUVIGNON",
+     "deal_type": "fixed_price",
+     "price": 15.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Cabernet Sauvignon"
+    }
+   ]
+  }
+ },
+ "dolce-italian-7b6edc": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.dolceitalianrestaurant.com/menu/happy-hour/"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "CALAMARI FRITTI",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Calamari Fritti"
+    },
+    {
+     "name": "DOLCE MEATBALLS",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Dolce Meatballs"
+    },
+    {
+     "name": "HEARTS OF ROMAINE",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Hearts Of Romaine"
+    },
+    {
+     "name": "INSALATA CAPRESE",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Insalata Caprese"
+    },
+    {
+     "name": "BRUSCHETTA",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bruschetta"
+    },
+    {
+     "name": "ITALIAN PALOMA",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Paloma"
+    },
+    {
+     "name": "MANGO #5",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "PROSECCO LA GIOIOSA",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Prosecco"
+    },
+    {
+     "name": "PINOT GRIGIO LA VIS",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Pinot Grigio"
+    },
+    {
+     "name": "GRATI CHIANTI",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Chianti"
+    },
+    {
+     "name": "PERONI DRAFT",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    }
+   ]
+  }
+ },
+ "el-rey-a09ba5": {
+  "source": {
+   "has_hh": true,
+   "source_url": "http://www.elreyrestaurant.com"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Esquites Popcorn",
+     "deal_type": "fixed_price",
+     "price": 2.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Esquites Popcorn"
+    },
+    {
+     "name": "Chips & Salsa",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Chips & Salsa"
+    },
+    {
+     "name": "Street Corn",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Street Corn"
+    },
+    {
+     "name": "Botana 'Small Bites'",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Botana 'Small Bites'"
+    },
+    {
+     "name": "Veggie Taco",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Veggie Taco"
+    },
+    {
+     "name": "Veggie Empanadas",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Veggie Empanadas"
+    },
+    {
+     "name": "Chicken Taco",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Chicken Taco"
+    },
+    {
+     "name": "Carnitas Taco",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Carnitas Taco"
+    },
+    {
+     "name": "Fish Taco",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Fish Taco"
+    },
+    {
+     "name": "Eggplant Enchilada",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Eggplant Enchilada"
+    },
+    {
+     "name": "Quesadilla Gringa",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Quesadilla Gringa"
+    },
+    {
+     "name": "Spiced Wings",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Spiced Wings"
+    },
+    {
+     "name": "Tecate Cans",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Modelo Especial Draft",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Classic Margarita",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Margarita"
+    },
+    {
+     "name": "Flavored Margarita del Dia",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Margarita"
+    }
+   ]
+  }
+ },
+ "giuseppe-and-sons-410ec3": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://giuseppesons.com/happy-hour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "WINE",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "VINO BIANCO",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "VINO ROSSO",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "COCKTAILS",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Cocktail"
+    },
+    {
+     "name": "LEND LEASE",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "vodka, pomegranate, soda",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "LIMONATA",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "vodka, limoncello, basil",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "HOTEL NACIONAL",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "rum, pineapple, apricot",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "BEER",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "ROTATING",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "draft",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "MEATBALLS",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Meatballs"
+    },
+    {
+     "name": "tomato, parmigiano, garlic",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Tomato, parmigiano, garlic"
+    },
+    {
+     "name": "RICOTTA TOAST",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Ricotta Toast"
+    },
+    {
+     "name": "pea, fava, sourdough",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Pea, fava, sourdough"
+    },
+    {
+     "name": "CAESAR SALAD",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Caeser Salad"
+    },
+    {
+     "name": "romaine, parmigiano, crouton",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Romaine, parmigiano, crouton"
+    },
+    {
+     "name": "PIZZA",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Pizza"
+    }
+   ]
+  }
+ },
+ "harp-crown-77d199": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://centercityphila.org/explore/sips/"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "$8 cocktails",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "$7 wine",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "$6 beer",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "$6 appetizers",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Appetizers"
+    },
+    {
+     "name": "$6 mocktails",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "15% off dinner",
+     "deal_type": "percent_off",
+     "price": 0,
+     "amount": 15.0,
+     "category": "food",
+     "normalized_item": "Dinner"
+    }
+   ]
+  }
+ },
+ "harper-s-garden-9440c6": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://harpersgardenphilly.com"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [],
+   "error": "would be HELD by the replace guard (no_new_deals)"
+  }
+ },
+ "mission-taqueria-ce8dfb": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.missiontaqueria.com/happyhour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": []
+  }
+ },
+ "ocean-prime-073a7f": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://ocean-prime.com/locations-menus/indianapolis/"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [],
+   "error": "would be HELD by the replace guard (no_new_deals)"
+  }
+ },
+ "oyster-house-4ebfa5": {
+  "source": {
+   "has_hh": true,
+   "source_url": "http://www.oysterhousephilly.com"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "$2 Oysters",
+     "deal_type": "fixed_price",
+     "price": 2.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Oysters"
+    }
+   ]
+  }
+ },
+ "patchwork-247504": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://patchworkphilly.com/happy-hour-menu/"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": []
+  }
+ },
+ "rosy-s-taco-bar-618e3a": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.rosystacobar.com/s/2026_April_Rosys_HappyHour.pdf"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Negra Modelo",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Dark Lager"
+    },
+    {
+     "name": "Pacifico",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Modelo Especial",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Bowline IPA",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "IPA"
+    },
+    {
+     "name": "Poplar Pils",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Pilsner"
+    },
+    {
+     "name": "CLASSIC HOUSE MARGARITA",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Margarita"
+    },
+    {
+     "name": "Tortilla Chips",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Tortilla Chips"
+    },
+    {
+     "name": "Salsa Roja",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Salsa Roja"
+    },
+    {
+     "name": "Melted Chihuahua & Monterey",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Melted Chihuahua & Monterey"
+    },
+    {
+     "name": "Salsa Verde",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Salsa Verde"
+    },
+    {
+     "name": "Pico de Gallo",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Pico de Gallo"
+    },
+    {
+     "name": "Black Beans",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Black Beans"
+    },
+    {
+     "name": "Jalapeño",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Jalapeño"
+    },
+    {
+     "name": "Crema",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crema"
+    },
+    {
+     "name": "Guacamole",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Guacamole"
+    },
+    {
+     "name": "Rosy’s WINGS",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Rosy’s WINGS"
+    },
+    {
+     "name": "CARNITAS TACOS",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Carnitas Tacos"
+    },
+    {
+     "name": "Half Order",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Half Order"
+    },
+    {
+     "name": "POLLO TINGA TACOS",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Pollo Tinga Tacos"
+    },
+    {
+     "name": "QUESADILLA",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Quesadilla"
+    },
+    {
+     "name": "Chicken Tinga, Shaved Radish",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Chicken Tinga, Shaved Radish"
+    },
+    {
+     "name": "Queso Fresco",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Queso Fresco"
+    },
+    {
+     "name": "Mixed Cheeses",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Mixed Cheeses"
+    },
+    {
+     "name": "Flour Tortilla",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Flour Tortilla"
+    },
+    {
+     "name": "CHURROS",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Churros"
+    }
+   ]
+  }
+ },
+ "scarpetta-philadelphia-1e6119": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.scarpettarestaurants.com/location/scarpetta-philadelphia/#happy-hour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "PALERMO OLD FASHION",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Old Fashioned"
+    },
+    {
+     "name": "ALLAGASH WHITE",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Wheat Beer"
+    },
+    {
+     "name": "AMSTEL LIGHT",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "DOGFISH HEAD '60 MINUTE' IPA",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "IPA"
+    },
+    {
+     "name": "HEINEKEN",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "PACIFICO",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "PERONI",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "CABERNET SAUVIGNON",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Cabernet Sauvignon"
+    },
+    {
+     "name": "CHARDONNAY",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Chardonnay"
+    },
+    {
+     "name": "ROSE",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Rose"
+    },
+    {
+     "name": "CHEESE PLATE",
+     "deal_type": "fixed_price",
+     "price": 13.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Cheese Plate"
+    },
+    {
+     "name": "EGGPLANT POLPETTE",
+     "deal_type": "fixed_price",
+     "price": 14.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Eggplant Polpette"
+    },
+    {
+     "name": "ARUGULA SALAD",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Arugula Salad"
+    },
+    {
+     "name": "chicken, shrimp, hanger steak",
+     "deal_type": "fixed_price",
+     "price": 15.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Chicken, Shrimp, Hanger Steak"
+    },
+    {
+     "name": "HANGER STEAK & FRENCH FRIES",
+     "deal_type": "fixed_price",
+     "price": 16.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Hanger Steak & French Fries"
+    },
+    {
+     "name": "FRENCH FRIES",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "French Fries"
+    },
+    {
+     "name": "CHEESE PLATE",
+     "deal_type": "fixed_price",
+     "price": 24.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Cheese Plate"
+    },
+    {
+     "name": "ARUGULA SALAD",
+     "deal_type": "fixed_price",
+     "price": 25.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Arugula Salad"
+    },
+    {
+     "name": "EGGPLANT POLPETTE",
+     "deal_type": "fixed_price",
+     "price": 22.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Eggplant Polpette"
+    },
+    {
+     "name": "HANGER STEAK & FRIES",
+     "deal_type": "fixed_price",
+     "price": 25.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Hanger Steak & Fries"
+    },
+    {
+     "name": "FRENCH FRIES",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "French Fries"
+    }
+   ]
+  }
+ },
+ "seafood-unlimited-edd788": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://seafoodunlimited.com/happy-hour-1"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "$1 Oysters on the half shell with cocktail or mignonette sauce",
+     "deal_type": "fixed_price",
+     "price": 1.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Oysters on the half shell"
+    },
+    {
+     "name": "Tuna Pops",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Tuna Pops"
+    },
+    {
+     "name": "Tempura Veggies",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Tempura Veggies"
+    },
+    {
+     "name": "Buffalo Fried Shrimp",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Buffalo Fried Shrimp"
+    },
+    {
+     "name": "New England Clam Chowder",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "New England Clam Chowder"
+    },
+    {
+     "name": "Street Shrimp Tacos",
+     "deal_type": "fixed_price",
+     "price": 11.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Street Shrimp Tacos"
+    },
+    {
+     "name": "Salmon Burgers",
+     "deal_type": "fixed_price",
+     "price": 19.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Salmon Burgers"
+    },
+    {
+     "name": "Crab Cake Sliders",
+     "deal_type": "fixed_price",
+     "price": 20.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crab Cake Sliders"
+    },
+    {
+     "name": "Poached Salmon Salad",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Poached Salmon Salad"
+    },
+    {
+     "name": "Crispy Catch",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crispy Catch"
+    },
+    {
+     "name": "Crispy Catfish Sandwich",
+     "deal_type": "fixed_price",
+     "price": 18.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crispy Catfish Sandwich"
+    },
+    {
+     "name": "Popcorn Shrimp",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Popcorn Shrimp"
+    },
+    {
+     "name": "Roasted Beets",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Roasted Beets"
+    },
+    {
+     "name": "Parmesan Zucchini",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Parmesan Zucchini"
+    },
+    {
+     "name": "Happy Hour Beer",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "Cabernet Sauvignon",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Cabernet Sauvignon"
+    },
+    {
+     "name": "Pinot Grigio",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Pinot Grigio"
+    },
+    {
+     "name": "Merlot",
+     "deal_type": "fixed_price",
+     "price": 7.5,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Merlot"
+    },
+    {
+     "name": "Sauvignon Blanc",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Sauvignon Blanc"
+    },
+    {
+     "name": "Margarita",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Margarita"
+    }
+   ]
+  }
+ },
+ "tria-cafe-rittenhouse-947505": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.triaphilly.com/tria-happy-hour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": []
+  }
+ },
+ "veda-modern-indian-bistro-563d55": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://vedaphilly.com/menu-new/#happyhour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [],
+   "error": "would be HELD by the replace guard (no_new_deals)"
+  }
+ },
+ "via-locusta-9a738e": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.vialocusta.com"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [],
+   "error": "would be HELD by the replace guard (no_new_deals)"
+  }
+ },
+ "wilder-c99dc2": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.wilderphilly.com/s/HAPPY-HOUR.pdf"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Smoke & Mirrors",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "Mr. Collins",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "Prickly Pear Kombucha",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "spirit",
+     "normalized_item": "Spirit"
+    },
+    {
+     "name": "Pathfinder",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "spirit",
+     "normalized_item": "Spirit"
+    },
+    {
+     "name": "Weekly Amaro Spotlight",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "spirit",
+     "normalized_item": "Amaro"
+    },
+    {
+     "name": "Kenwood Light Lager",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Talea Fresh Coast",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "Brooklyn West Coast IPA",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "IPA"
+    },
+    {
+     "name": "Vinho Verde",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Vinho Verde"
+    },
+    {
+     "name": "Orange Blend",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "Glera Rosé Prosecco",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Rose"
+    },
+    {
+     "name": "Any Bottle of Happy Hour Wine",
+     "deal_type": "fixed_price",
+     "price": 35.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "Scamorza Stuffed Arancini",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Scamorza Stuffed Arancini"
+    },
+    {
+     "name": "Chef Choice Oysters",
+     "deal_type": "fixed_price",
+     "price": 2.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Chef Choice Oysters"
+    },
+    {
+     "name": "Ricotta & Honey Toast",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Ricotta & Honey Toast"
+    },
+    {
+     "name": "Squash & Chorizo Verde Pizza",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Squash & Chorizo Verde Pizza"
+    },
+    {
+     "name": "Salmon Tartare Toast",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Salmon Tartare Toast"
+    },
+    {
+     "name": "Crispy Skate Bites",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crispy Skate Bites"
+    },
+    {
+     "name": "Mexican Chocolate",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Mexican Chocolate"
+    },
+    {
+     "name": "Sour Cream & Leek Dip",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Sour Cream & Leek Dip"
+    },
+    {
+     "name": "Seasonal Crudité",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Seasonal Crudité"
+    }
+   ]
+  }
+ },
+ "bar-lesieur-d45f99": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://thelesieur.com/happyhour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Sauvignon Blanc - Draft",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Sauvignon Blanc"
+    },
+    {
+     "name": "Cinsault Blend Rosé - Draft",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Rose"
+    },
+    {
+     "name": "Bees Knees",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "Raspberry Daiquiri",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Daiquiri"
+    },
+    {
+     "name": "New Trail ‘Lazy River’ Pilsner",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Pilsner"
+    },
+    {
+     "name": "Cheeseburger",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Cheeseburger"
+    },
+    {
+     "name": "Salmon Tartare",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Salmon Tartare"
+    },
+    {
+     "name": "Beef Tartare",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Beef Tartare"
+    },
+    {
+     "name": "Onion Crêpes",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Onion Crêpes"
+    },
+    {
+     "name": "Fries",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Fries"
+    },
+    {
+     "name": "Shrimp Cocktail",
+     "deal_type": "fixed_price",
+     "price": 3.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Shrimp Cocktail"
+    }
+   ]
+  }
+ },
+ "sura-indian-bistro-8565cf": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.surabistro.com/happyhour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "MASALA POUTINE",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Masala Poutine"
+    },
+    {
+     "name": "VEGETABLE PAKORA",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Vegetable Pakora"
+    },
+    {
+     "name": "PANEER TIKKA",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Paneer Tikka"
+    },
+    {
+     "name": "FISH PAKORA",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Fish Pakora"
+    },
+    {
+     "name": "CHICKEN TIKKA",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Chicken Tikka"
+    },
+    {
+     "name": "TANDOORI WINGS",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Tandoori Wings"
+    },
+    {
+     "name": "LAMB SEEKH KEBAB",
+     "deal_type": "fixed_price",
+     "price": 11.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Lamb Seekh Kebab"
+    },
+    {
+     "name": "GINGER SPICED MARGARITA",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Margarita"
+    },
+    {
+     "name": "CHAI RYE",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "spirit",
+     "normalized_item": "Rye"
+    },
+    {
+     "name": "THE ELEVATED G&T",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Gin & Tonic"
+    },
+    {
+     "name": "ENDLESS SUMMER",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "HOUSE VODKA",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "spirit",
+     "normalized_item": "Vodka"
+    },
+    {
+     "name": "HOUSE GIN",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "spirit",
+     "normalized_item": "Gin"
+    },
+    {
+     "name": "ALL DRAFT BEERS",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "TAP WINES",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    }
+   ]
+  }
+ },
+ "midnight-the-wicked-c43a82": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://midnightandthewicked.com/happy-hour/"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "CHAMPAGNE AND THE STARS",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "PEARL & PETAL",
+     "deal_type": "fixed_price",
+     "price": 12.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "WHITE SANGRIA",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Sangria"
+    },
+    {
+     "name": "RED SANGRIA",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Sangria"
+    },
+    {
+     "name": "HIGH NOTE MALBEC",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Malbec"
+    },
+    {
+     "name": "VENTANA CHARDONNAY",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Chardonnay"
+    },
+    {
+     "name": "LAMBRUSCO RUSSO AMABILE",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Lambrusco"
+    },
+    {
+     "name": "CALDARO PINOT GRIGIO",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Pinot Grigio"
+    },
+    {
+     "name": "MIRABEAU X ROSE",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Rose"
+    },
+    {
+     "name": "ACINUM PROSECCO",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Prosecco"
+    },
+    {
+     "name": "BIUTIFUL CAVA ROSE PROSECCO",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Rose"
+    },
+    {
+     "name": "BEER",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "AMSTEL",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "BLUE MOON",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Wheat Beer"
+    },
+    {
+     "name": "CORONA",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "MODELO",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "HEINEKEN",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "STELLA ARTOIS",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Pilsner"
+    },
+    {
+     "name": "YARDS IPA",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "IPA"
+    },
+    {
+     "name": "YUENGLING",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "HEINEKEN 0.0",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    }
+   ]
+  }
+ }
+}

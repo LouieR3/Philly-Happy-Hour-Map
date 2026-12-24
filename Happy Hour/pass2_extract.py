@@ -14,7 +14,10 @@ So for each bar:
   3. VALIDATE  hh_deals.validate(): every name and number must literally appear in the
                section, or the deal is dropped. Types are aligned with drink_normalizer.
   4. REPLACE   the bar's old items are removed only AFTER the new ones are written, so a
-               failure never leaves a bar with nothing.
+               failure never leaves a bar with nothing. The replace GUARD goes further: if the new
+               run found nothing, kept under half of the bar's earlier pass-2 items, or copied the
+               prompt's own examples, the old items stay, the bar is marked `held`, and the dry run
+               and the log say why. `--force-replace` skips the guard (read a dry run first).
 
 Schedules (days/times) belong to pass 1 (`hh_windows`); this pass no longer writes them.
 
@@ -38,6 +41,7 @@ import uuid
 
 import hh_deals
 import hh_section
+import llm_extract
 from drink_normalizer import DrinkNormalizer
 from hh_deals import extract_hh_time, extract_items   # noqa: F401  (legacy names, still importable)
 
@@ -89,6 +93,10 @@ def process_hh_doc(hh, text, *, mode, extract_fn, norm, batch, now_iso, extracte
         else:
             deals, dropped = hh_deals.heuristic_deals(sec["text"]), []
         deals = hh_deals.canonicalize(deals, norm, trust_normalizer=(mode != "llm"))
+        if mode == "llm":                                     # fixes for what the model gets wrong every time
+            deals, refine_dropped = hh_deals.refine(deals)
+            dropped = list(dropped) + refine_dropped
+            hh_deals.flag_price_distance(deals, sec["text"])
         hh_deals.apply_scope_flags(deals, sec)
     except Exception as e:                                    # backend down, bad JSON, timeout ...
         res.update(status="error", error=f"{type(e).__name__}: {e}"[:300])
@@ -100,6 +108,37 @@ def process_hh_doc(hh, text, *, mode, extract_fn, norm, batch, now_iso, extracte
     res["dropped"] = dropped
     res["status"] = "ok" if res["rows"] else "empty"
     return res
+
+
+# ── the replace guard ────────────────────────────────────────────────────────────────────────
+# Added 2026-12-23 after the Rittenhouse dry run. Replacing a bar's items is only safe when the new
+# run is at least as believable as what is stored. That dry run would have deleted 135 items at Veda,
+# 17 at Ocean Prime and 6 at Harper's (a bar Louie had corrected by hand) and written nothing in their
+# place, and turned Oyster House's 52 items into 1. In each case the model had copied its own prompt
+# examples or returned nothing, and the old rows were the better data.
+GUARD_FEWER_THAN = 0.5      # hold when the new run keeps under this share of the bar's earlier pass-2 items
+GUARD_MIN_PREVIOUS = 5      # ... if the bar had at least this many (smaller bars swing too much to judge)
+GUARD_ECHO_MIN = 2          # copied prompt examples needed to count as "the model was confused"
+
+
+def guard_replace(res, existing, fresh):
+    """Why this bar's old items must be KEPT instead of replaced, or None when replacing is fine.
+
+    existing = all stored items for the bar.  fresh = those written by an earlier pass-2 run (they carry a
+    `batch`). Items without a batch come from the old whole-page parser and are junk-prone, so replacing
+    them with a smaller, cleaner set is the point and is allowed, but replacing them with nothing is not."""
+    if res["status"] not in ("ok", "empty") or not existing:
+        return None
+    n = len(res["rows"])
+    if n == 0:
+        return "no_new_deals"
+    echoes = sum(1 for name, why in res["dropped"]
+                 if why == "name_not_in_text" and llm_extract.is_example_echo(name))
+    if echoes >= GUARD_ECHO_MIN and echoes > n // 3:
+        return "model_copied_prompt_examples"
+    if fresh >= GUARD_MIN_PREVIOUS and n < fresh * GUARD_FEWER_THAN:
+        return "fewer_than_half_of_previous"
+    return None
 
 
 # ── writing ───────────────────────────────────────────────────────────────────────────────────
@@ -119,11 +158,12 @@ def apply_result(db, hh, res, batch, now_iso, purge_unscoped=False):
             out["removed"] = items.delete_many({"bar_name": name}).deleted_count
         else:
             out["kept_old"] = items.count_documents({"bar_name": name})
-    elif st == "error":
+    elif st in ("error", "held"):                 # held: the guard refused to replace; nothing is written
         out["kept_old"] = items.count_documents({"bar_name": name})
     db.happy_hours.update_one({"_id": hh["_id"]}, {"$set": {
         "items_status": st,
-        "items_count": len(res["rows"]),
+        "items_hold_reason": res.get("hold_reason"),
+        "items_count": out["kept_old"] if st == "held" else len(res["rows"]),
         "items_scope": res["scope"],
         "items_scope_reason": res["reason"],
         "items_text_source": res.get("text_source"),
@@ -148,7 +188,8 @@ def _deal_label(r):
 
 
 def run(db, hh_docs, *, mode, extract_fn, norm, extracted_by, dry_run=False, refetch_pdf=True,
-        purge_unscoped=False, verbose=False, show_scope=False, fetch_fn=None, batch=None, out=print):
+        purge_unscoped=False, verbose=False, show_scope=False, fetch_fn=None, batch=None, out=print,
+        force_replace=False):
     batch = batch or uuid.uuid4().hex[:12]
     now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     t = collections.Counter()
@@ -162,6 +203,12 @@ def run(db, hh_docs, *, mode, extract_fn, norm, extracted_by, dry_run=False, ref
                              now_iso=now_iso, extracted_by=extracted_by)
         res["text_source"] = text_source
         existing = db.happy_hour_items.count_documents({"bar_name": name}) if db is not None else 0
+        fresh = (db.happy_hour_items.count_documents({"bar_name": name, "batch": {"$exists": True}})
+                 if db is not None and existing else 0)
+        hold = None if force_replace else guard_replace(res, existing, fresh)
+        if hold:                                              # same decision in a dry run and a real run
+            res["hold_reason"] = hold
+            res["status"] = "held"
 
         if not dry_run:
             try:
@@ -170,13 +217,17 @@ def run(db, hh_docs, *, mode, extract_fn, norm, extracted_by, dry_run=False, ref
                 res.update(status="error", error=f"write failed: {e}"[:300])
                 eff = {"removed": 0, "kept_old": existing}
         else:
-            eff = {"removed": existing if res["status"] in ("ok", "empty") else
-                   (existing if purge_unscoped and res["status"] == "no_section" else 0),
-                   "kept_old": existing if res["status"] in ("no_section", "error") and not purge_unscoped else 0}
+            st = res["status"]
+            eff = {"removed": existing if st in ("ok", "empty") else
+                   (existing if purge_unscoped and st == "no_section" else 0),
+                   "kept_old": existing if (st in ("error", "held") or (st == "no_section" and not purge_unscoped)) else 0}
 
-        n_rev = sum(1 for r in res["rows"] if r["needs_review"])
+        held = res["status"] == "held"
+        n_rev = 0 if held else sum(1 for r in res["rows"] if r["needs_review"])
         t["bars"] += 1
-        t["items"] += len(res["rows"])
+        t["items"] += 0 if held else len(res["rows"])
+        t["held_deals"] += len(res["rows"]) if held else 0
+        t["held_why_" + (res.get("hold_reason") or "x")] += 1 if held else 0
         t["review"] += n_rev
         t["status_" + res["status"]] += 1
         t["scope_" + res["scope"]] += 1
@@ -190,6 +241,9 @@ def run(db, hh_docs, *, mode, extract_fn, norm, extracted_by, dry_run=False, ref
             tail = f"  [{res['reason']}; {eff['kept_old']} old item(s) {'kept' if eff['kept_old'] else 'none'}]"
         elif res["status"] == "error":
             tail = f"  [{res['error']}]"
+        elif held:
+            tail = (f"  [HELD ({res['hold_reason']}): {existing} old item(s) kept; "
+                    f"the model proposed {len(res['rows'])}, none written]")
         elif existing:
             tail = f"  [replaces {existing} old]"
         out(f"{name[:34]:<34} {res['scope']:<15} {len(res['rows']):>3} deals "
@@ -203,7 +257,7 @@ def run(db, hh_docs, *, mode, extract_fn, norm, extracted_by, dry_run=False, ref
                 out(f"    | ... {len(lines) - 40} more lines")
         if verbose:
             for r in res["rows"]:
-                flag = "!" if r["needs_review"] else " "
+                flag = "~" if held else ("!" if r["needs_review"] else " ")      # ~ = proposed, not written
                 note = f"  ({r['note']})" if r["note"] else ""
                 out(f"   {flag} {r['deal_type']:<11} {_deal_label(r):<9} {r['raw_item'][:38]:<38} "
                     f"{r['category']}/{r['normalized_item']}{note}")
@@ -219,7 +273,9 @@ def _summary(t, dry_run):
         f"\nPass 2 complete{'  (DRY RUN, nothing written)' if dry_run else ''}  batch={t['batch']}",
         f"  bars: {t['bars']}   deals: {t['items']}   flagged for review: {t['review']}",
         f"  outcome: ok {t['status_ok']}, empty {t['status_empty']}, "
-        f"no happy-hour section {t['status_no_section']}, error {t['status_error']}",
+        f"no happy-hour section {t['status_no_section']}, error {t['status_error']}, "
+        f"HELD by the replace guard {t['status_held']}"
+        + (f" (the model proposed {t['held_deals']} deals there; none written; old items kept)" if t["status_held"] else ""),
         f"  scope:   anchored {t['scope_anchored']}, whole-page {t['scope_dedicated_whole']}, none {t['scope_none']}",
         f"  dropped by validation: {sum(t['dropped_why'].values())} {t['dropped_why'] or ''}",
         f"  old items {'that would be ' if dry_run else ''}removed: {t['removed']}   "
@@ -496,6 +552,64 @@ def _self_test():
     assert rows and all(r["batch"] == "R2" and r["needs_review"] for r in rows), rows[:2]
     print(f"PASS rule-based mode: {len(rows)} deals, all flagged; re-running replaces instead of duplicating")
 
+    # 5. The replace guard: never trade stored items for nothing, for far fewer, or for a copied prompt example.
+    good = canned["Copper Door Tavern"]                       # 5 deals that validate against FIX_CHROME
+    assert "merlot" not in hh_section.FIX_CHROME.lower() and "select" not in hh_section.FIX_CHROME.lower()
+    echoes = [_raw("Merlot", "fixed_price", price=7, cat="wine"), _raw("Chardonnay", "fixed_price", price=7, cat="wine"),
+              _raw("Select Beer 6", "fixed_price", price=6, cat="beer")]
+
+    def stored(bar, n, fresh):       # n stored items; the first `fresh` were written by an earlier pass-2 run
+        return [dict({"bar_name": bar, "raw_item": f"old {i}", "hh_price": 5.0, "category": "beer"},
+                     **({"batch": "OLD"} if i < fresh else {})) for i in range(n)]
+
+    #            bar              stored items        what the model returns   status   items left
+    cases = (("Held Empty",     stored("Held Empty", 6, 6),     [],                      "held", 6),
+             ("Held Few",       stored("Held Few", 8, 8),       good[:2],                "held", 8),
+             ("Held Echo",      stored("Held Echo", 6, 6),      good[:3] + echoes,       "held", 6),
+             ("Legacy Empty",   stored("Legacy Empty", 3, 0),   [],                      "held", 3),
+             ("Legacy Shrinks", stored("Legacy Shrinks", 9, 0), good[:3],                "ok",   3),
+             ("Fresh Keeps",    stored("Fresh Keeps", 6, 6),    good[:5],                "ok",   5),
+             ("Small Bar",      stored("Small Bar", 3, 3),      good[:1],                "ok",   1))
+    gdocs = [{"_id": 100 + i, "bar_name": c[0], "status": "found", "source_type": "html",
+              "source_url": "https://guard.example/happy-hour", "hh_times_raw": "Monday-Friday 4PM - 6PM",
+              "menu_text": hh_section.FIX_CHROME} for i, c in enumerate(cases)]
+    answers = {c[0]: c[2] for c in cases}
+    gold_items = [i for c in cases for i in c[1]]
+
+    def guard_extract(text, bar, sched):
+        return answers[bar]
+
+    dry_db = _FakeDB(gdocs, gold_items)
+    dry_lines = []
+    dt = run(dry_db, dry_db.happy_hours.find({}), mode="llm", extract_fn=guard_extract, norm=norm, extracted_by="llm:test",
+             dry_run=True, batch="G1", out=dry_lines.append)
+    assert len(dry_db.happy_hour_items.docs) == len(gold_items), "dry run must not write"
+    held_lines = [ln for ln in dry_lines if "HELD" in ln]
+    assert [ln.split()[0] + " " + ln.split()[1] for ln in held_lines] == ["Held Empty", "Held Few", "Held Echo", "Legacy Empty"], held_lines
+    assert dt["status_held"] == 4 and dt["items"] == 3 + 5 + 1 and dt["removed"] == 9 + 6 + 3 and dt["kept_old"] == 6 + 8 + 6 + 3, dict(dt)
+
+    gdb = _FakeDB(gdocs, gold_items)
+    gt = run(gdb, gdb.happy_hours.find({}), mode="llm", extract_fn=guard_extract, norm=norm, extracted_by="llm:test",
+             batch="G1", out=lambda s: None)
+    for bar, _, _, want_status, want_left in cases:
+        rows = [i for i in gdb.happy_hour_items.docs if i["bar_name"] == bar]
+        hh = next(h for h in gdb.happy_hours.docs if h["bar_name"] == bar)
+        assert len(rows) == want_left and hh["items_status"] == want_status, (bar, len(rows), hh["items_status"])
+        if want_status == "held":
+            assert all(r.get("batch") != "G1" for r in rows) and hh["items_needs_review"] is True and hh["items_hold_reason"], hh
+            assert hh["items_count"] == want_left, hh
+        else:
+            assert all(r.get("batch") == "G1" for r in rows), bar
+    assert {h["bar_name"]: h["items_hold_reason"] for h in gdb.happy_hours.docs if h["items_status"] == "held"} == {
+        "Held Empty": "no_new_deals", "Held Few": "fewer_than_half_of_previous",
+        "Held Echo": "model_copied_prompt_examples", "Legacy Empty": "no_new_deals"}
+    forced = _FakeDB(gdocs[:1], stored("Held Empty", 6, 6))
+    run(forced, forced.happy_hours.find({}), mode="llm", extract_fn=guard_extract, norm=norm, extracted_by="llm:test",
+        batch="G2", force_replace=True, out=lambda s: None)
+    assert forced.happy_hour_items.docs == [] and forced.happy_hours.docs[0]["items_status"] == "empty", "--force-replace bypasses the guard"
+    print("PASS replace guard: empty result, under half of earlier items, and copied prompt examples all KEEP the old "
+          "items and say why; old whole-page junk is still replaced by a smaller clean set; dry run decides the same way")
+
     for ln in lines[:7]:
         print("  " + ln)
     print("\nOK (pass2 self-test: offline; fake DB + fake model).")
@@ -516,6 +630,9 @@ def main():
     ap.add_argument("--no-refetch", action="store_true", help="Do not re-download PDF sources; use stored text.")
     ap.add_argument("--purge-unscoped", action="store_true",
                     help="Also delete OLD items on bars where no happy-hour section could be found.")
+    ap.add_argument("--force-replace", action="store_true",
+                    help="Skip the replace guard (it keeps a bar's old items when the new run found nothing, "
+                         "far fewer items, or copied the prompt's examples). Only after reading a dry run.")
     ap.add_argument("--stats", action="store_true", help="Item coverage in the DB (read-only).")
     ap.add_argument("--self-test", action="store_true", help="Offline checks; no DB, no model.")
     args = ap.parse_args()
@@ -534,11 +651,11 @@ def main():
         import llm_extract
         if not llm_extract.available():
             sys.exit("Can't reach the LLM backend (default: local Ollama). Start Ollama and run "
-                     "`ollama pull llama3.1`, or use --no-llm for the rule-based parser.\n"
+                     f"`ollama pull {llm_client.DEFAULT_OLLAMA_MODEL}`, or use --no-llm for the rule-based parser.\n"
                      "Check with:  python pass1_llm.py --check-llm")
         mode, extract_fn = "llm", llm_extract.extract_deals
         extracted_by = "llm:" + llm_client.model_name()
-        print(f"[pass 2 using {llm_client.provider_info()}]")
+        print(f"[pass 2 using {llm_client.provider_info()}; prompt {llm_extract.PROMPT_VERSION}]")
     else:
         print("[pass 2 using the rule-based parser: every deal will be flagged for review]")
 
@@ -559,7 +676,8 @@ def main():
 
     t = run(db, docs, mode=mode, extract_fn=extract_fn, norm=DrinkNormalizer(), extracted_by=extracted_by,
             dry_run=args.dry_run, refetch_pdf=not args.no_refetch, purge_unscoped=args.purge_unscoped,
-            verbose=args.verbose or args.dry_run, show_scope=args.show_scope)
+            verbose=args.verbose or args.dry_run, show_scope=args.show_scope,
+            force_replace=args.force_replace)
     print(_summary(t, args.dry_run))
 
 

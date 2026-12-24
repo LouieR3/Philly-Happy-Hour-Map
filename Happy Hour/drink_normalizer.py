@@ -25,6 +25,7 @@ CLI:  python drink_normalizer.py --self-test
 import os
 import re
 import difflib
+import unicodedata
 
 CORPUS_DIR = os.path.join(os.path.dirname(__file__), '..', 'Sips', 'Sips ML Test Data')
 
@@ -188,6 +189,132 @@ class DrinkNormalizer:
         }
 
 
+# ── drink type: the value the map filters on ─────────────────────────────────────────────────
+# 2026-12-23: llama3.1:8b mostly repeats the menu name as the type ("Heineken", "House Red", "Spring Mule"),
+# so a "Lager" filter found almost nothing. This reads the type from the name. Rules are the table in
+# hh_knowledge.md section 4 and Louie's corrections. It never changes the category.
+
+# (pattern, cocktail type). hh_deals.refine() also uses this list to spot a cocktail the model filed as beer.
+COCKTAIL_WORDS = (
+    (re.compile(r"margarita|\bmargs?\b", re.I), "Margarita"),
+    (re.compile(r"martini", re.I), "Martini"),
+    (re.compile(r"mojito", re.I), "Mojito"),
+    (re.compile(r"spritz", re.I), "Spritz"),
+    (re.compile(r"old[\s-]?fashion", re.I), "Old Fashioned"),
+    (re.compile(r"negroni", re.I), "Negroni"),
+    (re.compile(r"daiquiri", re.I), "Daiquiri"),
+    (re.compile(r"paloma", re.I), "Paloma"),
+    (re.compile(r"\bmule\b", re.I), "Mule"),
+    (re.compile(r"manhattan", re.I), "Manhattan"),
+    (re.compile(r"cosmopolitan|\bcosmo\b", re.I), "Cosmopolitan"),
+    (re.compile(r"\bg\s*&\s*t\b|gin\s*(?:and|&|n)\s*tonic", re.I), "Gin & Tonic"),
+    (re.compile(r"bloody\s+mary", re.I), "Bloody Mary"),
+    (re.compile(r"mimosa", re.I), "Mimosa"),
+    (re.compile(r"bellini", re.I), "Bellini"),
+    (re.compile(r"sidecar", re.I), "Sidecar"),
+)
+_MORE_COCKTAIL_WORDS = (
+    (re.compile(r"caipirinha", re.I), "Caipirinha"),
+    (re.compile(r"cuba\s+libre", re.I), "Cuba Libre"),
+    (re.compile(r"lemon\s*drop", re.I), "Lemon Drop"),
+    (re.compile(r"\bpunch\b", re.I), "Punch"),
+    (re.compile(r"michelada", re.I), "Michelada"),
+    (re.compile(r"ranch\s+water", re.I), "Ranch Water"),
+    (re.compile(r"long\s+island", re.I), "Long Island"),
+    (re.compile(r"colada", re.I), "Colada"),
+    (re.compile(r"highball|single\s+liquor", re.I), "Highball"),
+)
+_BEER_TYPES = (                                   # first match wins: style words, then brands
+    (r"city\s*wide|(?:&|\band\b|\+)\s*(?:a\s+)?shot\b", "Beer & Shot"),
+    (r"dark lager|dunkel|schwarz|negra modelo", "Dark Lager"),
+    (r"\bipa\b", "IPA"),
+    (r"pale ale", "Pale Ale"),
+    (r"\bpils(?:ner|ener)?\b|\bstella\b", "Pilsner"),
+    (r"\bwheat\b|hefeweizen|witbier|blue moon|allagash white", "Wheat Beer"),
+    (r"\bstout\b|guinness", "Stout"),
+    (r"\bporter\b", "Porter"),
+    (r"\bsaison\b", "Saison"),
+    (r"kolsch", "Kolsch"),
+    (r"\bsour\b|\bgose\b", "Sour"),
+    (r"\blager\b|\bhelles\b|modelo|pacifico|tecate|heineken|singha|yuengling|\bbud\b|budweiser|\bcoors\b|"
+     r"miller|\bpbr\b|pabst|corona|peroni|amstel|michelob|dos equis|sapporo|asahi|kirin|tsingtao|"
+     r"narragansett|landshark", "Lager"),
+    (r"\bale\b", "Ale"),
+)
+_GRAPES = (
+    (r"pinot (?:grigio|gris)", "Pinot Grigio"), (r"pinot noir", "Pinot Noir"),
+    (r"sauv(?:ignon)? blanc", "Sauvignon Blanc"), (r"\bcab(?:ernet)?\b", "Cabernet Sauvignon"),
+    (r"merlot", "Merlot"), (r"malbec", "Malbec"), (r"chardonnay", "Chardonnay"), (r"riesling", "Riesling"),
+    (r"syrah|shiraz", "Syrah"), (r"zinfandel", "Zinfandel"), (r"sangiovese", "Sangiovese"),
+    (r"chianti", "Chianti"), (r"lambrusco", "Lambrusco"), (r"bonarda", "Bonarda"), (r"vinho verde", "Vinho Verde"),
+    (r"tempranillo", "Tempranillo"), (r"albarino", "Albarino"), (r"moscato", "Moscato"), (r"rioja", "Rioja"),
+    (r"garnacha|grenache", "Grenache"), (r"chenin", "Chenin Blanc"), (r"gruner", "Gruner Veltliner"),
+)
+_LIQUOR_TYPES = ("vodka", "gin", "rum", "tequila", "mezcal", "whiskey", "whisky", "bourbon", "scotch", "rye",
+                 "amaro")
+_COCKTAIL_GROUP = re.compile(r"^(?:all|select|house|featured|specialty|craft|classic)?\s*(?:cocktails|mixed drinks)$")
+
+# types the model's own answer may keep when the menu name says nothing
+_KNOWN = {
+    "beer": {t for _, t in _BEER_TYPES} | {"Beer"},
+    "wine": {t for _, t in _GRAPES} | {"Red", "White", "Rose", "Sparkling", "Prosecco", "Champagne",
+                                       "Orange Wine", "Sangria", "Wine"},
+    "cocktail": {t for _, t in COCKTAIL_WORDS + _MORE_COCKTAIL_WORDS} | {"Signature Cocktail", "Cocktail"},
+    "spirit": {t.title() for t in _LIQUOR_TYPES} | {"Well Drink", "Shot"},
+}
+
+
+def _fold(s):
+    """Lower case without accents, so "Ros\u00e9" and "K\u00f6lsch" match plain patterns."""
+    return "".join(c for c in unicodedata.normalize("NFKD", (s or "").lower()) if not unicodedata.combining(c))
+
+
+def _first(table, text):
+    for pattern, kind in table:
+        if re.search(pattern, text):
+            return kind
+    return None
+
+
+def drink_type(name, category, current=""):
+    """The drink type for a deal. Food and 'other' come back unchanged."""
+    if category == "seltzer":
+        return "Hard Seltzer"
+    if category == "cider":
+        return "Cider"
+    if category not in _KNOWN:
+        return current
+    text = _fold(name)
+    known = next((k for k in _KNOWN[category] if _fold(k) == _fold(current)), None)
+    if category == "beer":
+        return _first(_BEER_TYPES, text) or known or "Beer"
+    if category == "wine":
+        if "sangria" in text:
+            return "Sangria"
+        kind = _first(_GRAPES + ((r"\brose\b", "Rose"), (r"prosecco", "Prosecco"), (r"champagne", "Champagne"),
+                                (r"sparkling|\bcava\b|bubbles", "Sparkling"), (r"orange wine", "Orange Wine")), text)
+        if kind:
+            return kind
+        red, white = re.search(r"\bred\b", text), re.search(r"\bwhite\b", text)
+        if red or white:
+            return "Wine" if red and white else ("Red" if red else "White")
+        return known or "Wine"
+    if category == "spirit":
+        if re.search(r"\bwell\b", text):
+            return "Well Drink"
+        if re.search(r"\bshots?\b", text):
+            return "Shot"
+        return _first([(r"\b" + w + r"\b", w.title()) for w in _LIQUOR_TYPES], text) or known or "Spirit"
+    if re.search(r"\bpouch|slushie", text):                    # Louie: these are Signature Cocktail
+        return "Signature Cocktail"
+    for pattern, kind in COCKTAIL_WORDS + _MORE_COCKTAIL_WORDS:
+        if pattern.search(text):
+            return kind
+    if _COCKTAIL_GROUP.match(text.strip()):
+        return "Cocktail"
+    return known or "Signature Cocktail"
+
+
 def _self_test():
     n = DrinkNormalizer()
     samples = [
@@ -204,6 +331,54 @@ def _self_test():
         print(f'{s:<32} {r["category"]:<10} {str(r["normalized_item"]):<22} '
               f'{r["confidence"]:<5} {"!" if r["needs_review"] else ""}')
 
+    _test_drink_type()
+
+
+def _test_drink_type():
+    # (menu name, category, what the model put, expected type). Cases are Louie's corrections and
+    # the naming table in hh_knowledge.md section 4.
+    cases = [
+        ('Modelo Especial Draft', 'beer', 'Modelo Especial Draft', 'Lager'),
+        ('Tecate Cans', 'beer', 'Tecate Cans', 'Lager'),
+        ('Heineken', 'beer', 'Heineken', 'Lager'),
+        ('Negra Modelo', 'beer', 'Negra Modelo', 'Dark Lager'),
+        ('Von Trap Dunkel Lager', 'beer', 'Lager', 'Dark Lager'),
+        ('Poplar Pils', 'beer', 'Pils', 'Pilsner'),
+        ('Bowline IPA', 'beer', 'Bowline', 'IPA'),
+        ('Rotating Local Craft Ale', 'beer', '', 'Ale'),
+        ('Craft Drafts', 'beer', 'Craft Drafts', 'Beer'),
+        ('Select Beers', 'beer', 'Select Beers', 'Beer'),
+        ('Oaxaca Citywide', 'beer', 'Oaxaca Citywide', 'Beer & Shot'),
+        ('House Red', 'wine', 'House Red', 'Red'),
+        ('White Wine', 'wine', 'Wine', 'White'),
+        ('House Red or White', 'wine', 'White', 'Wine'),
+        ('Harper\u2019s Sangria', 'wine', 'Sangria', 'Sangria'),
+        ('White Peach Sangria', 'wine', 'White', 'Sangria'),
+        ('Sauvignon Blanc Wine', 'wine', '', 'Sauvignon Blanc'),
+        ('Ros\u00e9', 'wine', 'Ros\u00e9', 'Rose'),
+        ('House Wine', 'wine', 'House Wine', 'Wine'),
+        ('Spring Mule', 'cocktail', 'Spring Mule', 'Mule'),
+        ("Grandma's Old Fashion", 'cocktail', "Grandma's Old Fashion", 'Old Fashioned'),
+        ("Grandma's Lychee", 'cocktail', "Grandma's Lychee", 'Signature Cocktail'),
+        ('Guava Margarita', 'cocktail', 'Guava Margarita', 'Margarita'),
+        ('Sparkling Marg', 'cocktail', '', 'Margarita'),
+        ('Aperol Spritz', 'cocktail', 'Aperol Spritz', 'Spritz'),
+        ('Mixed Drinks or Martinis', 'cocktail', '', 'Martini'),
+        ('Blood Orange Margarita Pouch', 'cocktail', '', 'Signature Cocktail'),
+        ("Charlie's Punch", 'cocktail', '', 'Punch'),
+        ('Cocktails', 'cocktail', 'Cocktails', 'Cocktail'),
+        ('The Usual', 'cocktail', 'Margarita', 'Margarita'),
+        ('Well Drinks', 'spirit', 'Well Drink', 'Well Drink'),
+        ('House Vodka', 'spirit', 'House Vodka', 'Vodka'),
+        ('Casco Viejo Shot', 'spirit', '', 'Shot'),
+        ('Stateside', 'seltzer', 'Stateside', 'Hard Seltzer'),
+        ('Angry Orchard', 'cider', 'Angry Orchard', 'Cider'),
+    ]
+    bad = [(n, c, cur, want, drink_type(n, c, cur)) for n, c, cur, want in cases if drink_type(n, c, cur) != want]
+    assert not bad, bad
+    assert drink_type('Carnitas Tacos', 'food', 'Tacos') == 'Tacos', 'food is left alone'
+    assert drink_type('Lychee Mocktail', 'other', 'Mocktail') == 'Mocktail', 'other is left alone'
+    print(f'PASS drink_type: {len(cases)} menu names map to their drink type; food and other untouched')
 
 if __name__ == '__main__':
     import sys

@@ -1,0 +1,1157 @@
+{
+ "barbuzzo-fe47db": {
+  "source": {
+   "has_hh": true,
+   "source_url": "http://www.barbuzzo.com/Pdfs/HAPPYHOUR41225.pdf"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Aperol Spritz",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Spritz"
+    },
+    {
+     "name": "red sangria",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Sangria"
+    },
+    {
+     "name": "rotating local craft ale",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Ale"
+    },
+    {
+     "name": "house red/white wine",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "stateside seltzer",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "seltzer",
+     "normalized_item": "Hard Seltzer"
+    },
+    {
+     "name": "Mediterranean olives",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Mediterranean olives"
+    },
+    {
+     "name": "ARTICHOKE + MUSHROOM ARANCINI",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Artichoke + Mushroom Arancini"
+    },
+    {
+     "name": "whipped ricotta",
+     "deal_type": "fixed_price",
+     "price": 7.5,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Whipped Ricotta"
+    },
+    {
+     "name": "papas fritas",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Papas Fritas"
+    },
+    {
+     "name": "tzatziki",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Tzatziki"
+    },
+    {
+     "name": "barbuzzo burger",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Barbuzzo Burger"
+    },
+    {
+     "name": "margherita",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Margherita"
+    }
+   ]
+  }
+ },
+ "barra-rossa-fc071c": {
+  "source": {
+   "has_hh": true,
+   "source_url": "http://www.barrarossa.com"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "10% off",
+     "deal_type": "percent_off",
+     "price": 0,
+     "amount": 10.0,
+     "category": "spirit",
+     "normalized_item": "Spirit"
+    }
+   ]
+  }
+ },
+ "br-craft-wurst-81c54f": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://bruphilly.com/wp-content/uploads/2025/06/Bru-Happy-Hour-Menu-2025.pdf"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "$5 SNACKS",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Snacks"
+    },
+    {
+     "name": "Bavarian Pretzel",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bavarian Pretzel"
+    },
+    {
+     "name": "Truﬄe Fries",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Truffle Fries"
+    },
+    {
+     "name": "Cheese Curds",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Cheese Curds"
+    },
+    {
+     "name": "hot honey, herbs",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Hot Honey And Herbs"
+    },
+    {
+     "name": "BRÜ Fries",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Brü Fries"
+    },
+    {
+     "name": "pecorino, spicy tomato jam",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Pecorino And Spicy Tomato Jam"
+    },
+    {
+     "name": "bacon & sausage gravy, muenster",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bacon And Sausage Gravy And Muenster"
+    },
+    {
+     "name": "Fried Pickles",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Fried Pickles"
+    },
+    {
+     "name": "Currywurst",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Currywurst"
+    },
+    {
+     "name": "special sauce",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Special Sauce"
+    },
+    {
+     "name": "$8 BITES",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bites"
+    },
+    {
+     "name": "Wurst Sandwich",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Wurst Sandwich"
+    },
+    {
+     "name": "bratwurst w/",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bratwurst"
+    },
+    {
+     "name": "bavarian mustard & beer kraut",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bavarian Mustard And Beer Kraut"
+    },
+    {
+     "name": "spicy fennel w/ sweet mustard",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Spicy Fennel And Sweet Mustard"
+    },
+    {
+     "name": "arugula, & caramelized onion",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Arugula And Caramelized Onion"
+    },
+    {
+     "name": "Pierogies",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Pierogies"
+    },
+    {
+     "name": "bacon, crispy onion",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Bacon And Crispy Onion"
+    },
+    {
+     "name": "Mezze",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Mezze"
+    },
+    {
+     "name": "hummus, mozzarella, celery, carrots",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Hummus And Mozzarella And Celery And Carrots"
+    },
+    {
+     "name": "roasted red peppers, grilled pita",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Roasted Red Peppers And Grilled Pita"
+    },
+    {
+     "name": "Buﬀalo Cauliﬂower",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Buffalo Cauliflower"
+    },
+    {
+     "name": "tempura battered cauliﬂower, celery, carrots",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Tempura Battered Cauliflower And Celery And Carrots"
+    },
+    {
+     "name": "ranch",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Ranch"
+    },
+    {
+     "name": "$7 Cocktails",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "Old Fashioned",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Old Fashioned"
+    },
+    {
+     "name": "rye, sugar, angostura",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "$6 Wine",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "Moscow Mule",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Mule"
+    },
+    {
+     "name": "vodka, ginger beer, lime",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "Red, White, Rose",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Rose"
+    },
+    {
+     "name": "Espresso Martini",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Martini"
+    },
+    {
+     "name": "vanilla vodka, cold brew, coﬀee liqueur",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "Margarita",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Margarita"
+    },
+    {
+     "name": "blanco tequila, triple sec, lime",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "$3 Oﬀ Drafts",
+     "deal_type": "dollars_off",
+     "price": 0,
+     "amount": 3.0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    }
+   ]
+  }
+ },
+ "bud-marilyn-s-d18939": {
+  "source": {
+   "has_hh": true,
+   "source_url": "http://www.budandmarilyns.com"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "rotating local craft ale",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Ale"
+    },
+    {
+     "name": "house red",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Red"
+    },
+    {
+     "name": "house white",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "White"
+    },
+    {
+     "name": "spring mule",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Mule"
+    },
+    {
+     "name": "old fashioned",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Old Fashioned"
+    },
+    {
+     "name": "cocktail pouch of the day",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    }
+   ]
+  }
+ },
+ "charlie-was-a-sinner-02b4dd": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://charliewasasinner.com/menu/CWAS_HAPPY_HOUR.pdf"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "bitburger pilsner",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Pilsner"
+    },
+    {
+     "name": "von trap dunkel lager",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Dark Lager"
+    },
+    {
+     "name": "WINE",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "CAULIFLOWER CRUDO",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Cauliflower Crudo"
+    },
+    {
+     "name": "green goddess hummus",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Green Goddess Hummus"
+    },
+    {
+     "name": "CRISPY ‘CRAB’ SPRING ROLL",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crispy ‘Crab’ Spring Roll"
+    },
+    {
+     "name": "CURRIED SWEET PEA & POTATO EMPANADA",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Curried Sweet Pea & Potato Empanada"
+    },
+    {
+     "name": "CRISPY SQUASH BLOSSOM",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Crispy Squash Blossom"
+    },
+    {
+     "name": "our ricotta, sunflower seed pesto",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Our Ricotta, Sunflower Seed Pesto"
+    },
+    {
+     "name": "FIRE ROASTED OYSTER MUSHROOM",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Fire Roasted Oyster Mushroom"
+    },
+    {
+     "name": "summer herb and caper chimichurri",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Summer Herb And Caper Chimichurri"
+    }
+   ]
+  }
+ },
+ "darling-jack-s-tavern-cb2a9f": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.darlingjacks.com/happy-hour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Cocktails",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Cocktail"
+    },
+    {
+     "name": "Jack's Classic Old Fashioned",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Old Fashioned"
+    },
+    {
+     "name": "Midtown Mule",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Mule"
+    },
+    {
+     "name": "Aperol Spritz",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Spritz"
+    },
+    {
+     "name": "Blood Orange Margarita",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Margarita"
+    },
+    {
+     "name": "Wine",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "House Red or White",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "Beer",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "Whipped Feta",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Whipped Feta"
+    },
+    {
+     "name": "CROQUETTES",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Croquettes"
+    },
+    {
+     "name": "CHIPS + DIP",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Chips + Dip"
+    },
+    {
+     "name": "HAM + EGGS",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Ham + Eggs"
+    },
+    {
+     "name": "SMASH BURGER",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Smash Burger"
+    },
+    {
+     "name": "TAVERN CHEESE PIZZA",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Tavern Cheese Pizza"
+    },
+    {
+     "name": "PIZZA ADD ONS",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Pizza Add Ons"
+    }
+   ]
+  }
+ },
+ "el-vez-60aff4": {
+  "source": {
+   "has_hh": true,
+   "source_url": "http://www.elvezrestaurant.com"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [],
+   "error": "would be HELD by the replace guard (no_new_deals)"
+  }
+ },
+ "fogo-de-ch-o-brazilian-steakhouse-4b5d17": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://fogodechao.com/location/philadelphia/#menus"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": []
+  }
+ },
+ "grandmas-philly-15d6f9": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.grandmasphilly.com/_files/ugd/2a28f1_4fa14d01e3cc43d0b695af621d52dc09.pdf"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Satay Skewers",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Satay Skewers"
+    },
+    {
+     "name": "Pork Dumplings",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Pork Dumplings"
+    },
+    {
+     "name": "Grandma’s Meatballs",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Grandma’s Meatballs"
+    },
+    {
+     "name": "Spring Rolls",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Spring Rolls"
+    },
+    {
+     "name": "Grandma’s Lychee",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "Grandma’s Old Fashion",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Old Fashioned"
+    },
+    {
+     "name": "Seasonal Sangria",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Sangria"
+    },
+    {
+     "name": "Singha",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Heineken",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Tröegs Sunshine Pilsner",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Pilsner"
+    }
+   ]
+  }
+ },
+ "sampan-487160": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://centercityphila.org/explore/sips/"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "$8 cocktails",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "Hornitos Tequila",
+     "deal_type": "fixed_price",
+     "price": 8.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "$7 wine",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "Kim Crawford",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Wine"
+    },
+    {
+     "name": "$6 beer",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "appetizers",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Food"
+    }
+   ]
+  }
+ },
+ "top-tomato-bar-pizza-f104bb": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://toptomatophilly.com/philadelphia-top-tomato-bar-and-pizza-happy-hours-specials"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "Coors Light",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Budwieser",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Beer"
+    },
+    {
+     "name": "Bud Light",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Mimosas",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Mimosa"
+    },
+    {
+     "name": "Bloodys",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "Mimosa Carafes",
+     "deal_type": "fixed_price",
+     "price": 25.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Mimosa"
+    },
+    {
+     "name": "Miller Lite",
+     "deal_type": "fixed_price",
+     "price": 5.5,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Jello Shots",
+     "deal_type": "fixed_price",
+     "price": 4.0,
+     "amount": 0,
+     "category": "spirit",
+     "normalized_item": "Shot"
+    },
+    {
+     "name": "Bud Light Drafts",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Citywides",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "spirit",
+     "normalized_item": "Spirit"
+    },
+    {
+     "name": "Narragansett Lagers",
+     "deal_type": "fixed_price",
+     "price": 3.5,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Lager"
+    },
+    {
+     "name": "Shots",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "spirit",
+     "normalized_item": "Shot"
+    },
+    {
+     "name": "Surfsides",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Surfsides"
+    },
+    {
+     "name": "Stateside Seltzer Cans",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "seltzer",
+     "normalized_item": "Hard Seltzer"
+    }
+   ]
+  }
+ },
+ "tria-cafe-wash-west-945b40": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.triaphilly.com/tria-happy-hour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": []
+  }
+ },
+ "vedge-21e16d": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.vedgerestaurant.com/happyhour"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "deals": [
+    {
+     "name": "SEITAN BIRRIA TACO",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Seitan Birria Taco"
+    },
+    {
+     "name": "PERUVIAN FRIES",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Peruvian Fries"
+    },
+    {
+     "name": "SPICY TOFU & CUCUMBERS",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Spicy Tofu & Cucumbers"
+    },
+    {
+     "name": "MUSHROOM TARTARE",
+     "deal_type": "fixed_price",
+     "price": 7.0,
+     "amount": 0,
+     "category": "food",
+     "normalized_item": "Mushroom Tartare"
+    },
+    {
+     "name": "SOUR CHERRY SOUR",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Signature Cocktail"
+    },
+    {
+     "name": "ALOE MARGARITA",
+     "deal_type": "fixed_price",
+     "price": 10.0,
+     "amount": 0,
+     "category": "cocktail",
+     "normalized_item": "Margarita"
+    },
+    {
+     "name": "CREME SODA",
+     "deal_type": "fixed_price",
+     "price": 5.0,
+     "amount": 0,
+     "category": "seltzer",
+     "normalized_item": "Hard Seltzer"
+    },
+    {
+     "name": "SAUVIGNON BLANC BLEND",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Sauvignon Blanc"
+    },
+    {
+     "name": "BONARDA",
+     "deal_type": "fixed_price",
+     "price": 9.0,
+     "amount": 0,
+     "category": "wine",
+     "normalized_item": "Bonarda"
+    },
+    {
+     "name": "KÖLSCH",
+     "deal_type": "fixed_price",
+     "price": 6.0,
+     "amount": 0,
+     "category": "beer",
+     "normalized_item": "Kolsch"
+    }
+   ]
+  }
+ },
+ "milkboy-67020e": {
+  "source": {
+   "has_hh": true,
+   "source_url": "https://www.milkboy.tv/chestnutstreetmenu"
+  },
+  "windows": {
+   "skipped": "pass 1 owns days and times"
+  },
+  "deals": {
+   "error": "JSONDecodeError: Unterminated string starting at: line 555 column 7 (char 12775)"
+  }
+ }
+}

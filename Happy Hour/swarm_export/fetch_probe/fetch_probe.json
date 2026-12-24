@@ -1,0 +1,1030 @@
+[
+ {
+  "bar": "American Sardine Bar",
+  "why": "times_only",
+  "url": "https://americansardinebar.com/hours-info/",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://americansardinebar.com/menus/"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "elementor",
+   "wordpress",
+   "toast"
+  ],
+  "chars": 472,
+  "prices": 0
+ },
+ {
+  "bar": "Bar Hygge",
+  "why": "times_only",
+  "url": "http://www.barhygge.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.barhygge.com/menus"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "Open Menu Close Menu",
+   "Open Menu Close Menu"
+  ],
+  "plat": [
+   "squarespace",
+   "toast",
+   "untappd"
+  ],
+  "chars": 2026,
+  "prices": 0
+ },
+ {
+  "bar": "Bar-Ly Chinatown",
+  "why": "menu_behind_click_or_image",
+  "url": "http://www.Bar-Ly.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [
+   "https://www.bar-ly.com/happy-hour"
+  ],
+  "menu_links": [
+   "https://www.bar-ly.com/drinks"
+  ],
+  "hh_imgs": [
+   "https://static.wixstatic.com/media/44ebff_a5b05084ef96495e91d10d396166a6a2~mv2.jpg/v1/fit/w_480,h_678,q_90,enc",
+   "https://static.wixstatic.com/media/44ebff_ec408ed5ee314eae8697491721581a04~mv2.jpg/v1/fit/w_480,h_474,q_90,enc"
+  ],
+  "buttons": [],
+  "plat": [
+   "wix",
+   "elementor"
+  ],
+  "chars": 2445,
+  "prices": 0
+ },
+ {
+  "bar": "BAR1010",
+  "why": "times_only",
+  "url": "http://bar1010.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [
+   "https://bar1010.com/page/happy-hour"
+  ],
+  "menu_links": [
+   "https://bar1010.com/menu",
+   "https://bar1010.com/menu?item=beet-pistachio-hHAi&matchItemName=Beet%20%26%20Pistachio",
+   "https://bar1010.com/menu?item=bruschetta-della-casa-lyfd&matchItemName=Bruschetta%20della%20Casa",
+   "https://bar1010.com/menu?item=buffalo-chicken-AtFw&matchItemName=Buffalo%20Chicken",
+   "https://bar1010.com/menu?item=classic-caesar-ElBl&matchItemName=Classic%20Caesar"
+  ],
+  "hh_imgs": [
+   "https://bar1010.com/pluto-images/599569fe-4686-4ee6-9665-43ccc000bc25.png?w=640&fit=cover",
+   "https://bar1010.com/pluto-images/476fc0cd-03db-4dc4-9e12-ae78ed95c20d?w=960&h=960&format=auto&fit=cover"
+  ],
+  "buttons": [
+   "Account Account menu"
+  ],
+  "plat": [],
+  "chars": 6909,
+  "prices": 0
+ },
+ {
+  "bar": "Bolo",
+  "why": "times_only",
+  "url": "https://bolophl.com/655-2/",
+  "status": 200,
+  "iframes": [],
+  "pdf": [
+   "https://bolophl.com/wp-content/uploads/2024/07/Bolo-Dining-Menu.pdf",
+   "https://bolophl.com/wp-content/uploads/2024/07/Bolo-Drink-Menu.pdf"
+  ],
+  "hh_links": [],
+  "menu_links": [
+   "https://bolophl.com/655-2/#menus",
+   "https://bolophl.com/wp-content/uploads/2024/07/Bolo-Dining-Menu.pdf",
+   "https://bolophl.com/wp-content/uploads/2024/07/Bolo-Drink-Menu.pdf"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "wordpress",
+   "toast"
+  ],
+  "chars": 889,
+  "prices": 0
+ },
+ {
+  "bar": "Caribou Café",
+  "why": "times_only",
+  "url": "https://cariboucafe.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.cariboucafe.com/menu-page"
+  ],
+  "hh_imgs": [
+   "https://images.squarespace-cdn.com/content/v1/667726db1e78b803bc90132d/828bdf03-3b3a-4419-95f2-57db744a5765/Ca"
+  ],
+  "buttons": [
+   "Open Menu Close Menu",
+   "Open Menu Close Menu"
+  ],
+  "plat": [
+   "squarespace"
+  ],
+  "chars": 635,
+  "prices": 0
+ },
+ {
+  "bar": "Cedar Point Bar and Kitchen",
+  "why": "times_only",
+  "url": "http://www.cedarpointbarandkitchen.com",
+  "status": 200,
+  "iframes": [
+   "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v"
+  ],
+  "pdf": [],
+  "hh_links": [
+   "https://cedarpointbarandkitchen.com/happy-hour-specials/",
+   "https://cedarpointbarandkitchen.com/weekly-specials/",
+   "https://cedarpointbarandkitchen.com/weekly-specials/bar/"
+  ],
+  "menu_links": [
+   "https://cedarpointbarandkitchen.com/",
+   "https://cedarpointbarandkitchen.com/kids-menu/",
+   "https://cedarpointbarandkitchen.com/weekly-specials/bar/"
+  ],
+  "hh_imgs": [
+   "https://cedarpointbarandkitchen.com/wp-content/uploads/2023/11/Catering-Menu-904x1170.jpg"
+  ],
+  "buttons": [],
+  "plat": [
+   "wordpress",
+   "canva"
+  ],
+  "chars": 1891,
+  "prices": 0
+ },
+ {
+  "bar": "Cook and Shaker",
+  "why": "menu_behind_click_or_image",
+  "url": "https://www.cookandshaker.com/new-page-1",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [
+   "https://www.cookandshaker.com/new-page-1"
+  ],
+  "menu_links": [
+   "https://www.cookandshaker.com/new-page"
+  ],
+  "hh_imgs": [
+   "https://images.squarespace-cdn.com/content/v1/624607d4799e672b4f0a9a82/85f01a9a-6af3-41b3-a486-6330820b33a9/C%"
+  ],
+  "buttons": [
+   "Open Menu Close Menu",
+   "Open Menu Close Menu"
+  ],
+  "plat": [
+   "squarespace"
+  ],
+  "chars": 316,
+  "prices": 0
+ },
+ {
+  "bar": "Double Knot",
+  "why": "times_only",
+  "url": "https://www.doubleknotphilly.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.doubleknotphilly.com/menu",
+   "https://www.doubleknotphilly.com/menu-aviator"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 378,
+  "prices": 0
+ },
+ {
+  "bar": "Forsythia",
+  "why": "times_only",
+  "url": "https://www.forsythiaphilly.com/#hours",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 1229,
+  "prices": 0
+ },
+ {
+  "bar": "Frankford Hall",
+  "why": "menu_behind_click_or_image",
+  "url": "https://frankfordhall.com/#menu-section",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://frankfordhall.com/#menu-section"
+  ],
+  "hh_imgs": [
+   "https://frankfordhall.com/wp-content/uploads/2026/05/Frankford_Hall_Concept_2.jpg",
+   "https://frankfordhall.com/wp-content/uploads/2026/05/Frankford_Hall_Menu_1.jpg"
+  ],
+  "buttons": [
+   "Happy Hour"
+  ],
+  "plat": [
+   "wordpress"
+  ],
+  "chars": 14501,
+  "prices": 144
+ },
+ {
+  "bar": "Graffiti Bar",
+  "why": "times_only",
+  "url": "http://sampanphilly.com/graffiti-bar/",
+  "status": 404,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "http://www.sampanphilly.com/menu"
+  ],
+  "hh_imgs": [
+   "https://images.squarespace-cdn.com/content/v1/5734bf6404426234cfb0bd8c/1791313750144-FSBW0Y0GAKECBS0SINES/imag",
+   "https://images.squarespace-cdn.com/content/v1/5734bf6404426234cfb0bd8c/1791313750144-FSBW0Y0GAKECBS0SINES/imag"
+  ],
+  "buttons": [],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 1179,
+  "prices": 0
+ },
+ {
+  "bar": "La Chinesca",
+  "why": "menu_behind_click_or_image",
+  "url": "https://www.lachinescaphl.com/menu",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.lachinescaphl.com/#menu-section",
+   "https://www.lachinescaphl.com/menu",
+   "https://www.lachinescaphl.com/menu#header"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "DRINKS",
+   "HAPPY HOUR"
+  ],
+  "plat": [
+   "squarespace"
+  ],
+  "chars": 11024,
+  "prices": 319
+ },
+ {
+  "bar": "Lark",
+  "why": "times_only",
+  "url": "https://www.larkpa.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.larkpa.com/menu"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "Open Menu Close Menu",
+   "Open Menu Close Menu"
+  ],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 915,
+  "prices": 0
+ },
+ {
+  "bar": "Le Virtu",
+  "why": "times_only",
+  "url": "http://www.levirtu.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.levirtu.com/menus"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "wix",
+   "elementor",
+   "toast"
+  ],
+  "chars": 782,
+  "prices": 0
+ },
+ {
+  "bar": "LMNO",
+  "why": "times_only",
+  "url": "https://lmnophilly.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://lmnophilly.com/menu/",
+   "https://lmnophilly.com/menu/?type=drink"
+  ],
+  "hh_imgs": [
+   "https://lmnophilly.com/wp-content/uploads/2021/06/LMNO_FoodMenu_01.gif"
+  ],
+  "buttons": [],
+  "plat": [
+   "wordpress"
+  ],
+  "chars": 724,
+  "prices": 0
+ },
+ {
+  "bar": "Local 44",
+  "why": "times_only",
+  "url": "http://www.local44beerbar.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "http://www.local44beerbar.com/food"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "squarespace"
+  ],
+  "chars": 610,
+  "prices": 0
+ },
+ {
+  "bar": "Malbec Argentine Steakhouse",
+  "why": "times_only",
+  "url": "http://www.malbecsteakhouse.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [
+   "https://malbecsteakhouse.com/specials"
+  ],
+  "menu_links": [
+   "https://malbecsteakhouse.com/drink-menu",
+   "https://malbecsteakhouse.com/food-menu"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "spothopper"
+  ],
+  "chars": 4548,
+  "prices": 0
+ },
+ {
+  "bar": "Marathon 16th & Sansom",
+  "why": "menu_behind_click_or_image",
+  "url": "https://eatmarathon.com/#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjUxOTMiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D",
+  "status": 200,
+  "iframes": [],
+  "pdf": [
+   "https://eatmarathon.com/wp-content/uploads/2021/11/2021_Marathon_Kids_Menu.pdf",
+   "https://eatmarathon.com/wp-content/uploads/2022/02/Marathon-Desserts-Menu-2022.pdf",
+   "https://eatmarathon.com/wp-content/uploads/2023/10/Marathon-Catering-Menu-2023-24-Winter.pdf",
+   "https://eatmarathon.com/wp-content/uploads/2026/03/Marathon-Dinner-Menu-Spring-Summer-2026.pdf",
+   "https://eatmarathon.com/wp-content/uploads/2026/03/Marathon-Lunch-Menu-Spring-Summer-2026.pdf"
+  ],
+  "hh_links": [
+   "https://eatmarathon.com/#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjQ2MTciLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D",
+   "https://eatmarathon.com/#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjQ2MzMiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D",
+   "https://eatmarathon.com/#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjUxOTMiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D"
+  ],
+  "menu_links": [
+   "https://eatmarathon.com/#catering-menus",
+   "https://eatmarathon.com/#menus",
+   "https://eatmarathon.com/wp-content/uploads/2021/11/2021_Marathon_Kids_Menu.pdf",
+   "https://eatmarathon.com/wp-content/uploads/2022/02/Marathon-Desserts-Menu-2022.pdf",
+   "https://eatmarathon.com/wp-content/uploads/2023/10/Marathon-Catering-Menu-2023-24-Winter.pdf"
+  ],
+  "hh_imgs": [
+   "https://eatmarathon.com/wp-content/uploads/2026/05/Sansom-HH-SIPS-2026.jpg",
+   "https://eatmarathon.com/wp-content/uploads/2026/10/Autumn-Harvest-Brunch-Cocktail-Menu.jpg",
+   "https://eatmarathon.com/wp-content/uploads/2026/12/Daily-Lunch-Specials-December-2026-791x1024.jpg",
+   "https://eatmarathon.com/wp-content/uploads/2026/12/Daily-Dinner-Specials-December-2026-791x1024.jpg"
+  ],
+  "buttons": [
+   "Kids Menu"
+  ],
+  "plat": [
+   "elementor",
+   "wordpress"
+  ],
+  "chars": 38877,
+  "prices": 3
+ },
+ {
+  "bar": "P. J. Clarke's",
+  "why": "times_only",
+  "url": "http://pjclarkes.com/location/philadelphia/",
+  "status": 520,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [],
+  "chars": 1037,
+  "prices": 0
+ },
+ {
+  "bar": "Panorama",
+  "why": "menu_behind_click_or_image",
+  "url": "http://www.panoramawinebar.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [
+   "https://www.panoramawinebar.com/site/assets/files/1/brunch_menu_7_7.pdf",
+   "https://www.panoramawinebar.com/site/assets/files/1/cocktails_-_beer_10_19_24.pdf",
+   "https://www.panoramawinebar.com/site/assets/files/1/dinner_menu_10_17_26.pdf",
+   "https://www.panoramawinebar.com/site/assets/files/1/dolci_amaro_5x8_10_19_26.pdf",
+   "https://www.panoramawinebar.com/site/assets/files/1/featured_wine_flights_10_19_26-web.pdf"
+  ],
+  "hh_links": [
+   "https://www.panoramawinebar.com/",
+   "https://www.panoramawinebar.com/site/assets/files/1/happy_hour_menu_-_10_27_26.pdf"
+  ],
+  "menu_links": [
+   "https://www.panoramawinebar.com/",
+   "https://www.panoramawinebar.com/#menu",
+   "https://www.panoramawinebar.com/#menu-slide",
+   "https://www.panoramawinebar.com/site/assets/files/1/brunch_menu_7_7.pdf",
+   "https://www.panoramawinebar.com/site/assets/files/1/cocktails_-_beer_10_19_24.pdf"
+  ],
+  "hh_imgs": [
+   "https://www.panoramawinebar.com/site/assets/files/47335/nye.640x360.jpg?2m2oqq"
+  ],
+  "buttons": [],
+  "plat": [
+   "toast"
+  ],
+  "chars": 10051,
+  "prices": 9
+ },
+ {
+  "bar": "Pearl & Mary",
+  "why": "times_only",
+  "url": "https://www.pearlandmary.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.pearlandmary.com/menu"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 1249,
+  "prices": 0
+ },
+ {
+  "bar": "Prunella",
+  "why": "times_only",
+  "url": "https://prunellaphl.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://prunellaphl.com/menu"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 1525,
+  "prices": 0
+ },
+ {
+  "bar": "Renata's Kitchen",
+  "why": "menu_behind_click_or_image",
+  "url": "http://renatas-kitchen.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.renatas-kitchen.com/menu"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "Open Menu Close Menu",
+   "Open Menu Close Menu"
+  ],
+  "plat": [
+   "squarespace"
+  ],
+  "chars": 1165,
+  "prices": 0
+ },
+ {
+  "bar": "Rex at The Royal",
+  "why": "menu_behind_click_or_image",
+  "url": "http://www.rexphl.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://theinfatuation.com/philadelphia/guides/best-south-street-restaurants-bars",
+   "https://www.rexphl.com/menu"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "Open Menu Close Menu",
+   "Open Menu Close Menu",
+   "Weekday Happy Hour",
+   "Weekend Happy Hour",
+   "Happy Hour + Mid Day"
+  ],
+  "plat": [
+   "squarespace"
+  ],
+  "chars": 3079,
+  "prices": 1
+ },
+ {
+  "bar": "Ripplewood Whiskey & Craft",
+  "why": "menu_behind_click_or_image",
+  "url": "http://www.ripplewoodbar.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [
+   "https://www.ripplewoodbar.com/s/Happy-Hour-Menu-9225.pdf"
+  ],
+  "hh_links": [
+   "https://www.ripplewoodbar.com/s/Happy-Hour-Menu-9225.pdf"
+  ],
+  "menu_links": [
+   "https://ripplewoodbar.mobilebytes.com/menu",
+   "https://www.ripplewoodbar.com/drink",
+   "https://www.ripplewoodbar.com/s/Happy-Hour-Menu-9225.pdf"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "Open Menu Close Menu",
+   "Open Menu Close Menu"
+  ],
+  "plat": [
+   "squarespace"
+  ],
+  "chars": 647,
+  "prices": 0
+ },
+ {
+  "bar": "Sally",
+  "why": "times_only",
+  "url": "https://www.sallyphl.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [
+   "https://www.sallyphl.com/s/SALLY-BEV-MENU-s2ex.pdf",
+   "https://www.sallyphl.com/s/SALLY-DINNER-MENU-5.pdf"
+  ],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.sallyphl.com/",
+   "https://www.sallyphl.com/s/SALLY-BEV-MENU-s2ex.pdf",
+   "https://www.sallyphl.com/s/SALLY-DINNER-MENU-5.pdf"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "Open Menu Close Menu",
+   "Open Menu Close Menu"
+  ],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 507,
+  "prices": 0
+ },
+ {
+  "bar": "Southgate",
+  "why": "menu_behind_click_or_image",
+  "url": "http://www.southgatephilly.com/",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [
+   "https://www.southgatephilly.com/copy-of-beer-menu"
+  ],
+  "menu_links": [
+   "https://www.southgatephilly.com/beer",
+   "https://www.southgatephilly.com/copy-of-beer-menu",
+   "https://www.southgatephilly.com/drink",
+   "https://www.southgatephilly.com/menu"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "wix",
+   "elementor",
+   "toast"
+  ],
+  "chars": 1928,
+  "prices": 0
+ },
+ {
+  "bar": "Spice 28",
+  "why": "times_only",
+  "url": "http://www.spice28.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://spice28.com/menu"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [],
+  "chars": 2323,
+  "prices": 0
+ },
+ {
+  "bar": "Tequilas Restaurant",
+  "why": "menu_behind_click_or_image",
+  "url": "http://www.tequilasphilly.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [
+   "https://www.tequilasphilly.com/menu-1-2"
+  ],
+  "menu_links": [
+   "https://www.tequilasphilly.com/menu",
+   "https://www.tequilasphilly.com/menu-1-2"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "Open Menu Close Menu",
+   "Open Menu Close Menu"
+  ],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 3325,
+  "prices": 0
+ },
+ {
+  "bar": "The Dandelion",
+  "why": "menu_behind_click_or_image",
+  "url": "https://thedandelionpub.com/#menu-section",
+  "status": 200,
+  "iframes": [],
+  "pdf": [
+   "https://thedandelionpub.com/wp-content/uploads/2026/11/DANDE-beer-110226.pdf",
+   "https://thedandelionpub.com/wp-content/uploads/2026/12/DANDE-beverage-122126.pdf"
+  ],
+  "hh_links": [],
+  "menu_links": [
+   "https://thedandelionpub.com/#menu-section"
+  ],
+  "hh_imgs": [
+   "https://thedandelionpub.com/wp-content/uploads/2026/06/The_Dandelion_Menu_1.jpg"
+  ],
+  "buttons": [
+   "Happy Hour"
+  ],
+  "plat": [
+   "wordpress"
+  ],
+  "chars": 16769,
+  "prices": 192
+ },
+ {
+  "bar": "Triangle Tavern",
+  "why": "times_only",
+  "url": "http://www.triangletavernphilly.com/",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "http://www.triangletavernphilly.com/#menus-section",
+   "http://www.triangletavernphilly.com/#new-page-section"
+  ],
+  "hh_imgs": [
+   "https://images.squarespace-cdn.com/content/v1/55107b99e4b0519d683f027c/87735c42-9f14-44ae-8076-d9c4018154bd/Me"
+  ],
+  "buttons": [],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 4352,
+  "prices": 0
+ },
+ {
+  "bar": "Village Whiskey",
+  "why": "times_only",
+  "url": "http://www.villagewhiskey.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [
+   "https://www.villagewhiskey.com/specials/"
+  ],
+  "menu_links": [
+   "https://villagewhiskey.olo.com/menu/village-whiskey-philadelphia",
+   "https://www.villagewhiskey.com/menus/"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [],
+  "chars": 3193,
+  "prices": 2
+ },
+ {
+  "bar": "Vintage Wine Bar & Bistro",
+  "why": "times_only",
+  "url": "http://www.vintage-philadelphia.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.vintage-philadelphia.com/menus"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "wix",
+   "elementor"
+  ],
+  "chars": 729,
+  "prices": 0
+ },
+ {
+  "bar": "Wm Mulherin's Sons",
+  "why": "times_only",
+  "url": "http://www.wmmulherinssons.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.wmmulherinssons.com/restaurant/dinner",
+   "https://www.wmmulherinssons.com/restaurant/drinks"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "Menu"
+  ],
+  "plat": [
+   "toast"
+  ],
+  "chars": 1323,
+  "prices": 0
+ },
+ {
+  "bar": "Chris' Jazz Cafe",
+  "why": "times_only",
+  "url": "http://www.PhillyJazz.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.chrisjazzcafe.com/#menu-mobile",
+   "https://www.chrisjazzcafe.com/pages/food"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [],
+  "chars": 1598,
+  "prices": 0
+ },
+ {
+  "bar": "Hi-lo Taco Co.",
+  "why": "menu_behind_click_or_image",
+  "url": "https://www.hilotacoco.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.hilotacoco.com/menu"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "wix",
+   "elementor",
+   "toast"
+  ],
+  "chars": 2457,
+  "prices": 0
+ },
+ {
+  "bar": "Howl at the Moon",
+  "why": "menu_behind_click_or_image",
+  "url": "https://www.howlatthemoon.com/win-a-happy-hour-party/",
+  "status": 200,
+  "iframes": [
+   "about:blank",
+   "about:blank"
+  ],
+  "pdf": [],
+  "hh_links": [
+   "https://www.howlatthemoon.com/happy-hour-online-menu-sitemap/",
+   "https://www.howlatthemoon.com/win-a-happy-hour-party/"
+  ],
+  "menu_links": [
+   "https://home.howlatthemoon.com/drink-pink/",
+   "https://home.howlatthemoon.com/the-drinks/",
+   "https://www.howlatthemoon.com/happy-hour-online-menu-sitemap/",
+   "https://www.howlatthemoon.com/locations/",
+   "https://www.howlatthemoon.com/the-drinks/"
+  ],
+  "hh_imgs": [
+   "https://www.howlatthemoon.com/wp-content/themes/howlatthemoon/library/images/Menu-Hamburger.png"
+  ],
+  "buttons": [],
+  "plat": [
+   "wordpress"
+  ],
+  "chars": 4655,
+  "prices": 0
+ },
+ {
+  "bar": "Bar Bombón",
+  "why": "menu_behind_click_or_image",
+  "url": "http://barbombon.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [
+   "https://barbombon.com/wp-content/uploads/2025/11/MCO_BBB_PackageMenu_8.5x11-01.pdf",
+   "https://barbombon.com/wp-content/uploads/2026/04/4.14.26-MCO_BBB_2026_bbb_menu_digital_cocktails-1.pdf",
+   "https://barbombon.com/wp-content/uploads/2026/08/BBB_Dinner-Menu_DIGITAL_08.2026.pdf",
+   "https://barbombon.com/wp-content/uploads/2026/08/BBB_Happy-Hour-Menu_DIGITAL_08.2026.pdf",
+   "https://barbombon.com/wp-content/uploads/2026/08/BBB_Lunch-Menu_DIGITAL_08.2026.pdf"
+  ],
+  "hh_links": [
+   "https://barbombon.com/wp-content/uploads/2026/08/BBB_Happy-Hour-Menu_DIGITAL_08.2026.pdf"
+  ],
+  "menu_links": [
+   "https://barbombon.com/#menu",
+   "https://barbombon.com/wp-content/uploads/2025/11/MCO_BBB_PackageMenu_8.5x11-01.pdf",
+   "https://barbombon.com/wp-content/uploads/2026/04/4.14.26-MCO_BBB_2026_bbb_menu_digital_cocktails-1.pdf",
+   "https://barbombon.com/wp-content/uploads/2026/08/BBB_Dinner-Menu_DIGITAL_08.2026.pdf",
+   "https://barbombon.com/wp-content/uploads/2026/08/BBB_Happy-Hour-Menu_DIGITAL_08.2026.pdf"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "wordpress",
+   "toast"
+  ],
+  "chars": 2452,
+  "prices": 0
+ },
+ {
+  "bar": "Dizengoff",
+  "why": "times_only",
+  "url": "http://www.dizengoffphilly.com/",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.dizengoffphilly.com/menu"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "Open Menu Close Menu",
+   "Open Menu Close Menu"
+  ],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 774,
+  "prices": 0
+ },
+ {
+  "bar": "El Rey",
+  "why": "known_El Rey",
+  "url": "http://www.elreyrestaurant.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://elreyrestaurant.com/#menu-section"
+  ],
+  "hh_imgs": [
+   "https://elreyrestaurant.com/wp-content/uploads/2026/04/El_Rey_Menu_1-1.jpg"
+  ],
+  "buttons": [
+   "Happy Hour",
+   "Happy Hour"
+  ],
+  "plat": [
+   "wordpress"
+  ],
+  "chars": 6087,
+  "prices": 66
+ },
+ {
+  "bar": "Harper's Garden",
+  "why": "known_Harper",
+  "url": "https://harpersgardenphilly.com",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://www.harpersgardenphilly.com/menus"
+  ],
+  "hh_imgs": [],
+  "buttons": [],
+  "plat": [
+   "squarespace",
+   "toast"
+  ],
+  "chars": 1409,
+  "prices": 1
+ },
+ {
+  "bar": "Veda - Modern Indian Bistro",
+  "why": "known_Veda -",
+  "url": "https://vedaphilly.com/menu-new/#happyhour",
+  "status": 200,
+  "iframes": [],
+  "pdf": [],
+  "hh_links": [],
+  "menu_links": [
+   "https://vedaphilly.com/menu-new/",
+   "https://vedaphilly.com/menu-new/#content"
+  ],
+  "hh_imgs": [],
+  "buttons": [
+   "Happy Hour",
+   "Happy Hour"
+  ],
+  "plat": [
+   "elementor",
+   "wordpress",
+   "toast"
+  ],
+  "chars": 24543,
+  "prices": 25
+ }
+]

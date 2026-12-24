@@ -1051,7 +1051,7 @@ function pick(i){idx=i;const b=bars[i],f=b.form;renderList();
  document.querySelectorAll('input[name=has]').forEach(r=>r.checked=(r.value===(f.has?'yes':'no')));
  $('input_ok').checked=f.input_ok;$('url').value=f.url;$('windows').value=f.windows_text;
  $('deals_labeled').checked=f.deals_labeled;$('deals').value=f.deals_text;$('notes').value=f.notes;$('verified').checked=f.verified;
- $('from').textContent=f.from==='gold'?'Showing your saved answers.':'Prefilled from what the database holds now (made by the current model). Check every line against the real site, do not just accept it.';
+ $('from').textContent=f.from==='gold'?'Showing your saved answers.':f.from==='draft'?'Prefilled from a teacher draft (a first guess by a stronger model). Check every line against the real site, correct it, then tick verified.':'Prefilled from what the database holds now (made by the current model). Check every line against the real site, do not just accept it.';
  $('msg').textContent='';}
 $('save').onclick=async()=>{const b=bars[idx];const has=document.querySelector('input[name=has]:checked');
  const body={id:b.id,has:has?has.value==='yes':false,input_ok:$('input_ok').checked,url:$('url').value,windows_text:$('windows').value,
@@ -1064,14 +1064,17 @@ load();
 </script>"""
 
 
-def form_for(entry, gold):
-    """What the labeler shows: your saved answer if there is one, else the current DB values as a starting point."""
-    if gold:
-        return {"has": gold["has_happy_hour"], "input_ok": gold.get("input_ok", True), "url": gold.get("source_url") or "",
-                "windows_text": "\n".join(format_window_line(w) for w in gold.get("windows") or []),
-                "deals_labeled": bool(gold.get("deals_labeled")),
-                "deals_text": "\n".join(format_deal_line(d) for d in gold.get("deals") or []),
-                "notes": gold.get("notes") or "", "verified": bool(gold.get("verified")), "from": "gold"}
+def form_for(entry, gold, draft=None):
+    """What the labeler shows: your saved answer if there is one, else a teacher draft (if one was loaded
+    with --draft), else the current DB values as a starting point. A draft is never verified."""
+    rec = gold or draft
+    if rec:
+        return {"has": rec["has_happy_hour"], "input_ok": rec.get("input_ok", True), "url": rec.get("source_url") or "",
+                "windows_text": "\n".join(format_window_line(w) for w in rec.get("windows") or []),
+                "deals_labeled": bool(rec.get("deals_labeled")),
+                "deals_text": "\n".join(format_deal_line(d) for d in rec.get("deals") or []),
+                "notes": rec.get("notes") or "", "verified": bool(gold.get("verified")) if gold else False,
+                "from": "gold" if gold else "draft"}
     return {"has": entry.get("stratum") == "found", "input_ok": bool((entry.get("text") or "").strip()),
             "url": entry.get("source_url") or "",
             "windows_text": "\n".join(format_window_line(w) for w in entry.get("db_windows") or [] if w.get("start") and w.get("end")),
@@ -1129,9 +1132,14 @@ def cmd_label(args):
             if self.path == "/api/bars":
                 with lock:
                     gold = {g["id"]: g for g in read_jsonl(P("gold.jsonl"))}
+                    drafts = {}
+                    if args.draft:
+                        dpath = args.draft if os.path.isabs(args.draft) else P(args.draft)
+                        drafts = {d["id"]: d for d in read_jsonl(dpath)}
                     out = [{"id": e["id"], "bar_name": e["bar_name"], "website": e["website"], "source_url": e["source_url"],
                             "stratum": e["stratum"], "text": e.get("text") or "", "text_source": e.get("text_source"),
-                            "hh_hint": e.get("hh_hint"), "form": form_for(e, gold.get(e["id"]))} for e in sample]
+                            "hh_hint": e.get("hh_hint"), "form": form_for(e, gold.get(e["id"]), drafts.get(e["id"]))}
+                           for e in sample]
                 return self._send(200, json.dumps(out))
             self._send(404, "{}")
 
@@ -1471,9 +1479,12 @@ def _self_test():
     assert (c["tp"], c["fp"], c["fn"]) == (2, 1, 1), c
     assert c["type_ok"] == 2 and c["value_ok"] == 1 and c["full_ok"] == 1, c      # Merlot has the wrong price
     p, r, f = prf(c["tp"], c["fp"], c["fn"])
+    assert p is not None and r is not None, "tp+fp and tp+fn are both nonzero here"
     assert abs(p - 2 / 3) < 1e-9 and abs(r - 2 / 3) < 1e-9
     assert name_sim("House Margarita", "Margarita") >= NAME_MATCH and name_sim("Beer", "Wine") < NAME_MATCH
-    lo, hi = wilson(3, 10)
+    ci = wilson(3, 10)
+    assert ci is not None, "n=10 must give an interval"
+    lo, hi = ci
     assert abs(lo - 0.108) < 0.005 and abs(hi - 0.603) < 0.005 and wilson(0, 0) is None     # textbook Wilson for 3 of 10
     print("PASS deal matching: names matched loosely, wrong price counted, extra and missed deals counted")
 
@@ -1604,7 +1615,7 @@ def _self_test():
 # ── cli ──────────────────────────────────────────────────────────────────────────────────────
 def main():
     global DATA_DIR
-    ap = argparse.ArgumentParser(description=__doc__.split("Workflow")[0].strip(),
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("Workflow")[0].strip(),
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--self-test", action="store_true", help="Offline checks of the scoring math; no DB, no model.")
     ap.add_argument("--data-dir", default=None, help="Where sample/gold/cache/runs live (default: Happy Hour/bakeoff).")
@@ -1623,6 +1634,9 @@ def main():
 
     s = sub.add_parser("label", help="Open the local page where you check the answers by hand.")
     s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--draft", default=None,
+                   help="A gold-format file of first-draft answers (e.g. teacher_draft.jsonl, looked up in the data "
+                        "folder). Prefills bars you haven't saved yet, always unverified.")
     s.set_defaults(fn=cmd_label)
 
     s = sub.add_parser("run", help="Run candidate models on the sample.")

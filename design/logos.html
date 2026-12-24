@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mappy Hour logo concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+ body{margin:0;background:#E9E7F2;color:#1D1838;font:400 16px/1.5 Figtree,system-ui,sans-serif;padding:32px 20px}
+ main{max-width:1000px;margin:auto} h1{font:800 34px/1.1 "Bricolage Grotesque",sans-serif;margin:0 0 6px}
+ h2{font:800 22px/1.2 "Bricolage Grotesque",sans-serif;margin:34px 0 4px} p{margin:0 0 12px;max-width:62ch}
+ .row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:stretch}
+ .tile{border-radius:18px;display:flex;align-items:center;justify-content:center;min-height:190px;padding:20px}
+ .light{background:#fff}.dark{background:#1D1838;color:#FFF8EA}
+ .tile img{max-height:150px;max-width:100%}
+ .icons{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:18px 22px}
+ .app{width:64px;height:64px;border-radius:15px;background:#1D1838;display:grid;place-items:center}.app img{width:46px;height:46px}
+ .i32{width:32px;height:32px}.i16{width:16px;height:16px}
+ @media(max-width:700px){.row{grid-template-columns:1fr}}
+</style><main>
+<h1>Logo concepts</h1><p>Five directions, each on light and dark, with the app icon and browser tab sizes. Tell me a number, or which parts to combine.</p>
+<div id="list"></div></main>
+<script>
+const L=[
+ ["1. Five o'clock","The pin is a clock stopped at five. Says happy hour and map at once, and still reads at tab size.","1-five-oclock.svg"],
+ ["2. Pint pin","A flatter, cleaner take on your current logo: the glass ends in the pin point.","2-pint-pin.svg"],
+ ["3. Two pins","A custom wordmark where both p's are map pins. Best for the header, with 1 or 2 as the icon.","3-wordmark.svg","3-wordmark-on-dark.svg"],
+ ["4. Coaster","A bar coaster with a glass ring on it. Good for stickers, merch and the softball page.","4-coaster.svg"],
+ ["5. Four lines","One line per map (happy hour, quizzo, pool, sports) meeting at a point, like a transit map.","5-four-lines.svg"]];
+document.getElementById('list').innerHTML=L.map(([t,d,f,fd])=>`<h2>${t}</h2><p>${d}</p><div class="row">
+<div class="tile light"><img src="logos/${f}" alt="${t} on light"></div><div class="tile dark"><img src="logos/${fd||f}" alt="${t} on dark"></div>
+<div class="icons"><span class="app"><img src="logos/${fd||f}" alt=""></span><img class="i32" src="logos/${f}" alt=""><img class="i16" src="logos/${f}" alt=""></div></div>`).join('');
+</script></html>

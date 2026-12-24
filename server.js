@@ -2431,6 +2431,39 @@ app.post('/api/drawings', drawWriteLimit, async (req, res) => {
   }
 });
 
+// ─── Accounts, lists, reviews and friends (2026-12-24) ───────────────────────
+// All logic is in lib/social.js (tests: node --test lib/social.test.js). Reads and
+// writes get their own limiters keyed on clientIp(), like the admin login routes.
+const social = require('./lib/social');
+// Only bars the maps show can be starred or reviewed. The list is this server's own four feeds,
+// read back over localhost so there is one definition of "on the map".
+const { createDirectory } = require('./lib/bar-directory');
+const barDirectory = createDirectory({
+  fetchFeed: async name => {
+    const res = await fetch(`http://127.0.0.1:${PORT}/api/${name}`);
+    if (!res.ok) throw new Error(`${name} feed answered ${res.status}`);
+    return res.json();
+  },
+});
+app.use('/api/social', social.createSocialRouter({
+  store: social.mongoStore(mappyHourDb, mongoose),
+  findBar: barDirectory.find,
+  requireUser: verifyFirebaseToken,
+  optionalUser: async (req) => {
+    const header = req.headers.authorization || '';
+    if (!header.startsWith('Bearer ')) return null;
+    try { return await admin.auth().verifyIdToken(header.slice(7)); }
+    catch { return null; }
+  },
+  requireAdmin: adminAuth,
+  readLimit:  makeLimiter(120, 60_000, 'Slow down a little and try again in a minute.'),
+  writeLimit: makeLimiter(40, 60_000, 'Slow down a little and try again in a minute.'),
+  contributions: social.mongoContributions({
+    added: [Pending, PendingPoolBar],
+    edits: [PendingEdit, PendingPoolBarEdit],
+  }),
+}));
+
 // ─── Softball League ─────────────────────────────────────────────────────────
 
 const playerStatSchema = new mongoose.Schema({

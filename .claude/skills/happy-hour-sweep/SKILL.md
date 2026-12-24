@@ -16,7 +16,7 @@ must be the **valid** Atlas URI (the one in `.env` is stale; the good one is in 
 | Step | Command | Check before moving on |
 |---|---|---|
 | Offline tests | `python pass1_llm.py --self-test`, `python pass2_extract.py --self-test`, `python normalize_times.py --self-test` | All pass. Nothing touches the DB. |
-| Backend | `python pass1_llm.py --check-llm` | Ollama answers with valid structured JSON. If not: start Ollama, `ollama pull llama3.1` (or `qwen2.5`). |
+| Backend | `python pass1_llm.py --check-llm` | Ollama answers with valid structured JSON. If not: start Ollama, `ollama pull llama3.1:8b` (or `qwen2.5`). |
 | Baseline | `python pass1_llm.py --stats` | Write down found / uncertain / no_happy_hour / error and the "has start+end" count. This is what the run is compared with. |
 | Normalize existing | `python normalize_times.py --dry-run`, then ask, then run without it | Preview shows `hh_windows` fixes (multi-window bars like a late-night happy hour). Counts match what was previewed. |
 | Pass 1 preview | `python pass1_llm.py --limit 30 --neighborhood <name> --dry-run` | Decisions look right on bars Louie knows. Watch for `tier0 probe` and `menu fallback` in the output. Writes nothing. |

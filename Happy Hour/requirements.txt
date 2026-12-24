@@ -6,7 +6,7 @@ PyMuPDF>=1.23          # 'import fitz' — PDF text extraction
 
 # LLM-driven pass 1 (pass1_llm.py) talks to a backend via llm_client.py.
 # DEFAULT backend is LOCAL Ollama — free, private, NO Anthropic tokens.
-#   Install once: https://ollama.com   then:  ollama pull llama3.1
+#   Install once: https://ollama.com   then:  ollama pull llama3.1:8b
 #   (no Python package needed — llm_client calls Ollama's HTTP API with `requests`).
 #
 # Anthropic is OPTIONAL and only used if you set LLM_PROVIDER=anthropic (costs tokens).

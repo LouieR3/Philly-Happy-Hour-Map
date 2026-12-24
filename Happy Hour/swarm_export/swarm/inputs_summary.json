@@ -1,0 +1,253 @@
+{
+ "bars": 154,
+ "with_section": 90,
+ "scope": {
+  "anchored": 75,
+  "none": 64,
+  "dedicated_whole": 15
+ },
+ "neighborhoods": [
+  [
+   "Rittenhouse",
+   42
+  ],
+  [
+   "Washington Square West",
+   27
+  ],
+  [
+   "Old City",
+   10
+  ],
+  [
+   "Northern Liberties",
+   8
+  ],
+  [
+   "Fishtown - Lower Kensington",
+   8
+  ],
+  [
+   "(outside neighborhoods)",
+   7
+  ],
+  [
+   "Graduate Hospital",
+   5
+  ],
+  [
+   "University City",
+   4
+  ],
+  [
+   "Spring Garden",
+   3
+  ],
+  [
+   "Society Hill",
+   3
+  ],
+  [
+   "Center City East",
+   3
+  ],
+  [
+   "Logan Square",
+   3
+  ],
+  [
+   "Queen Village",
+   3
+  ],
+  [
+   "East Passyunk",
+   3
+  ],
+  [
+   "Pennsport",
+   2
+  ],
+  [
+   "Point Breeze",
+   2
+  ],
+  [
+   "Kensington, Old",
+   2
+  ],
+  [
+   "Newbold",
+   2
+  ],
+  [
+   "Richmond",
+   2
+  ],
+  [
+   "Bella Vista",
+   2
+  ],
+  [
+   "Passyunk Square",
+   2
+  ],
+  [
+   "Chinatown",
+   1
+  ],
+  [
+   "Cedar Park",
+   1
+  ],
+  [
+   "West Poplar",
+   1
+  ],
+  [
+   "Stadium District",
+   1
+  ],
+  [
+   "Callowhill",
+   1
+  ],
+  [
+   "Spruce Hill",
+   1
+  ],
+  [
+   "East Park",
+   1
+  ],
+  [
+   "North Central",
+   1
+  ],
+  [
+   "Kensington, West",
+   1
+  ],
+  [
+   "Girard Estates",
+   1
+  ],
+  [
+   "East Kensington",
+   1
+  ]
+ ],
+ "with_section_by_hood": [
+  [
+   "Rittenhouse",
+   25
+  ],
+  [
+   "Washington Square West",
+   14
+  ],
+  [
+   "Northern Liberties",
+   5
+  ],
+  [
+   "Old City",
+   5
+  ],
+  [
+   "(outside neighborhoods)",
+   4
+  ],
+  [
+   "Graduate Hospital",
+   3
+  ],
+  [
+   "Logan Square",
+   3
+  ],
+  [
+   "University City",
+   3
+  ],
+  [
+   "Fishtown - Lower Kensington",
+   3
+  ],
+  [
+   "Center City East",
+   2
+  ],
+  [
+   "Queen Village",
+   2
+  ],
+  [
+   "East Passyunk",
+   2
+  ],
+  [
+   "Spring Garden",
+   2
+  ],
+  [
+   "Newbold",
+   2
+  ],
+  [
+   "Richmond",
+   2
+  ],
+  [
+   "Bella Vista",
+   2
+  ],
+  [
+   "Cedar Park",
+   1
+  ],
+  [
+   "West Poplar",
+   1
+  ],
+  [
+   "Kensington, Old",
+   1
+  ],
+  [
+   "Point Breeze",
+   1
+  ],
+  [
+   "Pennsport",
+   1
+  ],
+  [
+   "East Park",
+   1
+  ],
+  [
+   "Society Hill",
+   1
+  ],
+  [
+   "North Central",
+   1
+  ],
+  [
+   "Kensington, West",
+   1
+  ],
+  [
+   "Passyunk Square",
+   1
+  ],
+  [
+   "Girard Estates",
+   1
+  ]
+ ],
+ "scope_chars": {
+  "total": 60604,
+  "max": 2990
+ }
+}
