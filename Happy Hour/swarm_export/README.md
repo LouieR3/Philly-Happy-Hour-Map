@@ -149,16 +149,16 @@ Keep `OLLAMA_MODEL` set to the winner in that window, or change `DEFAULT_OLLAMA_
 
 ## What is in this folder
 
-| Path | What |
-|---|---|
-| `swarm/` | `inputs.jsonl` (one row per bar: stored page text, section, existing items), `teacher_merged.json` (Claude drafts A, B and the 64 audited bars), `student_p3.0.json` (llama3.1:8b results), `compare_*` |
-| `p2cache/` | Raw model answers, one file per bar, so identical runs are instant |
-| `p2_student.py` | The Ollama pass. Resumes: finished bars are skipped |
-| `p2_compare.py` | Teacher vs Ollama, grouped into failure patterns |
-| `p2_packs.py`, `p2_pack.py` | Build the review packs that open in `review.py` |
-| `p2_eval2.py` | Scores a prompt and model on your corrected bars (`p2_eval.py` is the older version) |
-| `p2_prepare.py`, `p2_chunks.py`, `p2_merge.py` | Rebuild inputs and teacher answers. Only needed to start over (`p2_prepare.py` reads Mongo once) |
-| `llm_extract_v1..v5.py` | Scored prompt versions (`v2_live_backup` is 2.0, `v5` became the live 3.0) |
+| Path                                                 | What                                                                                                                                                                                                            |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `swarm/`                                           | `inputs.jsonl` (one row per bar: stored page text, section, existing items), `teacher_merged.json` (Claude drafts A, B and the 64 audited bars), `student_p3.0.json` (llama3.1:8b results), `compare_*` |
+| `p2cache/`                                         | Raw model answers, one file per bar, so identical runs are instant                                                                                                                                              |
+| `p2_student.py`                                    | The Ollama pass. Resumes: finished bars are skipped                                                                                                                                                             |
+| `p2_compare.py`                                    | Teacher vs Ollama, grouped into failure patterns                                                                                                                                                                |
+| `p2_packs.py`, `p2_pack.py`                      | Build the review packs that open in `review.py`                                                                                                                                                               |
+| `p2_eval2.py`                                      | Scores a prompt and model on your corrected bars (`p2_eval.py` is the older version)                                                                                                                          |
+| `p2_prepare.py`, `p2_chunks.py`, `p2_merge.py` | Rebuild inputs and teacher answers. Only needed to start over (`p2_prepare.py` reads Mongo once)                                                                                                              |
+| `llm_extract_v1..v5.py`                            | Scored prompt versions (`v2_live_backup` is 2.0, `v5` became the live 3.0)                                                                                                                                  |
 
 The live prompt is `../llm_extract.py` (PROMPT_VERSION 3.0).
 

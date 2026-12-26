@@ -78,7 +78,13 @@ news = pd.DataFrame({
     ]
 })
 
-result = pd.merge_asof(df.sort_values('time'), news.sort_values('time'), on='time', tolerance=pd.Timedelta('20min'), direction='backward')
+result = pd.merge_asof(
+    df.sort_values('time'), 
+    news.sort_values('time'), 
+    on='time', 
+    tolerance=pd.Timedelta('20min'), 
+    direction='backward'
+)
 print(result)
 print()
 print()

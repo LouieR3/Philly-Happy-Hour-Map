@@ -1,0 +1,470 @@
+{
+ "live|rosy-s-taco-bar-618e3a": {
+  "pred": [
+   "Negra Modelo | fixed | 5 | beer | Beer",
+   "Pacifico | fixed | 5 | beer | Beer",
+   "Modelo Especial | fixed | 5 | beer | Beer",
+   "Bowline IPA | fixed | 5 | beer | IPA",
+   "Poplar Pils | fixed | 5 | beer | Pils",
+   "CLASSIC HOUSE MARGARITA | fixed | 5 | cocktail | Margarita",
+   "Tortilla Chips | fixed | 5 | food | Chips",
+   "Choice of: Salsa Roja | fixed | 5 | food | Salsa",
+   "Salsa Verde | fixed | 5 | food | Salsa",
+   "Melted Chihuahua & Monterey | fixed | 5 | food | Cheese",
+   "Jalapeño | fixed | 5 | food | Jalapeno",
+   "Pico de Gallo | fixed | 5 | food | Pico De Gallo",
+   "Black Beans | fixed | 5 | food | Black Beans",
+   "Rosy’s WINGS | fixed | 5 | food | Wings",
+   "Half Order | fixed | 5 | food | Wings",
+   "CARNITAS TACOS | fixed | 5 | food | Tacos",
+   "Crispy Pork | fixed | 5 | food | Taco Filling",
+   "Blue Cheese Dressing | fixed | 5 | food | Dressing",
+   "QUESADILLA | fixed | 5 | food | Quesadilla",
+   "Chicken Tinga | fixed | 5 | food | Taco Filling",
+   "Shaved Radish | fixed | 5 | food | Radish",
+   "Crema | fixed | 5 | food | Crema",
+   "Queso Fresco | fixed | 5 | food | Queso Fresco",
+   "Mixed Cheeses | fixed | 5 | food | Cheese",
+   "Flour Tortilla | fixed | 5 | food | Tortilla",
+   "CHURROS | fixed | 5 | food | Churros",
+   "Pastor | fixed | 5 | food | Churros Filling",
+   "Chicken | fixed | 5 | food | Churros Filling",
+   "Chorizo | fixed | 5 | food | Churros Filling",
+   "Steak | fixed | 5 | food | Churros Filling",
+   "Mushrooms | fixed | 5 | food | Mushrooms",
+   "Cinnamon Sugar | fixed | 5 | food | Sugar",
+   "Dulce de Leche | fixed | 5 | food | Dulce De Leche",
+   "Chocolate | fixed | 5 | food | Chocolate"
+  ],
+  "dropped": []
+ },
+ "live+refine|rosy-s-taco-bar-618e3a": {
+  "pred": [
+   "Negra Modelo | fixed | 5 | beer | Dark Lager",
+   "Pacifico | fixed | 5 | beer | Lager",
+   "Modelo Especial | fixed | 5 | beer | Lager",
+   "Bowline IPA | fixed | 5 | beer | IPA",
+   "Poplar Pils | fixed | 5 | beer | Pilsner",
+   "CLASSIC HOUSE MARGARITA | fixed | 5 | cocktail | Margarita",
+   "Tortilla Chips | fixed | 5 | food | Chips",
+   "Salsa Verde | fixed | 5 | food | Salsa",
+   "Melted Chihuahua & Monterey | fixed | 5 | food | Cheese",
+   "Jalapeño | fixed | 5 | food | Jalapeno",
+   "Pico de Gallo | fixed | 5 | food | Pico De Gallo",
+   "Black Beans | fixed | 5 | food | Black Beans",
+   "Rosy’s WINGS | fixed | 5 | food | Wings",
+   "Half Order | fixed | 5 | food | Wings",
+   "CARNITAS TACOS | fixed | 5 | food | Tacos",
+   "Crispy Pork | fixed | 5 | food | Taco Filling",
+   "Blue Cheese Dressing | fixed | 5 | food | Dressing",
+   "QUESADILLA | fixed | 5 | food | Quesadilla",
+   "Chicken Tinga | fixed | 5 | food | Taco Filling",
+   "Shaved Radish | fixed | 5 | food | Radish",
+   "Crema | fixed | 5 | food | Crema",
+   "Queso Fresco | fixed | 5 | food | Queso Fresco",
+   "Mixed Cheeses | fixed | 5 | food | Cheese",
+   "Flour Tortilla | fixed | 5 | food | Tortilla",
+   "CHURROS | fixed | 5 | food | Churros",
+   "Pastor | fixed | 5 | food | Churros Filling",
+   "Chicken | fixed | 5 | food | Churros Filling",
+   "Chorizo | fixed | 5 | food | Churros Filling",
+   "Steak | fixed | 5 | food | Churros Filling",
+   "Mushrooms | fixed | 5 | food | Mushrooms",
+   "Cinnamon Sugar | fixed | 5 | food | Sugar",
+   "Dulce de Leche | fixed | 5 | food | Dulce De Leche",
+   "Chocolate | fixed | 5 | food | Chocolate"
+  ],
+  "dropped": [
+   [
+    "Choice of: Salsa Roja",
+    "description_fragment"
+   ]
+  ]
+ },
+ "live+heur|rosy-s-taco-bar-618e3a": {
+  "pred": [
+   "Negra Modelo | fixed | 5 | beer | Dark Lager",
+   "Pacifico | fixed | 5 | beer | Lager",
+   "Modelo Especial | fixed | 5 | beer | Lager",
+   "Bowline IPA | fixed | 5 | beer | IPA",
+   "Poplar Pils | fixed | 5 | beer | Pilsner",
+   "CLASSIC HOUSE MARGARITA | fixed | 5 | cocktail | Margarita",
+   "Tortilla Chips | fixed | 5 | food | Chips",
+   "Salsa Verde | fixed | 5 | food | Salsa",
+   "Melted Chihuahua & Monterey | fixed | 5 | food | Cheese",
+   "Jalapeño | fixed | 5 | food | Jalapeno",
+   "Pico de Gallo | fixed | 5 | food | Pico De Gallo",
+   "Black Beans | fixed | 5 | food | Black Beans",
+   "Rosy’s WINGS | fixed | 5 | food | Wings",
+   "Half Order | fixed | 5 | food | Wings",
+   "CARNITAS TACOS | fixed | 5 | food | Tacos",
+   "Crispy Pork | fixed | 5 | food | Taco Filling",
+   "Blue Cheese Dressing | fixed | 5 | food | Dressing",
+   "QUESADILLA | fixed | 5 | food | Quesadilla",
+   "Chicken Tinga | fixed | 5 | food | Taco Filling",
+   "Shaved Radish | fixed | 5 | food | Radish",
+   "Crema | fixed | 5 | food | Crema",
+   "Queso Fresco | fixed | 5 | food | Queso Fresco",
+   "Mixed Cheeses | fixed | 5 | food | Cheese",
+   "Flour Tortilla | fixed | 5 | food | Tortilla",
+   "CHURROS | fixed | 5 | food | Churros",
+   "Pastor | fixed | 5 | food | Churros Filling",
+   "Chicken | fixed | 5 | food | Churros Filling",
+   "Chorizo | fixed | 5 | food | Churros Filling",
+   "Steak | fixed | 5 | food | Churros Filling",
+   "Mushrooms | fixed | 5 | food | Mushrooms",
+   "Cinnamon Sugar | fixed | 5 | food | Sugar",
+   "Dulce de Leche | fixed | 5 | food | Dulce De Leche",
+   "Chocolate | fixed | 5 | food | Chocolate"
+  ],
+  "dropped": []
+ },
+ "heur-only|rosy-s-taco-bar-618e3a": {
+  "pred": [],
+  "dropped": []
+ },
+ "live|bud-marilyn-s-d18939": {
+  "pred": [
+   "rotating local craft ale | fixed | 5 | beer | Ale",
+   "house red or white | fixed | 7 | wine | White",
+   "spring mule | fixed | 8 | seltzer | Seltzer",
+   "old fashioned | fixed | 8 | cocktail | Old Fashioned",
+   "cocktail pouch of the day | fixed | 10 | cocktail | Cocktail"
+  ],
+  "dropped": []
+ },
+ "live+refine|bud-marilyn-s-d18939": {
+  "pred": [
+   "rotating local craft ale | fixed | 5 | beer | Ale",
+   "house red or white | fixed | 7 | wine | Wine",
+   "spring mule | fixed | 8 | seltzer | Hard Seltzer",
+   "old fashioned | fixed | 8 | cocktail | Old Fashioned",
+   "cocktail pouch of the day | fixed | 10 | cocktail | Signature Cocktail"
+  ],
+  "dropped": []
+ },
+ "live+heur|bud-marilyn-s-d18939": {
+  "pred": [
+   "rotating local craft ale | fixed | 5 | beer | Ale",
+   "house red or white | fixed | 7 | wine | Wine",
+   "spring mule | fixed | 8 | seltzer | Hard Seltzer",
+   "old fashioned | fixed | 8 | cocktail | Old Fashioned",
+   "cocktail pouch of the day | fixed | 10 | cocktail | Signature Cocktail",
+   "MONDAY TO FRIDAY, 5PM TO 7PM | fixed | 5 | other | Monday To Friday 5Pm To 7Pm",
+   "Photos | fixed | 1 | other | Photos"
+  ],
+  "dropped": []
+ },
+ "heur-only|bud-marilyn-s-d18939": {
+  "pred": [
+   "MONDAY TO FRIDAY, 5PM TO 7PM | fixed | 5 | other | Monday To Friday 5Pm To 7Pm",
+   "house red or white | fixed | 7 | wine | White",
+   "spring mule | fixed | 8 | cocktail | Spring Mule",
+   "old fashioned | fixed | 8 | cocktail | Old Fashioned",
+   "cocktail pouch of the day | fixed | 10 | other | Cocktail Pouch Of Day",
+   "Photos | fixed | 1 | other | Photos"
+  ],
+  "dropped": []
+ },
+ "live|el-rey-a09ba5": {
+  "pred": [
+   "Esquites Popcorn | fixed | 2 | food | Esquites Popcorn",
+   "Chips & Salsa | fixed | 4 | food | Chips And Salsa",
+   "Street Corn | fixed | 4 | food | Street Corn",
+   "Botana 'Small Bites' | fixed | 4 | food | Botana Small Bites",
+   "Veggie Taco | fixed | 4 | food | Veggie Taco",
+   "Veggie Empanadas | fixed | 6 | food | Veggie Empanadas"
+  ],
+  "dropped": []
+ },
+ "live+refine|el-rey-a09ba5": {
+  "pred": [
+   "Esquites Popcorn | fixed | 2 | food | Esquites Popcorn",
+   "Chips & Salsa | fixed | 4 | food | Chips And Salsa",
+   "Street Corn | fixed | 4 | food | Street Corn",
+   "Botana 'Small Bites' | fixed | 4 | food | Botana Small Bites",
+   "Veggie Taco | fixed | 4 | food | Veggie Taco",
+   "Veggie Empanadas | fixed | 6 | food | Veggie Empanadas"
+  ],
+  "dropped": []
+ },
+ "live+heur|el-rey-a09ba5": {
+  "pred": [
+   "Esquites Popcorn | fixed | 2 | food | Esquites Popcorn",
+   "Chips & Salsa | fixed | 4 | food | Chips And Salsa",
+   "Street Corn | fixed | 4 | food | Street Corn",
+   "Botana 'Small Bites' | fixed | 4 | food | Botana Small Bites",
+   "Veggie Taco | fixed | 4 | food | Veggie Taco",
+   "Veggie Empanadas | fixed | 6 | food | Veggie Empanadas",
+   "Chicken Taco | fixed | 4 | food | Food",
+   "Carnitas Taco | fixed | 4 | food | Food",
+   "Fish Taco | fixed | 6 | food | Food",
+   "Eggplant Enchilada | fixed | 6 | other | Eggplant Enchilada",
+   "Quesadilla Gringa | fixed | 6 | other | Quesadilla Gringa",
+   "Spiced Wings | fixed | 8 | food | Food",
+   "Tecate Cans | fixed | 4 | beer | Beer",
+   "Modelo Especial Draft | fixed | 5 | beer | Beer",
+   "Classic Margarita | fixed | 6 | cocktail | Margarita",
+   "Flavored Margarita del Dia | fixed | 6 | cocktail | Margarita"
+  ],
+  "dropped": []
+ },
+ "heur-only|el-rey-a09ba5": {
+  "pred": [
+   "Esquites Popcorn | fixed | 2 | other | Esquites Popcorn",
+   "Chips & Salsa | fixed | 4 | other | Chips & Salsa",
+   "Street Corn | fixed | 4 | other | Street Corn",
+   "Botana 'Small Bites' | fixed | 4 | food | Food",
+   "Veggie Taco | fixed | 4 | food | Food",
+   "Veggie Empanadas | fixed | 6 | other | Veggie Empanadas",
+   "Chicken Taco | fixed | 4 | food | Food",
+   "Carnitas Taco | fixed | 4 | food | Food",
+   "Fish Taco | fixed | 6 | food | Food",
+   "Eggplant Enchilada | fixed | 6 | other | Eggplant Enchilada",
+   "Quesadilla Gringa | fixed | 6 | other | Quesadilla Gringa",
+   "Spiced Wings | fixed | 8 | food | Food",
+   "Tecate Cans | fixed | 4 | beer | Beer",
+   "Modelo Especial Draft | fixed | 5 | beer | Beer",
+   "Classic Margarita | fixed | 6 | cocktail | Margarita",
+   "Flavored Margarita del Dia | fixed | 6 | cocktail | Margarita"
+  ],
+  "dropped": []
+ },
+ "live|harper-s-garden-9440c6": {
+  "pred": [],
+  "dropped": []
+ },
+ "live+refine|harper-s-garden-9440c6": {
+  "pred": [],
+  "dropped": []
+ },
+ "live+heur|harper-s-garden-9440c6": {
+  "pred": [],
+  "dropped": []
+ },
+ "heur-only|harper-s-garden-9440c6": {
+  "pred": [],
+  "dropped": []
+ },
+ "live|grandmas-philly-15d6f9": {
+  "pred": [
+   "Satay Skewers (2) | fixed | 8 | food | Satay Skewers",
+   "Pork Dumplings (4) | fixed | 8 | food | Pork Dumplings",
+   "Grandma’s Meatballs (5) | fixed | 8 | food | Grandma’s Meatballs",
+   "Spring Rolls (2) | fixed | 8 | food | Spring Rolls",
+   "Grandma’s Lychee | fixed | 9 | cocktail | Lychee Cocktail",
+   "Grandma’s Old Fashion | fixed | 9 | cocktail | Old Fashion Cocktail",
+   "Seasonal Sangria | fixed | 9 | wine | Sangria",
+   "Singha | fixed | 6 | beer | Singha",
+   "Heineken | fixed | 6 | beer | Heineken",
+   "Tröegs Sunshine Pilsner | fixed | 6 | beer | Pilsner"
+  ],
+  "dropped": []
+ },
+ "live+refine|grandmas-philly-15d6f9": {
+  "pred": [
+   "Satay Skewers (2) | fixed | 8 | food | Satay Skewers",
+   "Pork Dumplings (4) | fixed | 8 | food | Pork Dumplings",
+   "Grandma’s Meatballs (5) | fixed | 8 | food | Grandma’s Meatballs",
+   "Spring Rolls (2) | fixed | 8 | food | Spring Rolls",
+   "Grandma’s Lychee | fixed | 9 | cocktail | Signature Cocktail",
+   "Grandma’s Old Fashion | fixed | 9 | cocktail | Old Fashioned",
+   "Seasonal Sangria | fixed | 9 | wine | Sangria",
+   "Singha | fixed | 6 | beer | Lager",
+   "Heineken | fixed | 6 | beer | Lager",
+   "Tröegs Sunshine Pilsner | fixed | 6 | beer | Pilsner"
+  ],
+  "dropped": []
+ },
+ "live+heur|grandmas-philly-15d6f9": {
+  "pred": [
+   "Satay Skewers (2) | fixed | 8 | food | Satay Skewers",
+   "Pork Dumplings (4) | fixed | 8 | food | Pork Dumplings",
+   "Grandma’s Meatballs (5) | fixed | 8 | food | Grandma’s Meatballs",
+   "Spring Rolls (2) | fixed | 8 | food | Spring Rolls",
+   "Grandma’s Lychee | fixed | 9 | cocktail | Signature Cocktail",
+   "Grandma’s Old Fashion | fixed | 9 | cocktail | Old Fashioned",
+   "Seasonal Sangria | fixed | 9 | wine | Sangria",
+   "Singha | fixed | 6 | beer | Lager",
+   "Heineken | fixed | 6 | beer | Lager",
+   "Tröegs Sunshine Pilsner | fixed | 6 | beer | Pilsner",
+   "SUN | fixed | 8 | other | Sun",
+   "C o c k t a i l s | fixed | 9 | other | C O C K T I L S",
+   "b e e r | fixed | 6 | other | B E E R"
+  ],
+  "dropped": []
+ },
+ "heur-only|grandmas-philly-15d6f9": {
+  "pred": [
+   "SUN | fixed | 8 | other | Sun",
+   "C o c k t a i l s | fixed | 9 | other | C O C K T I L S",
+   "b e e r | fixed | 6 | other | B E E R"
+  ],
+  "dropped": []
+ },
+ "live|ryan-s-pub-84f821": {
+  "pred": [
+   "10 wings | fixed | 8 | food | Wings"
+  ],
+  "dropped": []
+ },
+ "live+refine|ryan-s-pub-84f821": {
+  "pred": [
+   "10 wings | fixed | 8 | food | Wings"
+  ],
+  "dropped": []
+ },
+ "live+heur|ryan-s-pub-84f821": {
+  "pred": [
+   "10 wings | fixed | 8 | food | Wings",
+   "Traditional Cut | fixed | 29 | other | Traditional Cut",
+   "Cattleman’s Extra Generous Cut | fixed | 24 | other | Cattleman S Extra Generous Cut"
+  ],
+  "dropped": []
+ },
+ "heur-only|ryan-s-pub-84f821": {
+  "pred": [
+   "Traditional Cut | fixed | 29 | other | Traditional Cut",
+   "Cattleman’s Extra Generous Cut | fixed | 24 | other | Cattleman S Extra Generous Cut"
+  ],
+  "dropped": []
+ },
+ "live|charlie-was-a-sinner-02b4dd": {
+  "pred": [
+   "red | fixed | 10 | wine | Red Wine",
+   "white | fixed | 10 | wine | White",
+   "CAULIFLOWER CRUDO | fixed | 6 | food | Cauliflower Crud",
+   "CRISPY ‘CRAB’ SPRING ROLL | fixed | 7 | food | Crispy Crab Spring Roll",
+   "CURRIED SWEET PEA & POTATO EMPANADA | fixed | 7 | food | Curried Sweet Pea And Potato Empanada",
+   "CRISPY SQUASH BLOSSOM | fixed | 8 | food | Crispy Squash Blossom"
+  ],
+  "dropped": [
+   [
+    "bitburger pilsner",
+    "number_not_in_text"
+   ],
+   [
+    "von trap dunkel lager",
+    "number_not_in_text"
+   ]
+  ]
+ },
+ "live+refine|charlie-was-a-sinner-02b4dd": {
+  "pred": [
+   "red | fixed | 10 | wine | Red",
+   "white | fixed | 10 | wine | White",
+   "CAULIFLOWER CRUDO | fixed | 6 | food | Cauliflower Crud",
+   "CRISPY ‘CRAB’ SPRING ROLL | fixed | 7 | food | Crispy Crab Spring Roll",
+   "CURRIED SWEET PEA & POTATO EMPANADA | fixed | 7 | food | Curried Sweet Pea And Potato Empanada",
+   "CRISPY SQUASH BLOSSOM | fixed | 8 | food | Crispy Squash Blossom"
+  ],
+  "dropped": [
+   [
+    "bitburger pilsner",
+    "number_not_in_text"
+   ],
+   [
+    "von trap dunkel lager",
+    "number_not_in_text"
+   ]
+  ]
+ },
+ "live+heur|charlie-was-a-sinner-02b4dd": {
+  "pred": [
+   "red | fixed | 10 | wine | Red",
+   "white | fixed | 10 | wine | White",
+   "CAULIFLOWER CRUDO | fixed | 6 | food | Cauliflower Crud",
+   "CRISPY ‘CRAB’ SPRING ROLL | fixed | 7 | food | Crispy Crab Spring Roll",
+   "CURRIED SWEET PEA & POTATO EMPANADA | fixed | 7 | food | Curried Sweet Pea And Potato Empanada",
+   "CRISPY SQUASH BLOSSOM | fixed | 8 | food | Crispy Squash Blossom",
+   "H | WINE | fixed | 10 | wine | Wine",
+   "M | CURRIED SWEET PEA & POTATO EMPANADA | fixed | 7 | other | M Curried Sweet Pea & Potato Empanada",
+   "FIRE ROASTED OYSTER MUSHROOM | fixed | 6 | food | Food"
+  ],
+  "dropped": []
+ },
+ "heur-only|charlie-was-a-sinner-02b4dd": {
+  "pred": [
+   "H | WINE | fixed | 10 | wine | Wine",
+   "CAULIFLOWER CRUDO | fixed | 6 | other | Cauliflower Crudo",
+   "CRISPY ‘CRAB’ SPRING ROLL | fixed | 7 | other | Crispy Crab Spring Roll",
+   "M | CURRIED SWEET PEA & POTATO EMPANADA | fixed | 7 | other | M Curried Sweet Pea & Potato Empanada",
+   "CRISPY SQUASH BLOSSOM | fixed | 8 | other | Crispy Squash Blossom",
+   "FIRE ROASTED OYSTER MUSHROOM | fixed | 6 | food | Food"
+  ],
+  "dropped": []
+ },
+ "live|santucci-s-original-square-pizza-21ab15": {
+  "pred": [
+   "Draft Beer | off | 2 | beer | Draft Beer",
+   "Wine | off | 2 | wine | Wine",
+   "Signature Cocktails | off | 2 | cocktail | Signature Cocktails",
+   "Green Tea Shots | off | 3 | seltzer | Green Tea Shots",
+   "Personal Pizzas | off | 3 | food | Personal Pizzas",
+   "Starters and Sides | off | 3 | food | Starters and Sides",
+   "House Wine | fixed | 6 | wine | House Wine",
+   "City Wide - Yuengling Bottle & Well Shot | fixed | 6 | beer | City Wide - Yuengling Bottle & Well Shot",
+   "Margaritas | fixed | 5 | cocktail | Margarita",
+   "Broad Street Tea | fixed | 5 | seltzer | Broad Street Tea"
+  ],
+  "dropped": []
+ },
+ "live+refine|santucci-s-original-square-pizza-21ab15": {
+  "pred": [
+   "Draft Beer | off | 2 | beer | Beer",
+   "Wine | off | 2 | wine | Wine",
+   "Signature Cocktails | off | 2 | cocktail | Signature Cocktail",
+   "Green Tea Shots | off | 3 | seltzer | Hard Seltzer",
+   "Personal Pizzas | off | 3 | food | Personal Pizzas",
+   "Starters and Sides | off | 3 | food | Starters and Sides",
+   "House Wine | fixed | 6 | wine | Wine",
+   "City Wide - Yuengling Bottle & Well Shot | fixed | 6 | spirit | Well Drink",
+   "Margaritas | fixed | 5 | cocktail | Margarita",
+   "Broad Street Tea | fixed | 5 | seltzer | Hard Seltzer"
+  ],
+  "dropped": []
+ },
+ "live+heur|santucci-s-original-square-pizza-21ab15": {
+  "pred": [
+   "Draft Beer | off | 2 | beer | Beer",
+   "Wine | off | 2 | wine | Wine",
+   "Signature Cocktails | off | 2 | cocktail | Signature Cocktail",
+   "Green Tea Shots | off | 3 | seltzer | Hard Seltzer",
+   "Personal Pizzas | off | 3 | food | Personal Pizzas",
+   "Starters and Sides | off | 3 | food | Starters and Sides",
+   "House Wine | fixed | 6 | wine | Wine",
+   "City Wide - Yuengling Bottle & Well Shot | fixed | 6 | spirit | Well Drink",
+   "Margaritas | fixed | 5 | cocktail | Margarita",
+   "Broad Street Tea | fixed | 5 | seltzer | Hard Seltzer",
+   "beer, Wine, and Signature Cocktails | off | 2 | wine | Wine",
+   "personal pies, all starters and sides | off | 3 | other | Personal Pies All Starters And Sides",
+   "Draft Beer & Mocktails | off | 2 | other | Beer & Mocktails",
+   "City Wide | fixed | 6 | other | City Wide",
+   "Select Starters & Sides | off | 2 | other | Select Starters & Sides"
+  ],
+  "dropped": []
+ },
+ "heur-only|santucci-s-original-square-pizza-21ab15": {
+  "pred": [
+   "beer, Wine, and Signature Cocktails | off | 2 | wine | Wine",
+   "personal pies, all starters and sides | off | 3 | other | Personal Pies All Starters And Sides",
+   "Green Tea Shots | fixed | 3 | other | Green Tea Shots",
+   "Draft Beer & Mocktails | off | 2 | other | Beer & Mocktails",
+   "Margaritas | fixed | 5 | cocktail | Margarita",
+   "Broad Street Tea | fixed | 5 | other | Broad Street Tea",
+   "House Wine | fixed | 6 | wine | Wine",
+   "City Wide | fixed | 6 | other | City Wide",
+   "Select Starters & Sides | off | 2 | other | Select Starters & Sides",
+   "Personal Pizzas | off | 3 | food | Food"
+  ],
+  "dropped": []
+ },
+ "live|renata-s-kitchen-5f5f67": {
+  "pred": [],
+  "dropped": []
+ },
+ "live+refine|renata-s-kitchen-5f5f67": {
+  "pred": [],
+  "dropped": []
+ }
+}
