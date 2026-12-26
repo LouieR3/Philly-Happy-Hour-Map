@@ -3,7 +3,16 @@
 (function () {
   const esc = window.mhEsc;
   const $ = s => document.querySelector(s);
-  const CAT = { overall: 'Overall', hh: 'Happy hour', qz: 'Quizzo', pl: 'Pool', sp: 'Sports' };
+  // The two things a rating can be about: the bar itself (amber), or the one part of it a map is for (each its own color).
+  // Each has a name, an icon and a color, set by .cat-* in app.css, so nobody rates the wrong one.
+  const CAT = { overall: 'The bar', hh: 'Happy hour', qz: 'Quizzo', pl: 'Pool', sp: 'Sports' };
+  const ASK = {
+    overall: ['Rate the bar itself', 'Drinks, food, service and the room', 'What is this place like? (optional)', 'bar rating'],
+    hh: ['Rate the happy hour', 'The deals, the choice and the hours', 'How are the deals? (optional)', 'happy hour rating'],
+    qz: ['Rate the quizzo', 'The host, the questions, the crowd and the prizes', 'How was the quizzo? (optional)', 'quizzo rating'],
+    pl: ['Rate the pool', 'The tables, the cues, the price and the wait', 'How are the tables? (optional)', 'pool rating'],
+    sp: ['Rate it for watching a game', 'The screens, the sound and the crowd', 'What is game day like? (optional)', 'sports rating'],
+  };
   const KINDS = [['star', 'Star', 'starred'], ['save', 'Save', 'saved'], ['wishlist', 'Wishlist', 'wishlisted']];
   const A = window.MappyAccount, H = window.MappyHoods, Cheer = window.Cheer;   // who, what they collected, and the rewards
   // The stars are one masked strip filled from the left, so a half is exactly half.
@@ -31,7 +40,8 @@
     if ($('#panel').open) paintPanel();
   });
   const WORDS = { star: ['Starred', 'Star removed'], save: ['Saved', 'No longer saved'], wishlist: ['On your wishlist', 'Off your wishlist'] };
-  const cardOf = item => $('#list').querySelector(`.card[data-id="${item.id}"]`);
+  // Where this bar is open right now: its sheet on a phone, its card in the list otherwise.
+  const cardOf = item => $('#bar[open]')?.querySelector(`[data-id="${item.id}"]`) || $('#list').querySelector(`.card[data-id="${item.id}"]`);
   A.on('mark', ({ item, kind, on, undone }) => {
     hooks.onChange?.();
     paintCollect();
@@ -49,10 +59,11 @@
     const el = $('#collect'); if (!el) return;
     el.hidden = !A.available;
     const p = A.me && A.progress();
-    if (!p) { el.textContent = A.user ? 'Your collection' : 'Start your collection'; return; }
-    if (!el.querySelector('b')) el.innerHTML = '<b>0</b> <span></span>';
+    if (!p) { el.innerHTML = `<span class="long">${A.user ? 'Your collection' : 'Start your collection'}</span><span class="short">Collect</span>`; return; }
+    if (!el.querySelector('b')) el.innerHTML = '<b>0</b> <span class="of"></span><span class="long"> collected</span>';
     Cheer.count(el.querySelector('b'), p.have);
-    el.querySelector('span').textContent = `of ${p.total} collected`;
+    el.querySelector('.of').textContent = `of ${p.total}`;
+    el.setAttribute('aria-label', `${p.have} of ${p.total} bars collected`);
   }
 
   // ── what the map and cards ask ──
@@ -62,15 +73,37 @@
     const v = match(A.summary, item), cell = v && (v.ratings[line] || v.ratings.overall);
     const own = A.markOf(item);
     const friends = [...new Set(matchAll(friendIndex, item).map(x => x.friend.display_name))];
+    const rated = S.ratings(item).map(r => `<span class="cat cat-${r.category}">${CAT[r.category]} ${+r.rating}</span>`);
     const tags = [
       ...KINDS.filter(([k]) => own?.[k]).map(([, , word]) => word[0].toUpperCase() + word.slice(1)),
       ...(friends.length ? [`${esc(friends.slice(0, 2).join(' and '))}${friends.length > 2 ? ` and ${friends.length - 2} more` : ''} on this`] : []),
     ];
     return {
-      score: cell ? `<span class="score"><b>★ ${cell.avg}</b> (${cell.n})</span>` : '',
-      tags: tags.length ? `<div class="mine">${tags.map(t => `<span>${t}</span>`).join('')}</div>` : '',
+      score: cell ? `<span class="score cat-${v.ratings[line] ? line : 'overall'}"><b>★ ${cell.avg}</b> (${cell.n})</span>` : '',
+      tags: tags.length || rated.length ? `<div class="mine">${rated.join('')}${tags.map(t => `<span>${t}</span>`).join('')}</div>` : '',
     };
   };
+
+  // ── what this person has rated ──
+  const byPart = (a, b) => Object.keys(CAT).indexOf(a.category) - Object.keys(CAT).indexOf(b.category);
+  S.CAT = CAT;
+  S.ratings = item => A.reviewsOf(item).sort(byPart);
+  // The pin of a rated bar: one number per part, each in its part's color with its icon.
+  S.pinHtml = ratings => ratings.map(r => `<b class="cat cat-${r.category}">${+r.rating}</b>`).join('');
+  // Every bar this person rated on any map, latest first: [{ n, p, slug, reviews }].
+  S.reviewed = () => {
+    const bars = [];
+    for (const r of [...(A.me?.reviews || [])].sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))) {
+      let b = bars.find(x => A.near(r, x));
+      if (!b) bars.push(b = { n: r.name, p: [r.lat, r.lng], slug: r.slug, reviews: [] });
+      b.reviews.push(r);
+    }
+    bars.forEach(b => b.reviews.sort(byPart));
+    return bars;
+  };
+  S.reviewedCard = (bar, i) => `<li class="card in" data-reviewed="${i}" tabindex="0"><h2>${esc(bar.n)}</h2>${bar.reviews.map(r => `<div class="said cat-${r.category}">
+    <span class="cat cat-${r.category}">${CAT[r.category]}</span>${stars(+r.rating)}<small>${ago(r.updated_at)}</small>${r.text ? `<p>${esc(r.text)}</p>` : ''}</div>`).join('')}</li>`;
+  S.ratePart = (item, category) => rating.set(item.id, category);
 
   S.marksHtml = item => {
     if (!S.available) return '';
@@ -87,26 +120,31 @@
     return drafts.get(key);
   }
 
-  S.reviewsHtml = (item, line) => {
+  S.reviewsHtml = item => {
     if (!S.available) return '';
     const venue = match(A.summary, item);
     const got = venue && reviews.get(venue.venue_id);
     if (venue && (!got || stale.has(venue.venue_id))) loadReviews(venue.venue_id);
-    const list = !venue ? '' : !got ? '<p class="soft">Loading reviews</p>' : got.reviews.map(r => `<article class="review">
-        <header><span>${esc(r.author.display_name)} <small>@${esc(r.author.handle)}${r.friend ? ', friend' : ''}</small></span><small>${CAT[r.category]}, ${ago(r.updated_at)}</small></header>
-        ${stars(+r.rating)}${r.text ? `<p>${esc(r.text)}</p>` : ''}
+    const list = !venue ? '' : !got ? '<p class="soft">Loading reviews</p>' : got.reviews.map(r => `<article class="review cat-${r.category}">
+        <header><span>${esc(r.author.display_name)} <small>@${esc(r.author.handle)}${r.friend ? ', friend' : ''}</small></span><small>${ago(r.updated_at)}</small></header>
+        <span class="cat cat-${r.category}">${CAT[r.category]}</span> ${stars(+r.rating)}${r.text ? `<p>${esc(r.text)}</p>` : ''}
         ${r.mine ? `<button data-delete-review="${esc(r.id)}">Delete my review</button>` : ''}</article>`).join('');
-    let form = '<p class="soft"><a href="#" data-signin role="button">Sign in</a> to rate this bar.</p>';
-    if (S.user) {
-      const d = draftFor(item, line);
-      form = `<div class="review-form">
-        ${picker(d.rating)}
-        <select data-draft="category" aria-label="What you are rating">${[...new Set(['overall', line])].map(c => `<option value="${c}"${c === d.category ? ' selected' : ''}>${CAT[c]}</option>`).join('')}</select>
-        <textarea data-draft="text" maxlength="500" placeholder="What should people know? (optional)" aria-label="Your review">${esc(d.text)}</textarea>
-        <p class="soft">Posts publicly as ${esc(S.me?.profile.display_name || '')} @${esc(S.me?.profile.handle || '')}. Change the name under your account.</p>
-        <button class="btn primary small" data-post>${d.old ? 'Update review' : 'Post review'}</button></div>`;
-    }
-    return `<div class="reviews"><h3>Reviews</h3>${list}${venue ? '' : '<p class="soft">No reviews yet. Yours would be the first.</p>'}${form}</div>`;
+    return `<div class="reviews"><h3>Reviews</h3>${list || '<p class="soft">No reviews yet. Yours would be the first.</p>'}</div>`;
+  };
+
+  // The rating box: say which part first, then the stars. The words only appear once there is a rating.
+  S.rateHtml = (item, line) => {
+    if (!S.available) return '';
+    const d = draftFor(item, line), c = d.category, [title, about, hint, noun] = ASK[c];
+    const part = k => {
+      const had = A.reviewOf(item, k);
+      return `<button data-part="${k}" class="cat-${k}" aria-pressed="${k === c}"><span class="cat cat-${k}">${CAT[k]}</span><small>${had ? `You gave it ${+had.rating}` : 'Not rated yet'}</small></button>`;
+    };
+    return `<section class="rate cat-${c}" aria-label="Your rating"><div class="parts" role="group" aria-label="What are you rating?">${[...new Set(['overall', line])].map(part).join('')}</div>
+      <h3>${title}</h3><p class="soft">${about}</p>${picker(d.rating)}
+      ${S.user && d.rating ? `<textarea data-draft="text" maxlength="500" rows="3" placeholder="${hint}" aria-label="Your review">${esc(d.text)}</textarea>
+        <button class="btn wide" data-post>${d.old ? 'Update' : 'Post'} ${noun}</button>
+        <p class="soft">Public, as ${esc(S.me?.profile.display_name || '')} @${esc(S.me?.profile.handle || '')}</p>` : ''}</section>`;
   };
 
   const loading = new Set();
@@ -132,15 +170,21 @@
 
   // Clicks inside a card. Returns true when this module dealt with it.
   S.cardClick = (e, item, line) => {
-    const el = e.target.closest('[data-mark],[data-rate],[data-post],[data-delete-review],[data-signin]');
-    if (!el) return !!e.target.closest('.reviews');          // typing and picking must not fold the card
+    const el = e.target.closest('[data-mark],[data-rate],[data-part],[data-post],[data-delete-review]');
+    if (!el) return !!e.target.closest('.reviews,.rate');    // typing and picking must not fold the card
     if (el.dataset.mark) { const kind = el.dataset.mark; if (needUser(() => A.toggle(item, kind, true), 'Sign in to start your collection.')) A.toggle(item, kind); }
-    else if (el.hasAttribute('data-signin')) { e.preventDefault(); needUser(); }
+    else if (el.dataset.part) { rating.set(item.id, el.dataset.part); hooks.onChange?.(); }
     else if (el.dataset.rate) {
-      draftFor(item, line).rating = +el.dataset.rate; hooks.onChange?.();
-      const pick = cardOf(item)?.querySelector('.pick');
-      Cheer.fill(pick?.querySelector('.stars'), +el.dataset.rate * 20);
-      Cheer.pop(pick);
+      const n = +el.dataset.rate, part = draftFor(item, line).category;
+      const rate = () => {
+        rating.set(item.id, part);                           // signing in clears the drafts
+        draftFor(item, line).rating = n; hooks.onChange?.();
+        const pick = cardOf(item)?.querySelector('.pick');
+        Cheer.fill(pick?.querySelector('.stars'), n * 20);
+        Cheer.pop(pick);
+        cardOf(item)?.querySelector('[data-post]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      };
+      if (needUser(rate, 'Sign in to rate this bar.')) rate();
     }
     else if (el.hasAttribute('data-post')) post(item, line);
     else if (el.dataset.deleteReview) {
@@ -150,8 +194,7 @@
   };
   S.cardInput = (e, item, line) => {
     const key = e.target.dataset.draft;
-    if (key === 'category') { if (e.type === 'change') { rating.set(item.id, e.target.value); hooks.onChange?.(); } }
-    else if (key) draftFor(item, line)[key] = e.target.value;
+    if (key) draftFor(item, line)[key] = e.target.value;
   };
 
   async function post(item, line) {
@@ -166,7 +209,7 @@
       hooks.onChange?.();
       Cheer.pop(cardOf(item)?.querySelector('.pick'));
       const where = H.lineFor(item);
-      hooks.toast?.(`${wasOld ? 'Review updated' : 'Review posted'}${where ? `. ${where}` : ''}`);
+      hooks.toast?.(`${CAT[d.category]} ${wasOld ? 'rating updated' : 'rated'}${where ? `. ${where}` : ''}`);
     } catch (err) { Cheer.nope(cardOf(item)?.querySelector('[data-post]')); report(err); }
     d.busy = false;
   }

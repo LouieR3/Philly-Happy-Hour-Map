@@ -15,6 +15,9 @@
   --secondary:#B69CFF; --on-secondary:#1D1838;
   /* tertiary, teal: done. Sent, saved, approved. */
   --tertiary:#4FD6B8; --on-tertiary:#06261F;
+  /* what a rating is about. The bar itself is amber; happy hour, quizzo, pool and sports each have their own.
+     Only for ratings, always with the icon and the name. */
+  --hh:#FF85C2; --qz:#74BDFF; --pl:#A6DD55; --sp:#4ADDE0; --on-part:#1D1838;
   /* two signals that are not brand colors */
   --danger:#FF9D9D; --here:#6FB6FF;
   --shadow:rgba(10,5,30,.35); --veil:rgba(10,6,28,.6);
@@ -26,6 +29,7 @@
   --primary-text:#9A5200; --primary-mark:#C46F00;        /* the amber fill stays the same; amber text on white would be unreadable */
   --secondary:#6A45D6; --on-secondary:#FFFFFF;
   --tertiary:#00705E; --on-tertiary:#FFFFFF;
+  --hh:#B01C7E; --qz:#0B5CB5; --pl:#4C6A00; --sp:#006A7A; --on-part:#FFFFFF;
   --danger:#B3261E; --here:#1560D4;
   --shadow:rgba(29,24,56,.18); --veil:rgba(29,24,56,.45);
   --tiles:none; --logo:brightness(0) invert(10%) sepia(25%) saturate(2600%) hue-rotate(218deg); --scheme:light;
@@ -53,6 +57,10 @@ p{color:var(--muted);max-width:60ch}
 <div class="role"><div class="swatch" style="background:var(--primary);color:var(--on-primary)">Aa</div><div><b>Primary, amber</b><small>Main buttons, what is selected, what is on now, stars</small></div></div>
 <div class="role"><div class="swatch" style="background:var(--secondary);color:var(--on-secondary)">Aa</div><div><b>Secondary, violet</b><small>Your progress: collected bars, neighborhoods, levels, badges</small></div></div>
 <div class="role"><div class="swatch" style="background:var(--tertiary);color:var(--on-tertiary)">Aa</div><div><b>Tertiary, teal</b><small>Done: sent, saved, approved</small></div></div>
+<div class="role"><div class="swatch" style="background:var(--hh);color:var(--on-part)">4.5</div><div><b>Happy hour, pink</b><small>Only for ratings of the happy hour</small></div></div>
+<div class="role"><div class="swatch" style="background:var(--qz);color:var(--on-part)">4.5</div><div><b>Quizzo, blue</b><small>Only for ratings of the quizzo</small></div></div>
+<div class="role"><div class="swatch" style="background:var(--pl);color:var(--on-part)">4.5</div><div><b>Pool, felt green</b><small>Only for ratings of the pool</small></div></div>
+<div class="role"><div class="swatch" style="background:var(--sp);color:var(--on-part)">4.5</div><div><b>Sports, cyan</b><small>Only for ratings of the sports</small></div></div>
 <h2>Backgrounds</h2>
 <div class="row"><div class="n" style="background:var(--bg)">Page</div><div class="n" style="background:var(--surface)">Surface</div><div class="n" style="background:var(--surface2)">Card</div></div>
 <h2>Text</h2>

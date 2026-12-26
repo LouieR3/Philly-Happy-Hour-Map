@@ -20,9 +20,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
 <meta name="theme-color" content="#1D1838">
-<link href="css/tokens.css?v=20261224" rel="stylesheet">
-<link href="css/app.css?v=20261224" rel="stylesheet">
-<link href="css/kit.css?v=20261224" rel="stylesheet">
+<link href="css/tokens.css?v=20261225" rel="stylesheet">
+<link href="css/app.css?v=20261225" rel="stylesheet">
+<link href="css/kit.css?v=20261225" rel="stylesheet">
 </head>
 <body data-theme="dark" data-line="hh">
 
@@ -52,16 +52,17 @@
     <h1><span id="count">0</span> <span id="countLabel">happy hours on</span></h1>
     <p id="when"></p>
   </div>
-  <div class="grow-row"><button id="collect" hidden></button><button id="addBar">Add a bar</button></div>
-  <div id="ribbonSlot"></div>
-  <div class="chips" id="days" role="group" aria-label="Day"></div>
-  <div class="chips" id="filters" role="group" aria-label="Filters"></div>
+  <div class="grow-row"><button id="collect" hidden></button><button id="addBar" aria-label="Add a bar"><span class="long">Add a bar</span><span class="short" aria-hidden="true">+</span></button></div>
+  <!-- phones: folded away until the time pill is pressed -->
+  <div id="whenPanel"><div id="ribbonSlot"></div><div class="chips" id="days" role="group" aria-label="Day"></div></div>
+  <div class="filter-row"><button id="whenBtn" aria-expanded="false" aria-controls="whenPanel"></button><button id="teamBtn" aria-expanded="false" aria-controls="teams" hidden>Team</button>
+    <div class="chips" id="filters" role="group" aria-label="Filters"></div></div>
   <div class="rail" id="teams" role="group" aria-label="Pick a team" hidden></div>
   <ul id="list"></ul>
 </aside>
 
 <main id="map" aria-label="Map"></main>
-<button id="hoodsBtn" aria-pressed="false">Neighborhoods</button>
+<div class="map-tools"><button id="mineBtn" aria-pressed="false" hidden>Reviewed</button><button id="hoodsBtn" aria-pressed="false">Neighborhoods</button></div>
 
 <section id="ribbon" aria-label="Time of day">
   <output id="clock">5 PM</output>
@@ -75,6 +76,9 @@
   <button class="line pl" data-line="pl">Pool</button><button class="line sp" data-line="sp">Sports</button>
   <button class="line more" id="moreBtn" aria-haspopup="dialog">More</button>
 </nav>
+
+<!-- One bar, on phones. Desktop opens the same content inside the list. -->
+<dialog id="bar" aria-label="Bar"><div id="bar-body"></div></dialog>
 
 <dialog id="more" aria-labelledby="more-title">
   <div class="panel-head"><h2 id="more-title">More</h2><button class="x" data-close aria-label="Close">Close</button></div>
@@ -114,12 +118,12 @@
 <script src="js/basemap-tiles.js?v=20261224"></script>
 <script src="js/app/data.js?v=20261224"></script>
 <script src="js/collection.js?v=20261224"></script>
-<script src="js/mappy-account.js?v=20261224"></script>
+<script src="js/mappy-account.js?v=20261225"></script>
 <script src="js/cheer.js?v=20261224"></script>
 <script src="js/hoods.js?v=20261224"></script>
 <script src="js/bar-form.js?v=20261224"></script>
-<script src="js/app/social.js?v=20261224"></script>
-<script src="js/app/app.js?v=20261224"></script>
+<script src="js/app/social.js?v=20261225"></script>
+<script src="js/app/app.js?v=20261225"></script>
 <script type="module" src="js/auth.js"></script>
 </body>
 </html>

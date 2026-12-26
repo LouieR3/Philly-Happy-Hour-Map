@@ -10,6 +10,9 @@
   --secondary:#B69CFF; --on-secondary:#1D1838;
   /* tertiary, teal: done. Sent, saved, approved. */
   --tertiary:#4FD6B8; --on-tertiary:#06261F;
+  /* what a rating is about. The bar itself is amber; happy hour, quizzo, pool and sports each have their own.
+     Only for ratings, always with the icon and the name. */
+  --hh:#FF85C2; --qz:#74BDFF; --pl:#A6DD55; --sp:#4ADDE0; --on-part:#1D1838;
   /* two signals that are not brand colors */
   --danger:#FF9D9D; --here:#6FB6FF;
   --shadow:rgba(10,5,30,.35); --veil:rgba(10,6,28,.6);
@@ -21,6 +24,7 @@
   --primary-text:#9A5200; --primary-mark:#C46F00;        /* the amber fill stays the same; amber text on white would be unreadable */
   --secondary:#6A45D6; --on-secondary:#FFFFFF;
   --tertiary:#00705E; --on-tertiary:#FFFFFF;
+  --hh:#B01C7E; --qz:#0B5CB5; --pl:#4C6A00; --sp:#006A7A; --on-part:#FFFFFF;
   --danger:#B3261E; --here:#1560D4;
   --shadow:rgba(29,24,56,.18); --veil:rgba(29,24,56,.45);
   --tiles:none; --logo:brightness(0) invert(10%) sepia(25%) saturate(2600%) hue-rotate(218deg); --scheme:light;

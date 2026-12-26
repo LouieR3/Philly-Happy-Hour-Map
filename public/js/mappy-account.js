@@ -24,6 +24,7 @@
   A.matchAll = (idx, item) => (idx.get(item.slug ||= slugify(item.n)) || []).filter(v => A.near(v, item));
   A.markOf = item => A.matchAll(mine, item)[0];
   A.reviewOf = (item, category) => (A.me?.reviews || []).find(r => r.category === category && A.near(r, item));
+  A.reviewsOf = item => (A.me?.reviews || []).filter(r => A.near(r, item));
   A.isCollected = item => { const m = A.markOf(item); return !!(m && (m.star || m.save || m.wishlist)) || (A.me?.reviews || []).some(r => A.near(r, item)); };
   const bar = item => ({ name: item.n, lat: item.p[0], lng: item.p[1] });
 

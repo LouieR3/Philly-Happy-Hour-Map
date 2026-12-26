@@ -13,7 +13,7 @@ and `lib/style.test.js` fails if the copy, this table or the contrast rule below
 |---|---|---|---|---|
 | **Primary** | Pin amber | `#FFB547` | `#FFB547` | Main buttons, what is selected, what is on now, stars and ratings |
 | **Secondary** | Dusk violet | `#B69CFF` | `#6A45D6` | Your progress: collected bars, neighborhoods, levels, badges, points |
-| **Tertiary** | Last-round teal | `#4FD6B8` | `#00705E` | Done: sent, saved, approved |
+| **Tertiary** | Last-round teal | `#4FD6B8` | `#00705E` | Done: sent, saved, approved. |
 | Danger | | `#FF9D9D` | `#B3261E` | Something failed or is missing |
 | Here | | `#6FB6FF` | `#1560D4` | The "you are here" dot, nothing else |
 
@@ -35,11 +35,30 @@ Amber, dusk indigo (`#1D1838`) and cream (`#FFF8EA`) are the logo's colors. The 
 
 ## Rules
 1. No color values outside `tokens.css`. The exceptions are white behind logos, team colors and the Draw heat map scale.
-2. The maps share one color. Icons and names tell them apart, so changing maps never recolors the page.
+2. The maps share one color. Icons and names tell them apart, so changing maps never recolors the page. Only ratings
+   have a color per kind.
 3. One amber button per screen area. Everything beside it uses `--surface2`.
 4. Never let color carry the meaning alone. Pair it with a word, an icon or a shape.
 5. Text needs 4.5 to 1 contrast on what it sits on. Shapes need 3 to 1.
 6. Light mode changes colors only, never fonts, sizes, corners or layout.
+
+## Rating the bar or one part of it
+A rating is about the bar itself or about one part of it: the happy hour, the quizzo, the pool or the sports.
+
+| What | Color | Dark | Light | Icon |
+|---|---|---|---|---|
+| The bar | Amber | `#FFB547` | `#FFB547` | Storefront |
+| Happy hour | Pink | `#FF85C2` | `#B01C7E` | Glass |
+| Quizzo | Blue | `#74BDFF` | `#0B5CB5` | Question bubble |
+| Pool | Felt green | `#A6DD55` | `#4C6A00` | 8 ball |
+| Sports | Cyan | `#4ADDE0` | `#006A7A` | Screen |
+
+These four are only for ratings. They never color a tab, a map or a main button, so the page still reads as amber and
+indigo. Some of them look alike to a color-blind person, which is why the icon and the name always come along.
+
+The color, icon and name go together everywhere a rating shows: the switch, the stars, the post button, reviews and
+pins. A bar you rated shows your number on the map instead of a dot. The values
+are in `tokens.css` and `.cat-*` in `app.css` applies them.
 
 ## Dark and light
 Dark is the default for everyone, whatever the phone is set to. The sun or moon button in the header switches,
@@ -52,10 +71,15 @@ and the choice is remembered on that device.
 | Figtree, 400 to 700 | Everything else |
 
 ## Shape
-Cards have 18px corners. Buttons and chips are full pills. Dialogs have 22px corners and slide up from the bottom on phones.
+Cards have 18px corners. Buttons and chips are full pills. Filter pills are 32px high, 13px text
+and outlined, and fill with amber when on. Dialogs have 22px corners and slide up from the bottom on phones.
 
 ## Words
 Always "quizzo". Sentence case. Buttons say what happens: "Add a bar", "Save", "Sent".
+
+## Phones
+The map gets the room. The list has one line of title and one row of pills. The time and the teams fold behind their own
+pill. A bar opens in its own sheet over the map, never inside the list. On desktop it opens in the list.
 
 ## The full site
 The older maps page (`index.html`), `profile.html` and the Draw page use the same colors, from the same file, since

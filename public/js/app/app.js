@@ -23,7 +23,7 @@
   const nowMin = () => { const d = new Date(); let m = d.getHours() * 60 + d.getMinutes(); if (m < 120) m += 1440; return m; };
   const inRange = m => m >= MIN_T && m <= MAX_T;
   const startTime = () => (inRange(nowMin()) ? Math.round(nowMin() / 15) * 15 : 1020);
-  const state = { line: 'hh', day: today, t: startTime(), chip: '', team: '', host: '', q: '', sel: null, me: null, limit: PAGE };
+  const state = { line: 'hh', day: today, t: startTime(), chip: '', team: '', host: '', q: '', sel: null, me: null, limit: PAGE, mine: false, part: '' };   // mine: only what this person reviewed, from all four maps
   const data = {};                                   // per map: { items, teams }, fetched when first opened
   let teams = {};
 
@@ -205,14 +205,15 @@
   const list = $('#list');
   function card(item, st) {
     const dist = state.me ? `<small>${miles(state.me, item.p).toFixed(1)} mi</small>` : '';
-    const social = Social.badges(item, state.line), open = state.sel === item.id;
+    const social = Social.badges(item, state.line), open = state.sel === item.id && !mobile.matches;   // phones open the bar sheet instead
     return `<li class="card${open ? ' sel' : ''}" data-id="${item.id}" tabindex="0">
       ${def.photo ? def.photo(item) : ''}<h2>${esc(item.n)}${dist}</h2><div class="hood">${esc(item.h)}${social.score}</div>
       <div class="status ${st.kind}"><i></i>${def.words(st, state.t, state.day)}</div>${def.body(item)}${social.tags}
-      <div class="more"><div>${open ? `${def.more(item)}${Social.marksHtml(item)}<div class="actions">
-        <a href="https://www.google.com/maps/dir/?api=1&destination=${+item.p[0]},${+item.p[1]}" target="_blank" rel="noopener">Directions</a>
-        ${def.actions(item)}<button data-act="share">Share</button><button data-act="fix">Fix info</button></div>${Social.reviewsHtml(item, state.line)}` : ''}</div></div></li>`;
+      <div class="more"><div>${open ? detail(item, state.line) : ''}</div></div></li>`;
   }
+  const detail = (item, line) => `${Social.marksHtml(item)}${Social.rateHtml(item, line)}<div class="actions">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${+item.p[0]},${+item.p[1]}" target="_blank" rel="noopener">Directions</a>
+        ${DEFS[line].actions(item)}<button data-act="share">Share</button><button data-act="fix">Fix info</button></div>${DEFS[line].more(item)}${Social.reviewsHtml(item)}`;
 
   let shown = 0;
   function countTo(n) {
@@ -227,21 +228,33 @@
     })(t0);
   }
 
+  // Rebuilding a card would drop the keyboard focus, mid-sentence if somebody is typing a review.
+  function holdFocus(root) {
+    const el = document.activeElement, box = el && root.contains(el) && el.closest('[data-id]');
+    if (!box) return () => {};
+    const spots = c => [c, ...c.querySelectorAll('button,a,select,textarea')];
+    // Named controls are found by name, because the review box adds some once there is a rating.
+    const name = ['part', 'rate', 'mark', 'act', 'draft'].filter(k => el.dataset[k]).map(k => `[data-${k}="${el.dataset[k]}"]`)[0];
+    const id = box.dataset.id, i = spots(box).indexOf(el), from = el.selectionStart, to = el.selectionEnd;
+    return () => {
+      const back = root.querySelector(`[data-id="${id}"]`), again = back && (name ? back.querySelector(name) : spots(back)[i]);
+      if (!again) return;
+      again.focus({ preventScroll: true });
+      if (again.tagName === 'TEXTAREA') again.setSelectionRange(from, to);
+    };
+  }
+
   let lastList = '', onScreen = new Set();
   function setList(html) {
     if (html === lastList) return;
     const first = lastList === '';
     lastList = html;
-    // Rebuilding the list would drop the keyboard focus, mid-sentence if somebody is typing a review.
-    const el = document.activeElement, li = el && list.contains(el) && el.closest('.card');
-    const spots = c => [c, ...c.querySelectorAll('button,a,select,textarea')];
-    const at = li && { id: li.dataset.id, i: spots(li).indexOf(el), from: el.selectionStart, to: el.selectionEnd };
+    const refocus = holdFocus(list);
     list.innerHTML = html;
     const fresh = [];
     for (const c of list.querySelectorAll('.card')) (onScreen.has(c.dataset.id) || reduced ? c.classList.add('in') : fresh.push(c));
     onScreen = new Set([...list.querySelectorAll('.card')].map(c => c.dataset.id));
-    const back = at && list.querySelector(`.card[data-id="${at.id}"]`), again = back && spots(back)[at.i];
-    if (again) { again.focus({ preventScroll: true }); if (again.tagName === 'TEXTAREA') again.setSelectionRange(at.from, at.to); }
+    refocus();
     if (!fresh.length) return;
     if (!('IntersectionObserver' in window)) return fresh.forEach(c => c.classList.add('in'));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: list, threshold: .02 });
@@ -249,7 +262,10 @@
   }
 
   function render({ rebuild = true } = {}) {
+    if (bar && rebuild) drawBar();
+    if (state.mine) return rebuild && renderMine();
     if (!data[state.line]) return;
+    const rated = window.MappyAccount.me?.reviews.length;
     const rows = items().filter(matches).map(bar => ({ bar, st: status(bar, state.day, state.t) }));
     const byItem = new Map(rows.map(r => [r.bar, r.st]));
     const logo = state.team ? window.mhHref(teams[state.team]?.logo) : '';
@@ -263,9 +279,11 @@
       el.classList.toggle('logo', !!st && !!logo);
       el.style.backgroundImage = st && logo ? `url("${logo.replace(/["\\]/g, '')}")` : '';
       const fav = Social.has(item, 'star');
-      if (el.classList.contains('fav') !== fav) {              // a starred bar is an amber star, drawn over its neighbours
-        el.classList.toggle('fav', fav);
-        marks.get(item.id).setZIndexOffset(fav ? 1000 : 0);
+      const pins = rated && !logo ? Social.pinHtml(Social.ratings(item).filter(r => r.category === 'overall' || r.category === state.line)) : '';
+      if (el.innerHTML !== pins) el.innerHTML = pins;           // a rated bar shows your rating instead of a dot
+      if (el.classList.contains('fav') !== fav || el.classList.contains('rated') !== !!pins) {   // a starred bar is an amber star, drawn over its neighbours
+        el.classList.toggle('fav', fav); el.classList.toggle('rated', !!pins);
+        marks.get(item.id).setZIndexOffset(pins ? 2000 : fav ? 1000 : 0);
       }
     }
     const counted = rows.filter(r => r.st.kind === 'open' || (def.countLater && r.st.kind === 'later'));
@@ -273,6 +291,7 @@
     $('#countLabel').textContent = def.label(counted.length, state.day === today ? 'tonight' : `on ${DAY[state.day]}`);
     $('#when').textContent = `${state.day === today ? 'Today' : DAY[state.day]} at ${fmt(state.t)}`;
     $('#clock').textContent = fmt(state.t);
+    $('#whenBtn').textContent = `${state.day === today ? 'Today' : DAY[state.day].slice(0, 3)}, ${fmt(state.t)}`;
     $('#time').value = state.t;
     rects.forEach((r, i) => r.classList.toggle('past', MIN_T + i * STEP <= state.t));
     if (!rebuild) return;
@@ -293,7 +312,94 @@
     setList(html);
   }
   const redraw = () => { lastList = ' '; render(); hoods.paint(); };
-  const refilter = () => { state.limit = PAGE; drawHist(); render(); };
+  const refilter = () => { state.limit = PAGE; if (!state.mine) drawHist(); render(); };
+
+  // ── the bar sheet (phones) ────────────────────────────────────────────────
+  // One bar over the map, so rating it never has to share the screen with the filters.
+  const barDialog = $('#bar'), barBody = $('#bar-body');
+  let bar = null, lastBar = '';                             // { item, line }
+  function drawBar() {
+    const { item, line } = bar, d = DEFS[line], st = status(item, state.day, state.t), social = Social.badges(item, line);
+    const where = [esc(item.h), ...(state.me ? [`${miles(state.me, item.p).toFixed(1)} mi`] : [])].filter(Boolean).join(', ');
+    const html = `<article data-id="${item.id}"><header class="bar-top"><i class="handle"></i><div><h2>${esc(item.n)}</h2><p class="hood">${where}${social.score}</p></div>
+      <button data-close class="bar-x" aria-label="Close">×</button></header>
+      <div class="bar-main">${d.photo ? d.photo(item) : ''}<div class="status ${st.kind}"><i></i>${d.words(st, state.t, state.day)}</div>${d.body(item)}${detail(item, line)}</div></article>`;
+    if (html === lastBar) return;
+    lastBar = html;
+    const refocus = holdFocus(barBody), y = barDialog.scrollTop;
+    barBody.innerHTML = html;
+    barDialog.scrollTop = y;
+    refocus();
+  }
+  function openBar(item, line) {
+    bar = { item, line }; lastBar = '';
+    drawBar();
+    barDialog.setAttribute('aria-label', item.n);
+    if (!barDialog.open) barDialog.showModal();
+    barDialog.scrollTop = 0;
+  }
+  barDialog.addEventListener('close', () => {
+    if (bar && state.mine) fit(mineRows.map(b => b.p), 14);
+    else if (bar && mobile.matches) {                            // bring the pin down from the top strip to the middle of the open map
+      const y = map.latLngToContainerPoint(bar.item.p).y, room = innerHeight - sheet.offsetHeight + offsets()[snap] - 58;
+      if (y > 0 && y < room && room > 300) map.panBy([0, y - room * .55], { animate: !reduced });
+    }
+    bar = null; barDialog.style.transform = '';
+    if (state.sel) { state.sel = null; redraw(); }
+  });
+  let pullFrom = null;                                      // pull the top down to close it
+  barDialog.addEventListener('pointerdown', e => { if (e.target.closest('.bar-top') && !e.target.closest('button')) { pullFrom = e.clientY; barDialog.setPointerCapture(e.pointerId); } });
+  barDialog.addEventListener('pointermove', e => { if (pullFrom !== null) barDialog.style.transform = `translateY(${Math.max(0, e.clientY - pullFrom)}px)`; });
+  const letGo = e => { if (pullFrom === null) return; const far = e.clientY - pullFrom; pullFrom = null; if (e.type === 'pointerup' && far > 90) barDialog.close(); else barDialog.style.transform = ''; };
+  barDialog.addEventListener('pointerup', letGo); barDialog.addEventListener('pointercancel', letGo);
+
+  // ── only what you reviewed, from all four maps ────────────────────────────
+  const mineLayer = L.layerGroup();
+  let mineRows = [];
+  function renderMine() {
+    const all = Social.reviewed(), parts = Object.keys(Social.CAT).filter(k => all.some(b => b.reviews.some(r => r.category === k)));
+    if (!parts.includes(state.part)) state.part = '';
+    const chips = parts.length > 1 ? [['', 'All'], ...parts.map(k => [k, Social.CAT[k]])] : [];
+    const chipHtml = chips.map(([k, label]) => `<button data-part="${k}" class="${k ? `cat-${k} ` : ''}${k === state.part ? 'on' : ''}">${k ? `<span class="cat cat-${k}">${label}</span>` : label}</button>`).join('');
+    if ($('#filters').innerHTML !== chipHtml) $('#filters').innerHTML = chipHtml;
+    mineRows = all.map(b => (state.part ? { ...b, reviews: b.reviews.filter(r => r.category === state.part) } : b))
+      .filter(b => b.reviews.length && b.n.toLowerCase().includes(state.q));
+    countTo(mineRows.length);
+    $('#countLabel').textContent = `${mineRows.length === 1 ? 'bar' : 'bars'} you reviewed`;
+    $('#when').textContent = 'From all four maps';
+    mineLayer.clearLayers();
+    for (const b of mineRows) {
+      const icon = L.divIcon({ className: '', html: `<i class="dot on rated">${Social.pinHtml(b.reviews)}</i>`, iconSize: [16, 16] });
+      mineLayer.addLayer(L.marker(b.p, { icon, title: b.n, keyboard: false }).on('click', () => openReviewed(b)));
+    }
+    setList(mineRows.map(Social.reviewedCard).join('')
+      || `<li class="empty">${all.length ? 'None of your reviews match.' : 'Nothing reviewed yet. Open any bar and tap the stars.'}<br><button data-act="mine-off">Back to the map</button></li>`);
+  }
+  function setMine(on) {
+    state.mine = on; state.part = '';
+    document.body.classList.toggle('only-mine', on);
+    $('#mineBtn').setAttribute('aria-pressed', on);
+    if (on) { layers[state.line]?.remove(); mineLayer.addTo(map); } else { mineLayer.remove(); if (data[state.line]) layerFor(state.line).addTo(map); }
+    $('#q').value = state.q = ''; $('#q').placeholder = on ? 'Search your reviews' : def.search;
+    state.sel = null; lastList = ''; list.scrollTop = 0;
+    if (!on && data[state.line]) { drawChips(); drawHist(); }
+    render(); setSnap(on && snap === 0 ? 1 : snap);
+    if (on) fit(mineRows.map(b => b.p), 14);
+  }
+  async function openReviewed(b) {                          // open it on the map its rating is about
+    const parts = b.reviews.map(r => r.category).filter(c => c !== 'overall');
+    const hit = await findVenue({ slug: b.slug, lat: b.p[0], lng: b.p[1] }, [...parts, state.line]);
+    if (!hit) return toast('That bar is not on a map right now');
+    Social.ratePart(hit.item, b.reviews[0].category);
+    if (mobile.matches) { openBar(hit.item, hit.key); return flyToPin(hit.item.p); }
+    if (hit.key === state.line) setMine(false); else await show(hit.key);
+    setTimeout(() => select(hit.item, 'link'), 60);
+  }
+  $('#mineBtn').addEventListener('click', () => { if (Social.needUser(() => setMine(true), 'Sign in to see what you reviewed.')) setMine(!state.mine); });
+
+  // Move the map to these points, clear of the sheet on phones and the time bar on desktop.
+  const fit = (points, maxZoom) => points.length && map.flyToBounds(L.latLngBounds(points), { maxZoom, duration: reduced ? 0 : .8,
+    paddingTopLeft: [60, 130], paddingBottomRight: [60, mobile.matches ? sheet.offsetHeight - offsets()[Math.min(snap, 1)] + 30 : 110] });
 
   // ── selecting ─────────────────────────────────────────────────────────────
   const byId = id => items().find(i => i.id === id);
@@ -301,12 +407,16 @@
     state.sel = state.sel === item.id && from === 'list' ? null : item.id;
     redraw();
     if (!state.sel) return;
-    if (from !== 'list' && mobile.matches) setSnap(1);
+    if (mobile.matches) openBar(item, state.line);
     const el = list.querySelector(`[data-id="${item.id}"]`);
-    if (el && from !== 'list') el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    if (el && from !== 'list' && !mobile.matches) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    flyToPin(item.p);
+  }
+  function flyToPin(p) {
     const zoom = Math.max(map.getZoom(), 15);
-    const offset = mobile.matches ? L.point(0, innerHeight * .3) : L.point(0, 0);
-    map.flyTo(map.unproject(map.project(item.p, zoom).add(offset), zoom), zoom, { duration: reduced ? 0 : .8 });
+    // On a phone the pin goes in the strip of map between the search bar and the bar sheet.
+    const offset = L.point(0, mobile.matches ? map.getSize().y / 2 - Math.max(100, (66 + barDialog.offsetTop) / 2) : 0);
+    map.flyTo(map.unproject(map.project(p, zoom).add(offset), zoom), zoom, { duration: reduced ? 0 : .8 });
   }
 
   const toast = window.Cheer.toast;
@@ -317,8 +427,8 @@
     const go = () => window.MappyBarForm.add({ api: API, map: state.line, name, onSent: sent });
     if (Social.needUser(go, 'Sign in to add a bar, so you get the credit for it.')) go();
   }
-  function fixBar(item) {
-    const map = state.line, rows = map === 'qz' ? item.nights.map(n => n.row) : item.row ? [item.row] : [];
+  function fixBar(item, map) {
+    const rows = map === 'qz' ? item.nights.map(n => n.row) : item.row ? [item.row] : [];
     const night = map === 'qz' && item.nights.find(n => n.d === state.day);
     if (night) rows.sort((a, b) => (b === night.row) - (a === night.row));                  // the night on screen first
     const go = () => window.MappyBarForm.edit({ api: API, map, item, rows, onSent: sent, now: {
@@ -359,23 +469,32 @@
     if (act === 'more') { state.limit += PAGE; return redraw(); }
     if (act === 'retry') return show(state.line);
     if (act === 'add') return addBar($('#q').value.trim());
-    const li = e.target.closest('.card'); if (!li || e.target.closest('a:not([data-signin])')) return;
+    if (act === 'mine-off') return setMine(false);
+    const li = e.target.closest('.card'); if (!li || e.target.closest('a')) return;
+    if (li.dataset.reviewed) return openReviewed(mineRows[li.dataset.reviewed]);
     const item = byId(li.dataset.id);
-    if (Social.cardClick(e, item, state.line)) return;
-    if (act === 'cal') return addToCalendar(item);
-    if (act === 'fix') return fixBar(item);
-    if (act === 'share') {
-      const url = `${location.href.split(/[?#]/)[0]}?map=${state.line}&bar=${encodeURIComponent(item.n)}`;
+    if (!barClick(e, item, state.line)) select(item, 'list');
+  });
+  // Presses inside an open bar, in its card or its sheet. True when one was dealt with.
+  function barClick(e, item, line) {
+    if (Social.cardClick(e, item, line)) return true;
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'cal') addToCalendar(item);
+    else if (act === 'fix') fixBar(item, line);
+    else if (act === 'share') {
+      const url = `${location.href.split(/[?#]/)[0]}?map=${line}&bar=${encodeURIComponent(item.n)}`;
       if (navigator.share) navigator.share({ title: item.n, url }).catch(() => {});
       else navigator.clipboard?.writeText(url).then(() => toast('Link copied'), () => toast('Could not copy the link'));
-      return;
-    }
-    select(item, 'list');
+    } else return false;
+    return true;
+  }
+  barBody.addEventListener('click', e => { if (bar && !e.target.closest('a,[data-close]')) barClick(e, bar.item, bar.line); });
+  barBody.addEventListener('input', e => { if (bar) Social.cardInput(e, bar.item, bar.line); });
+  list.addEventListener('input', e => { const li = e.target.closest('.card'); if (li) Social.cardInput(e, byId(li.dataset.id), state.line); });
+  list.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !e.target.classList.contains('card')) return;
+    if (e.target.dataset.reviewed) openReviewed(mineRows[e.target.dataset.reviewed]); else select(byId(e.target.dataset.id), 'list');
   });
-  const draft = e => { const li = e.target.closest('.card'); if (li) Social.cardInput(e, byId(li.dataset.id), state.line); };
-  list.addEventListener('input', draft);
-  list.addEventListener('change', draft);
-  list.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('card')) select(byId(e.target.dataset.id), 'list'); });
   list.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);   // dead photo links
 
   // ── controls ──────────────────────────────────────────────────────────────
@@ -384,7 +503,21 @@
   const pick = (group, btn) => group.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
   $('#days').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.day = +b.dataset.day; pick(e.currentTarget, b); hostOptions(); refilter(); });
 
+  // Phones: the time and the teams stay folded behind their pills, so the filters are one row.
+  function unfold(name, on = !document.body.classList.contains(`${name}-open`)) {
+    for (const k of ['when', 'team']) {
+      const open = k === name && on;
+      document.body.classList.toggle(`${k}-open`, open);
+      $(`#${k}Btn`).setAttribute('aria-expanded', open);
+    }
+    setSnap(snap);
+  }
+  $('#whenBtn').addEventListener('click', () => unfold('when'));
+  $('#teamBtn').addEventListener('click', () => unfold('team'));
+  const paintTeam = () => { const b = $('#teamBtn'); b.hidden = !def.teams; b.textContent = state.team || 'Team'; b.classList.toggle('on', !!state.team); };
+
   function drawChips() {
+    paintTeam();
     const chips = [...def.chips, ...(Social.available ? LISTS : [])];
     $('#filters').innerHTML = chips.map(([d, label]) => `<button data-d="${d}" class="${d === state.chip ? 'on' : ''}">${label}</button>`).join('')
       + (def.hosts ? '<select id="host" aria-label="Quizzo host"></select>' : '')
@@ -406,6 +539,7 @@
   }
   $('#filters').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (state.mine) { state.part = b.dataset.part; list.scrollTop = 0; render(); return fit(mineRows.map(x => x.p), 14); }
     if (b.id === 'near') return locate(b);
     const choose = () => { state.chip = b.dataset.d; drawChips(); refilter(); };
     if (isList(b.dataset.d) && !Social.needUser(choose, 'Sign in to see your lists and your friends.')) return;
@@ -415,10 +549,8 @@
   $('#teams').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     state.team = state.team === b.dataset.team ? '' : b.dataset.team;
-    pick(e.currentTarget, state.team ? b : null); refilter();
-    const hits = items().filter(matches);
-    if (state.team && hits.length) map.flyToBounds(L.latLngBounds(hits.map(x => x.p)), { maxZoom: 14, duration: reduced ? 0 : .8,
-      paddingTopLeft: [40, 80], paddingBottomRight: [40, mobile.matches ? sheet.offsetHeight - offsets()[snap] + 30 : 110] });   // keep pins clear of the sheet or the time bar
+    pick(e.currentTarget, state.team ? b : null); paintTeam(); unfold('team', false); refilter();
+    if (state.team) fit(items().filter(matches).map(x => x.p), 14);
   });
 
   let meMarker;
@@ -445,7 +577,7 @@
   });
   $('#q').addEventListener('input', e => {
     state.q = e.target.value.trim().toLowerCase(); refilter();
-    const hits = items().filter(matches);
+    const hits = state.mine ? [] : items().filter(matches);
     if (state.q.length > 2 && hits.length) map.flyToBounds(L.latLngBounds(hits.map(b => b.p)), { maxZoom: 15, padding: [60, 60], duration: .6 });
     if (mobile.matches && state.q) setSnap(2);
   });
@@ -465,6 +597,8 @@
     setTimeout(() => items().forEach(b => { const el = dot(b); if (el) el.style.transitionDelay = '0ms'; }), 1200);
   }
   async function show(key) {
+    if (state.mine) { state.mine = false; document.body.classList.remove('only-mine'); $('#mineBtn').setAttribute('aria-pressed', false); mineLayer.remove(); }
+    unfold('when', false);
     Object.values(layers).forEach(l => l.remove());
     state.line = key; def = DEFS[key];
     Object.assign(state, { chip: '', team: '', host: '', sel: null, limit: PAGE, q: '' });
@@ -489,27 +623,33 @@
     drawChips(); drawHist(); ripple();
   }
   document.querySelectorAll('.line[data-line]').forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.line !== state.line) { history.replaceState(null, '', location.pathname + '#' + b.dataset.line); show(b.dataset.line); }
+    if (b.dataset.line === state.line) { if (state.mine) setMine(false); }
+    else { history.replaceState(null, '', location.pathname + '#' + b.dataset.line); show(b.dataset.line); }
   }));
 
-  async function showVenue(v) {                             // from the friends feed: find the bar on whichever map has it
-    for (const key of [state.line, 'hh', 'sp', 'pl', 'qz']) {
+  async function findVenue(v, first) {                      // the bar on whichever map has it, trying `first` first
+    for (const key of new Set([...first, 'hh', 'sp', 'pl', 'qz'])) {
       try { await ensure(key); } catch { continue; }
-      const found = data[key].items.find(item => Social.near(v, item));
-      if (!found) continue;
-      if (key !== state.line) await show(key);
-      state.chip = ''; drawChips();
-      return setTimeout(() => select(found, 'link'), 60);
+      const item = data[key].items.find(x => Social.near(v, x));
+      if (item) return { key, item };
     }
-    toast('That bar is not on a map right now');
+    return null;
+  }
+  async function showVenue(v) {                             // from the friends feed and the collection
+    const hit = await findVenue(v, [state.line]);
+    if (!hit) return toast('That bar is not on a map right now');
+    if (hit.key !== state.line) await show(hit.key); else if (state.mine) setMine(false);
+    state.chip = ''; drawChips();
+    setTimeout(() => select(hit.item, 'link'), 60);
   }
 
   // ── bottom sheet (phones) ────────────────────────────────────────────────
   const sheet = $('#sheet'), grip = $('#grip'), ribbon = $('#ribbon');
-  const offsets = () => { const h = sheet.offsetHeight; return [h - 236, h * .2, 0]; };   // peek, half, full
+  // peek (the controls and the top of one card), half, full. Measured, because the controls fold.
+  const offsets = () => { const h = sheet.offsetHeight, peek = h - list.offsetTop - 74; return [peek, Math.min(peek, h * .42), 0]; };
   let snap = 0, y0 = null, base = 0, moved = 0;
   function setSnap(i) { snap = i; if (mobile.matches) sheet.style.transform = `translateY(${offsets()[i]}px)`; }
-  const down = e => { if (!mobile.matches) return; y0 = e.clientY; base = offsets()[snap]; moved = 0; sheet.classList.add('drag'); e.currentTarget.setPointerCapture(e.pointerId); };
+  const down = e => { if (!mobile.matches || (e.currentTarget !== grip && e.target.closest('button'))) return; y0 = e.clientY; base = offsets()[snap]; moved = 0; sheet.classList.add('drag'); e.currentTarget.setPointerCapture(e.pointerId); };
   const move = e => { if (y0 === null) return; moved = e.clientY - y0; sheet.style.transform = `translateY(${Math.max(0, Math.min(offsets()[0], base + moved))}px)`; };
   const up = () => {
     if (y0 === null) return;
@@ -522,10 +662,10 @@
 
   function place() {                                       // the time ribbon lives in the sheet on phones, over the map on desktop
     if (mobile.matches) { $('#ribbonSlot').appendChild(ribbon); setSnap(snap); }
-    else { document.body.appendChild(ribbon); sheet.style.transform = ''; }
+    else { document.body.appendChild(ribbon); sheet.style.transform = ''; barDialog.close(); }
     map.invalidateSize();
   }
-  mobile.addEventListener('change', place);
+  mobile.addEventListener('change', () => { place(); if (data[state.line]) redraw(); });
 
   // ── start ────────────────────────────────────────────────────────────────
   const params = new URLSearchParams(location.search);
@@ -537,9 +677,13 @@
   let wasOpen = null;                                       // Social.available as the chips were last drawn
   Social.init({ api: API, toast, showVenue, addBar, onChange: () => {
     hoods.paint();
+    const n = Social.user ? Social.reviewed().length : 0;
+    $('#mineBtn').hidden = !Social.available;
+    $('#mineBtn').innerHTML = `Reviewed${n ? ` <b>${n}</b>` : ''}`;
+    if (state.mine && !Social.user) return setMine(false);
     if (!data[state.line]) return;
-    if (wasOpen !== Social.available) { wasOpen = Social.available; drawChips(); }
-    if (isList(state.chip)) drawHist();
+    if (wasOpen !== Social.available) { wasOpen = Social.available; if (!state.mine) drawChips(); }
+    if (isList(state.chip) && !state.mine) drawHist();
     render();
   } });
   // On for people who are collecting, unless they turned it off.
