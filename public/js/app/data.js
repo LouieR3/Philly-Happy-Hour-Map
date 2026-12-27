@@ -1,9 +1,11 @@
 // Turns the public API feeds into the one shape the app draws:
+// (happy hours also carry i: the first few deals, d: every menu line, for the drink search in drinks.js)
 //   { n: name, h: neighborhood, p: [lat, lng], w: [[days (0 = Sunday), startMin, endMin, openEnd]], ... }
 // Plain browser script; also loads in Node for data.test.js.
 (function (root) {
   const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
   const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const Drinks = typeof module === 'object' && module.exports ? require('../drinks.js') : root.MappyDrinks;
   const text = v => String(v ?? '').trim();
   const web = v => (/^https?:\/\//i.test(text(v)) ? text(v) : '');
   const titleCase = s => s.toLowerCase().replace(/(^|[^a-z'])([a-z])/g, (m, a, b) => a + b.toUpperCase());
@@ -112,7 +114,7 @@
         items.push([name, price ?? null, it.category || 'other', kind, amt ?? null]);
         if (items.length === 8) break;
       }
-      out.push({ n: text(r.name), h: text(r.neighborhood) || 'Philadelphia', p, w, i: items, u: web(r.source_url) || web(r.website) });
+      out.push({ n: text(r.name), h: text(r.neighborhood) || 'Philadelphia', p, w, i: items, d: Drinks.lines(r.items), u: web(r.source_url) || web(r.website) });
     }
     return out;
   }

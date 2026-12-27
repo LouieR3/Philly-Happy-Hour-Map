@@ -15,7 +15,7 @@ and `lib/style.test.js` fails if the copy, this table or the contrast rule below
 | **Secondary** | Dusk violet | `#B69CFF` | `#6A45D6` | Your progress: collected bars, neighborhoods, levels, badges, points |
 | **Tertiary** | Last-round teal | `#4FD6B8` | `#00705E` | Done: sent, saved, approved. |
 | Danger | | `#FF9D9D` | `#B3261E` | Something failed or is missing |
-| Here | | `#6FB6FF` | `#1560D4` | The "you are here" dot, nothing else |
+| Here | | `#6FB6FF` | `#1560D4` | You: the dot, the ring around you, and Near me while it is on |
 
 | Neutral | Dark | Light | Use it for |
 |---|---|---|---|
@@ -80,6 +80,13 @@ Always "quizzo". Sentence case. Buttons say what happens: "Add a bar", "Save", "
 ## Phones
 The map gets the room. The list has one line of title and one row of pills. The time and the teams fold behind their own
 pill. A bar opens in its own sheet over the map, never inside the list. On desktop it opens in the list.
+
+**Near me** is always on the map, on every map. Pressing it again finds you again. The distance pill, which also turns
+location off, only appears while it is on.
+
+**Drinks** are picked by name (Guinness, Stateside, espresso martini), never by type. The list is `MENU` in
+`public/js/drinks.js`, and only drinks some bar lists are shown. Prices come from bar menus, so results always say they
+may be the regular price.
 
 ## The full site
 The older maps page (`index.html`), `profile.html` and the Draw page use the same colors, from the same file, since
