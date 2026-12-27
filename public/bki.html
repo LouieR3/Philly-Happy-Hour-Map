@@ -62,7 +62,7 @@
       </section>
 
       <section id="tab-history" class="tab-panel">
-        <div class="page-heading"><div><div class="eyebrow">The record book</div><h2>Tournament history</h2><p class="muted">From the original BKI to the prize pot era and beyond.</p></div><span class="status-pill">Archive</span></div>
+        <div class="page-heading"><div><div class="eyebrow">The record book</div><h2>Tournament history</h2><p class="muted">From the original BKI to the prize pot era and beyond.</p></div><button type="button" class="button button-primary" id="addHistoryBtn">＋ Add past tournament</button></div>
         <div id="historyList" class="history-list"></div>
       </section>
 
@@ -92,6 +92,23 @@
       <label>Player name<input id="newPlayerName" type="text" placeholder="Enter player name" required></label>
       <p class="helper">New players join as the last seed. Drag them up the list to change that.</p>
       <div class="modal-actions"><button type="button" class="button button-secondary" data-close>Cancel</button><button class="button button-primary" id="confirmAddPlayer">Add player</button></div>
+    </form>
+  </dialog>
+  <dialog id="historyDialog" class="modal modal-wide">
+    <form id="historyForm" novalidate>
+      <div class="modal-head"><div><div class="eyebrow">The record book</div><h3 id="historyDialogTitle">Add a past tournament</h3></div><button type="button" class="icon-button" data-close aria-label="Close">×</button></div>
+      <div class="history-fields">
+        <label>Tournament name<input id="historyTitle" type="text" placeholder="BKI Summer 2019"></label>
+        <label>Date<input id="historyDate" type="text" placeholder="June 21, 2019 or June 2019"></label>
+        <label>Era<input id="historyEra" type="text" list="eraNames" placeholder="Prize Pot Era"></label>
+        <label>Summary (optional)<input id="historySummary" type="text"></label>
+      </div>
+      <div class="eyebrow">Placements</div>
+      <div id="placementRows"></div>
+      <button type="button" class="button button-quiet" id="addPlacementBtn">＋ Add player</button>
+      <datalist id="playerNames"></datalist><datalist id="eraNames"><option value="Original Era"></option><option value="Prize Pot Era"></option></datalist>
+      <p class="form-error" id="historyError" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="button button-secondary" data-close>Cancel</button><button class="button button-primary">Save tournament</button></div>
     </form>
   </dialog>
   <dialog id="confirmDialog" class="modal"><form method="dialog"><div class="modal-head"><h3 id="confirmTitle">Confirm</h3></div><p id="confirmText" class="helper"></p><div class="modal-actions"><button type="button" class="button button-secondary" data-close>Cancel</button><button type="button" class="button button-primary" id="confirmAction">Confirm</button></div></form></dialog>

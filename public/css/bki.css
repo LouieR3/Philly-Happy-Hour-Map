@@ -22,3 +22,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* Phones: all four tabs on screen at once (Settings used to sit off the right edge), bigger drag target */
 @media(max-width:600px){.sidebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;overflow:visible}.nav-btn{flex-direction:column;justify-content:center;gap:3px;padding:8px 2px;text-align:center;white-space:normal;line-height:1.2}.drag-handle{height:44px}}
+/* History editor, 2026-12-27 */
+.history-actions{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:12px}
+.modal-wide{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 30px)}
+.history-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.placement-row{display:grid;grid-template-columns:56px minmax(0,1.3fr) 72px minmax(0,2fr) 30px;gap:6px;align-items:center;margin:6px 0}
+.placement-row input{min-width:0;width:100%;background:#101912;border:1px solid #3b5140;border-radius:8px;padding:8px;color:var(--text)}
+.form-error{color:var(--red);font-size:13px;margin:10px 0 0;min-height:1em}
+@media(max-width:600px){.history-fields{grid-template-columns:1fr}.placement-row{grid-template-columns:52px minmax(0,1fr) 64px 30px}.placement-row [data-f="notes"]{grid-column:2/4;grid-row:2}.placement-row{margin:12px 0}.placement-row input{font-size:16px}}

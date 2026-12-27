@@ -15,7 +15,7 @@ const HISTORICAL = [
   {place:1,name:"Louie",record:"4–0"},{place:2,name:"Ben",record:"3–2"},{place:3,name:"Rory",record:"2–2"},{place:4,name:"Brendan",record:"2–2"},{place:6,name:"John",record:"1–2"},{place:6,name:"Lenny",record:"1–2"},{place:7,name:"TJ",record:"0–2"},{place:8,name:"Patch",record:"1–2",notes:"DQ"},{place:9,name:"Josh",record:"0–1",notes:"DQ"}]}
 ];
 let state = loadState() || freshState();
-function freshState(){return {eventName:"BKI Smash Challenge",format:"bo1",players:DEFAULT_PLAYERS.map((name,i)=>({id:"p"+(i+1),name,seed:i+1,active:true,wins:0,losses:0,byes:0,character:""})),round:0,currentRound:null,roundHistory:[],finished:false,completedAt:null,archives:[]};}
+function freshState(){return {eventName:"BKI Smash Challenge",format:"bo1",players:DEFAULT_PLAYERS.map((name,i)=>({id:"p"+(i+1),name,seed:i+1,active:true,wins:0,losses:0,byes:0,character:""})),round:0,currentRound:null,roundHistory:[],finished:false,completedAt:null,archives:[],historyEdits:{}};}
 // 2026-12-24: every saved or imported event passes through here. It gives each match an id
 // (older saves have none, so results could not be entered) and turns duplicate seeds into 1..n.
 // Returns null when the data is not a BKI event.
@@ -30,7 +30,9 @@ function normalizeState(x){
  s.players.forEach(p=>{["seed","wins","losses","byes"].forEach(k=>p[k]=Number(p[k])||0);if(p.losses>=2)p.active=true;});
  s.players.sort((a,b)=>a.seed-b.seed).forEach((p,i)=>p.seed=i+1);
  rounds.forEach(r=>r.matches.forEach(m=>{if(!m.id)m.id=newMatchId();}));
- s.archives.forEach(e=>e.placements.forEach(p=>p.place=Number(p.place)||0));
+ // 2026-12-27: historyEdits holds hand edits to the built-in events, keyed by their id.
+ s.historyEdits=Object.fromEntries(Object.entries(s.historyEdits||{}).filter(([,e])=>e&&Array.isArray(e.placements)));
+ [...s.archives,...Object.values(s.historyEdits)].forEach(e=>e.placements.forEach(p=>p.place=Number(p.place)||0));
  return s;
 }
 function newMatchId(){return "m"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
@@ -153,17 +155,29 @@ function renderMatches(){
   </article>`;
  }).join("");
 }
+// Built-in events (with any hand edits) plus the ones saved or added in this browser, oldest first.
+function historyEntries(){return [...HISTORICAL.map(e=>state.historyEdits[e.id]||e),...state.archives].sort((a,b)=>dateValue(a)-dateValue(b));}
+// Reads "June 21, 2025", "December 2018" or "2019". Safari cannot parse a month with no day.
+const MONTHS=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+function dateValue(e){
+ let text=String(e.date||"").toLowerCase(), year=text.match(/\b(19|20)\d\d\b/);
+ if(!year)return Date.parse(e.completedAt)||0;
+ let month=MONTHS.findIndex(m=>new RegExp("\\b"+m).test(text)), day=text.match(/\b([0-3]?\d)(st|nd|rd|th)?\b/);
+ return new Date(Number(year[0]),Math.max(0,month),day?Number(day[1]):1).getTime();
+}
 function renderHistory(){
- let entries=[...HISTORICAL,...state.archives]; // oldest first
+ let entries=historyEntries();
  $("historyList").innerHTML=entries.map(e=>{
   let placements=e.placements||[];
   let table=e.kind==="table"||e.placements?.some(p=>p.record||p.notes);
   return `<article class="history-card"><div class="history-top"><div><div class="era">${escapeHtml(e.era||"Prize Pot Era")}</div><h3>${escapeHtml(e.title)}</h3></div><span class="date">${escapeHtml(e.date||formatDate(e.completedAt))}</span></div>
    ${table?`<div class="table-wrap history-table"><table><thead><tr><th>Place</th><th>Player</th><th>Record</th><th>Notes</th></tr></thead><tbody>${placements.map(p=>`<tr><td class="rank">${p.place}</td><td><strong>${escapeHtml(p.name)}</strong></td><td>${escapeHtml(p.record||"—")}</td><td class="notes">${escapeHtml(p.notes||"")}</td></tr>`).join("")}</tbody></table></div>`:`<div class="podium">${placements.map(p=>`<div class="podium-item"><span class="place">${medal(p.place)} ${p.place}${ordinal(p.place)}</span><strong>${escapeHtml(p.name)}</strong></div>`).join("")}</div>`}
-   ${e.summary?`<p class="helper">${escapeHtml(e.summary)}</p>`:""}</article>`;
+   ${e.summary?`<p class="helper">${escapeHtml(e.summary)}</p>`:""}
+   <div class="history-actions"><button type="button" class="button button-quiet" data-edit="${escapeHtml(e.id)}">Edit</button>${isBuiltIn(e.id)?(state.historyEdits[e.id]?`<button type="button" class="text-button" data-reset="${escapeHtml(e.id)}">Reset to original</button>`:""):`<button type="button" class="text-button" data-delete="${escapeHtml(e.id)}">Delete</button>`}</div></article>`;
  }).join("");
 }
-function allHistoricalRows(){return HISTORICAL.flatMap(e=>e.placements).concat((state.archives||[]).flatMap(e=>e.placements||[]));}
+function isBuiltIn(id){return HISTORICAL.some(e=>e.id===id);}
+function allHistoricalRows(){return historyEntries().flatMap(e=>e.placements||[]);}
 function renderLeaderboard(){
  let map={};allHistoricalRows().forEach(p=>{let x=map[p.name]||(map[p.name]={name:p.name,titles:0,podiums:0,events:0});x.events++;if(p.place===1)x.titles++;if(p.place<=3)x.podiums++;});
  $("leaderboardBody").innerHTML=Object.values(map).sort((a,b)=>b.titles-a.titles||b.podiums-a.podiums||b.events-a.events||a.name.localeCompare(b.name)).map((p,i)=>`<tr><td class="rank">${i+1}</td><td><strong>${escapeHtml(p.name)}</strong></td><td>${p.titles}</td><td>${p.podiums}</td><td>${p.events}</td></tr>`).join("");
@@ -251,9 +265,59 @@ $("matchList").addEventListener("change",e=>{
 });
 $("matchList").addEventListener("click",e=>{let id=e.target.dataset.undo;if(!id)return;let m=state.currentRound?.matches.find(x=>x.id===id);if(!m||!m.winnerId)return;let loserId=m.winnerId===m.p1Id?m.p2Id:m.p1Id;player(m.winnerId).wins--;player(loserId).losses--;m.winnerId=null;save();render();});
 $("finishTournamentBtn").onclick=()=>{let n=activePlayers().length;openConfirm("Finish this BKI event?",(n>1?`${n} players are still in, so places will come from the current standings. `:"")+"This saves the standings and today's date to History.",()=>finishTournament(false));};
+// History editor: backfill an older tournament, or change one already listed.
+let editingId=null;
+function placementRow(p={}){
+ let row=document.createElement("div");row.className="placement-row";
+ row.innerHTML=`<input type="number" min="1" step="1" data-f="place" aria-label="Place" placeholder="#" value="${escapeHtml(p.place||"")}">
+ <input type="text" data-f="name" aria-label="Player" placeholder="Player" list="playerNames" value="${escapeHtml(p.name)}">
+ <input type="text" data-f="record" aria-label="Record" placeholder="W–L" value="${escapeHtml(p.record)}">
+ <input type="text" data-f="notes" aria-label="Notes" placeholder="Notes" value="${escapeHtml(p.notes)}">
+ <button type="button" class="icon-button" data-remove aria-label="Remove player">×</button>`;
+ return row;
+}
+function nextPlace(){return Math.max(0,...[...$("placementRows").querySelectorAll('[data-f="place"]')].map(i=>Number(i.value)||0))+1;}
+function openHistoryEditor(id){
+ let e=id?historyEntries().find(x=>x.id===id):null;
+ if(id&&!e)return;
+ editingId=id||null;
+ $("historyDialogTitle").textContent=e?"Edit tournament":"Add a past tournament";
+ $("historyTitle").value=e?.title||"";$("historyDate").value=e?e.date||formatDate(e.completedAt):"";
+ $("historyEra").value=e?.era||"";$("historySummary").value=e?.summary||"";
+ $("playerNames").innerHTML=[...new Set([...DEFAULT_PLAYERS,...allHistoricalRows().map(p=>p.name)])].sort().map(n=>`<option value="${escapeHtml(n)}"></option>`).join("");
+ $("placementRows").replaceChildren(...(e?e.placements:[1,2,3,4].map(place=>({place}))).map(placementRow));
+ $("historyError").textContent="";$("historyDialog").showModal();
+}
+$("addHistoryBtn").onclick=()=>openHistoryEditor();
+$("addPlacementBtn").onclick=()=>{let row=placementRow({place:nextPlace()});$("placementRows").append(row);row.querySelector('[data-f="name"]').focus();};
+$("placementRows").addEventListener("click",e=>{if(e.target.closest("[data-remove]"))e.target.closest(".placement-row").remove();});
+$("historyForm").addEventListener("submit",ev=>{
+ ev.preventDefault();
+ let title=$("historyTitle").value.trim(), date=$("historyDate").value.trim(), error="";
+ let placements=[...$("placementRows").children].map(row=>{let get=f=>row.querySelector(`[data-f="${f}"]`).value.trim();
+  let p={place:Number(get("place"))||0,name:get("name")};["record","notes"].forEach(f=>{if(get(f))p[f]=get(f);});return p;}).filter(p=>p.name||p.record||p.notes);
+ if(!title)error="Give the tournament a name.";
+ else if(!/\b(19|20)\d\d\b/.test(date))error="Include the year in the date.";
+ else if(!placements.length)error="Add at least one player.";
+ else if(placements.some(p=>!p.name||p.place<1||!Number.isInteger(p.place)))error="Every player row needs a name and a place of 1 or higher.";
+ if(error){$("historyError").textContent=error;return;}
+ placements.sort((a,b)=>a.place-b.place);
+ let old=editingId?historyEntries().find(x=>x.id===editingId):null;
+ let entry={...old,id:editingId||"event-"+Date.now(),title,date,era:$("historyEra").value.trim()||"Prize Pot Era",summary:$("historySummary").value.trim(),
+  kind:placements.some(p=>p.record||p.notes)?"table":"podium",placements};
+ if(isBuiltIn(entry.id))state.historyEdits[entry.id]=entry;
+ else{let i=state.archives.findIndex(x=>x.id===entry.id);if(i<0)state.archives.push(entry);else state.archives[i]=entry;}
+ save();renderBoard();$("historyDialog").close();
+});
+$("historyList").addEventListener("click",e=>{
+ let {edit,reset,delete:remove}=e.target.dataset;
+ if(edit)openHistoryEditor(edit);
+ if(reset)openConfirm("Reset this tournament?","Your edits to it will be replaced by the original record.",()=>{delete state.historyEdits[reset];save();renderBoard();});
+ if(remove)openConfirm("Delete this tournament?",`"${state.archives.find(x=>x.id===remove)?.title||"This event"}" will be removed from History and the leaderboard.`,()=>{state.archives=state.archives.filter(x=>x.id!==remove);save();renderBoard();});
+});
 $("saveSettingsBtn").onclick=()=>{state.eventName=$("eventNameInput").value.trim()||"BKI Smash Challenge";state.format=$("matchFormat").value;save();render();};
-$("newEventBtn").onclick=()=>openConfirm("Start a new event?",(state.finished||!state.round?"":"The current event is not finished and will be lost. ")+"Past events stay in History. The roster goes back to the original ten.",()=>{state={...freshState(),archives:state.archives};save();render();document.querySelector('[data-tab="tournament"]').click();});
+$("newEventBtn").onclick=()=>openConfirm("Start a new event?",(state.finished||!state.round?"":"The current event is not finished and will be lost. ")+"Past events stay in History. The roster goes back to the original ten.",()=>{state={...freshState(),archives:state.archives,historyEdits:state.historyEdits};save();render();document.querySelector('[data-tab="tournament"]').click();});
 $("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bki-challenge-backup.json";a.click();URL.revokeObjectURL(a.href);};
 $("importInput").onchange=async e=>{try{let x=normalizeState(JSON.parse(await e.target.files[0].text()));if(!x)throw Error();state=x;save();render();alert("Tournament backup imported.");}catch(err){alert("This doesn't appear to be a valid BKI backup.");}e.target.value="";};
-$("clearLocalBtn").onclick=()=>openConfirm("Clear browser data?","This deletes the saved current tournament and local archives from this browser. Export a backup first if you need it.",()=>{localStorage.removeItem(STORAGE_KEY);state=freshState();render();});
+$("clearLocalBtn").onclick=()=>openConfirm("Clear browser data?","This deletes the saved current tournament, added events and history edits from this browser. Export a backup first if you need it.",()=>{localStorage.removeItem(STORAGE_KEY);state=freshState();render();});
 render();
