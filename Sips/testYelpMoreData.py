@@ -1,3 +1,4 @@
+import os
 import requests
 import json
 from yelpapi import YelpAPI
@@ -6,7 +7,7 @@ import pandas as pd
 from bs4 import BeautifulSoup
 import re
 # Backup backup API Key
-yelpapiKey = "XEmkEwex5TbqjOitZJ8xtLXTBMQQb7BrtQdzzw-hJVWwnIUysCwCzXT2X2xsMbSXR7uHxWnRkyyFIh1CxfLr6Ilj_n-xClAG_h5aKabBtAjJLVnZ9mMfdKFWlMvPZHYx"
+yelpapiKey = os.environ["YELP_API_KEY"]  # set it in your shell; keys never go in code
 
 yelp = yelpapi.YelpAPI(yelpapiKey)
 

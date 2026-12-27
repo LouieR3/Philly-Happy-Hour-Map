@@ -101,7 +101,7 @@
     bars.forEach(b => b.reviews.sort(byPart));
     return bars;
   };
-  S.reviewedCard = (bar, i) => `<li class="card in" data-reviewed="${i}" tabindex="0"><h2>${esc(bar.n)}</h2>${bar.reviews.map(r => `<div class="said cat-${r.category}">
+  S.reviewedCard = (bar, i, away) => `<li class="card in" data-reviewed="${i}" tabindex="0"><h2>${esc(bar.n)}${away ? `<small>${away}</small>` : ''}</h2>${bar.reviews.map(r => `<div class="said cat-${r.category}">
     <span class="cat cat-${r.category}">${CAT[r.category]}</span>${stars(+r.rating)}<small>${ago(r.updated_at)}</small>${r.text ? `<p>${esc(r.text)}</p>` : ''}</div>`).join('')}</li>`;
   S.ratePart = (item, category) => rating.set(item.id, category);
 

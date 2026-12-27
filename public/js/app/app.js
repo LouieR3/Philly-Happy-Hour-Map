@@ -5,7 +5,7 @@
   const API = location.hostname === 'localhost' ? 'http://localhost:3000' : 'https://philly-happy-hour-map-production.up.railway.app';
 
   const $ = s => document.querySelector(s);
-  const Social = window.MappySocial;
+  const Social = window.MappySocial, Drinks = window.MappyDrinks;
   const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const MIN_T = 660, MAX_T = 1560, STEP = 30, PAGE = 40;          // 11 AM to 2 AM
   const CENTRE = [39.953, -75.168];
@@ -23,7 +23,7 @@
   const nowMin = () => { const d = new Date(); let m = d.getHours() * 60 + d.getMinutes(); if (m < 120) m += 1440; return m; };
   const inRange = m => m >= MIN_T && m <= MAX_T;
   const startTime = () => (inRange(nowMin()) ? Math.round(nowMin() / 15) * 15 : 1020);
-  const state = { line: 'hh', day: today, t: startTime(), chip: '', team: '', host: '', q: '', sel: null, me: null, limit: PAGE, mine: false, part: '' };   // mine: only what this person reviewed, from all four maps
+  const state = { line: 'hh', day: today, t: startTime(), chip: '', team: '', host: '', q: '', sel: null, me: null, within: 0, drink: '', limit: PAGE, mine: false, part: '' };   // mine: only what this person reviewed, from all four maps
   const data = {};                                   // per map: { items, teams }, fetched when first opened
   let teams = {};
 
@@ -52,9 +52,10 @@
 
   const DEFS = {
     hh: {
-      name: 'Happy hours', search: 'Search bars or neighborhoods',
+      name: 'Happy hours', search: 'Bars or drinks',
+      drinks: true,
       label: n => (n === 1 ? 'happy hour on' : 'happy hours on'),
-      chips: [['', 'Anything'], ['beer', 'Beer'], ['wine', 'Wine'], ['cocktail', 'Cocktails'], ['food', 'Food']],
+      chips: [['food', 'Food']],
       has: (b, c) => b.i.some(i => i[2] === c),
       words: (st, t, day) => {
         if (st.kind === 'open') return st.openEnd ? 'On now, no end time listed' : st.e - t <= 45 ? `Last call: ends in ${st.e - t} min` : `On until ${fmt(st.e)}`;
@@ -62,8 +63,10 @@
         return st.hasDay ? 'Over for today' : `Not on ${DAY[day]}s`;
       },
       order: (a, b) => (a.st.kind === 'open' ? b.st.e - a.st.e : (a.st.s || 0) - (b.st.s || 0)),
-      body: b => pills(b.i.filter(i => !['beer', 'wine', 'cocktail', 'food'].includes(state.chip) || i[2] === state.chip).slice(0, 3)
-        .map(i => pill(esc(i[0]), i[1] != null ? '$' + +i[1] : i[3] === 'percent_off' ? +i[4] + '% off' : '$' + +i[4] + ' off'))),
+      body: b => {                                          // the drink that was asked for comes first
+        const asked = drinkHits(b).map(l => l.deal), rest = asked.length ? [] : b.i.filter(i => state.chip !== 'food' || i[2] === 'food');
+        return pills([...asked, ...rest].slice(0, 3).map(i => pill(esc(i[0]), i[1] != null ? '$' + +i[1] : i[3] === 'percent_off' ? +i[4] + '% off' : '$' + +i[4] + ' off')));
+      },
       more: hoursBlock,
       actions: b => link(b.u, 'Menu'),
       none: 'No happy hours match here.',
@@ -155,10 +158,14 @@
     if (isList(state.chip)) { if (!Social.has(item, state.chip)) return false; }
     else if (state.chip && !def.has(item, state.chip)) return false;
     if (state.team && !item.teams.includes(state.team)) return false;
+    if (state.drink && !Drinks.find(item.d, state.drink).length) return false;
+    if (state.me && state.within && miles(state.me, item.p) > state.within) return false;
     if (state.host && !item.nights.some(n => n.d === state.day && n.host === state.host)) return false;
-    return !state.q || [item.n, item.h, def.text ? def.text(item) : ''].join(' ').toLowerCase().includes(state.q);
+    return !state.q || [item.n, item.h, def.text ? def.text(item) : ''].join(' ').toLowerCase().includes(state.q) || (!!def.drinks && Drinks.find(item.d, state.q).length > 0);
   };
+  const drinkHits = item => (state.drink || state.q ? Drinks.find(item.d, state.drink || state.q) : []);
   const miles = (a, b) => { const k = Math.PI / 180, x = (b[1] - a[1]) * k * Math.cos(a[0] * k), y = (b[0] - a[0]) * k; return Math.hypot(x, y) * 3959; };
+  const away = p => { const m = miles(state.me, p); return m < .1 ? 'under 0.1 mi away' : `${m < 10 ? m.toFixed(1) : Math.round(m)} mi away`; };
 
   // ── map ───────────────────────────────────────────────────────────────────
   const map = L.map('map', { zoomControl: false }).setView(CENTRE, 13);
@@ -204,7 +211,7 @@
   // ── list ──────────────────────────────────────────────────────────────────
   const list = $('#list');
   function card(item, st) {
-    const dist = state.me ? `<small>${miles(state.me, item.p).toFixed(1)} mi</small>` : '';
+    const dist = state.me ? `<small>${away(item.p)}</small>` : '';
     const social = Social.badges(item, state.line), open = state.sel === item.id && !mobile.matches;   // phones open the bar sheet instead
     return `<li class="card${open ? ' sel' : ''}" data-id="${item.id}" tabindex="0">
       ${def.photo ? def.photo(item) : ''}<h2>${esc(item.n)}${dist}</h2><div class="hood">${esc(item.h)}${social.score}</div>
@@ -274,7 +281,7 @@
       const st = byItem.get(item);
       el.classList.toggle('gone', !st);
       el.classList.toggle('on', !!st && st.kind === 'open');
-      el.classList.toggle('soon', !!st && st.kind === 'later' && !!def.countLater);
+      el.classList.toggle('soon', !!st && ((st.kind === 'later' && !!def.countLater) || (!!state.drink && st.kind !== 'open')));
       el.classList.toggle('sel', state.sel === item.id);
       el.classList.toggle('logo', !!st && !!logo);
       el.style.backgroundImage = st && logo ? `url("${logo.replace(/["\\]/g, '')}")` : '';
@@ -286,10 +293,10 @@
         marks.get(item.id).setZIndexOffset(pins ? 2000 : fav ? 1000 : 0);
       }
     }
-    const counted = rows.filter(r => r.st.kind === 'open' || (def.countLater && r.st.kind === 'later'));
+    const counted = rows.filter(r => state.drink || r.st.kind === 'open' || (def.countLater && r.st.kind === 'later'));
     countTo(counted.length);
-    $('#countLabel').textContent = def.label(counted.length, state.day === today ? 'tonight' : `on ${DAY[state.day]}`);
-    $('#when').textContent = `${state.day === today ? 'Today' : DAY[state.day]} at ${fmt(state.t)}`;
+    $('#countLabel').textContent = state.drink ? `${counted.length === 1 ? 'bar lists' : 'bars list'} ${state.drink}` : def.label(counted.length, state.day === today ? 'tonight' : `on ${DAY[state.day]}`);
+    $('#when').textContent = `${state.day === today ? 'Today' : DAY[state.day]} at ${fmt(state.t)}${state.me ? ', nearest first' : ''}`;
     $('#clock').textContent = fmt(state.t);
     $('#whenBtn').textContent = `${state.day === today ? 'Today' : DAY[state.day].slice(0, 3)}, ${fmt(state.t)}`;
     $('#time').value = state.t;
@@ -298,17 +305,22 @@
 
     const rank = ['open', 'later', 'unknown', 'off'];
     rows.sort((a, b) => rank.indexOf(a.st.kind) - rank.indexOf(b.st.kind)
-      || (state.me ? miles(state.me, a.bar.p) - miles(state.me, b.bar.p) : def.order(a, b)) || a.bar.n.localeCompare(b.bar.n));
-    const keepOff = state.q || isList(state.chip) || state.team;       // asked for by name: show it even when closed
+      || (state.me ? miles(state.me, a.bar.p) - miles(state.me, b.bar.p) : 0)
+      || (state.drink ? Drinks.cheapest(drinkHits(a.bar)) - Drinks.cheapest(drinkHits(b.bar)) || 0 : 0) || def.order(a, b) || a.bar.n.localeCompare(b.bar.n));
+    const keepOff = state.q || isList(state.chip) || state.team || state.drink;       // asked for by name: show it even when closed
     const all = rows.filter(r => keepOff || r.st.kind !== 'off');
     const top = all.slice(0, state.limit);
     if (state.sel && !top.some(r => r.bar.id === state.sel)) { const s = rows.find(r => r.bar.id === state.sel); if (s) top.unshift(s); }
     const done = def.countLater && rows.some(r => r.st.hasDay) && !state.chip && !state.host && !state.q;
-    const empty = isList(state.chip)
+    const wider = state.me && state.within ? '<br><button data-act="anywhere">Any distance</button>' : '';
+    const empty = state.drink || wider
+      ? `<li class="empty">${state.drink ? `No bar here lists ${esc(state.drink)}.` : `Nothing within ${state.within} mi of you matches.`}${state.drink ? '<br><button data-act="any-drink">Any drink</button>' : ''}${wider}</li>`
+      : isList(state.chip)
       ? `<li class="empty">${state.chip === 'friends' ? 'None of your friends have marked a bar on this map yet.' : 'Nothing here yet. Open a bar and add it.'}</li>`
       : `<li class="empty">${done ? 'The quizzos for this night are done.' : def.none}<br><button data-act="early">Jump to ${def.countLater ? '7' : '5'} PM</button>${state.q ? '<br><button data-act="add">Not here? Add it</button>' : ''}</li>`;
     let html = top.map(r => card(r.bar, r.st)).join('') || empty;
     if (all.length > top.length) html += `<li class="empty"><button data-act="more">Show ${Math.min(PAGE, all.length - top.length)} more</button></li>`;
+    if (state.drink && all.length) html += '<li class="empty">Prices are read from each bar’s menu. Some may be the regular price, so check before you go.</li>';
     setList(html);
   }
   const redraw = () => { lastList = ' '; render(); hoods.paint(); };
@@ -320,7 +332,7 @@
   let bar = null, lastBar = '';                             // { item, line }
   function drawBar() {
     const { item, line } = bar, d = DEFS[line], st = status(item, state.day, state.t), social = Social.badges(item, line);
-    const where = [esc(item.h), ...(state.me ? [`${miles(state.me, item.p).toFixed(1)} mi`] : [])].filter(Boolean).join(', ');
+    const where = [esc(item.h), ...(state.me ? [away(item.p)] : [])].filter(Boolean).join(', ');
     const html = `<article data-id="${item.id}"><header class="bar-top"><i class="handle"></i><div><h2>${esc(item.n)}</h2><p class="hood">${where}${social.score}</p></div>
       <button data-close class="bar-x" aria-label="Close">×</button></header>
       <div class="bar-main">${d.photo ? d.photo(item) : ''}<div class="status ${st.kind}"><i></i>${d.words(st, state.t, state.day)}</div>${d.body(item)}${detail(item, line)}</div></article>`;
@@ -362,6 +374,7 @@
     const chips = parts.length > 1 ? [['', 'All'], ...parts.map(k => [k, Social.CAT[k]])] : [];
     const chipHtml = chips.map(([k, label]) => `<button data-part="${k}" class="${k ? `cat-${k} ` : ''}${k === state.part ? 'on' : ''}">${k ? `<span class="cat cat-${k}">${label}</span>` : label}</button>`).join('');
     if ($('#filters').innerHTML !== chipHtml) $('#filters').innerHTML = chipHtml;
+    if (state.me) all.sort((a, b) => miles(state.me, a.p) - miles(state.me, b.p));
     mineRows = all.map(b => (state.part ? { ...b, reviews: b.reviews.filter(r => r.category === state.part) } : b))
       .filter(b => b.reviews.length && b.n.toLowerCase().includes(state.q));
     countTo(mineRows.length);
@@ -372,7 +385,7 @@
       const icon = L.divIcon({ className: '', html: `<i class="dot on rated">${Social.pinHtml(b.reviews)}</i>`, iconSize: [16, 16] });
       mineLayer.addLayer(L.marker(b.p, { icon, title: b.n, keyboard: false }).on('click', () => openReviewed(b)));
     }
-    setList(mineRows.map(Social.reviewedCard).join('')
+    setList(mineRows.map((b, i) => Social.reviewedCard(b, i, state.me ? away(b.p) : '')).join('')
       || `<li class="empty">${all.length ? 'None of your reviews match.' : 'Nothing reviewed yet. Open any bar and tap the stars.'}<br><button data-act="mine-off">Back to the map</button></li>`);
   }
   function setMine(on) {
@@ -470,6 +483,8 @@
     if (act === 'retry') return show(state.line);
     if (act === 'add') return addBar($('#q').value.trim());
     if (act === 'mine-off') return setMine(false);
+    if (act === 'anywhere') return setWithin(0);
+    if (act === 'any-drink') return setDrink('');
     const li = e.target.closest('.card'); if (!li || e.target.closest('a')) return;
     if (li.dataset.reviewed) return openReviewed(mineRows[li.dataset.reviewed]);
     const item = byId(li.dataset.id);
@@ -519,9 +534,10 @@
   function drawChips() {
     paintTeam();
     const chips = [...def.chips, ...(Social.available ? LISTS : [])];
-    $('#filters').innerHTML = chips.map(([d, label]) => `<button data-d="${d}" class="${d === state.chip ? 'on' : ''}">${label}</button>`).join('')
-      + (def.hosts ? '<select id="host" aria-label="Quizzo host"></select>' : '')
-      + `<button id="near" class="${state.me ? 'on' : ''}">Near me</button>`;
+    const within = state.me ? `<select id="within" class="${state.within ? 'on' : ''}" aria-label="Distance from you">${WITHIN.map(([v, label]) => `<option value="${v}"${v === state.within ? ' selected' : ''}>${label}</option>`).join('')}<option value="off">Location off</option></select>` : '';
+    $('#filters').innerHTML = (def.drinks ? `<button id="drinkBtn" class="${state.drink ? 'on' : ''}" aria-haspopup="dialog">${esc(state.drink) || 'Find a drink'}</button>` : '') + within
+      + chips.map(([d, label]) => `<button data-d="${d}" class="${d === state.chip ? 'on' : ''}">${label}</button>`).join('')
+      + (def.hosts ? '<select id="host" aria-label="Quizzo host"></select>' : '');
     hostOptions();
     const rail = $('#teams');
     rail.hidden = !def.teams;
@@ -540,12 +556,15 @@
   $('#filters').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (state.mine) { state.part = b.dataset.part; list.scrollTop = 0; render(); return fit(mineRows.map(x => x.p), 14); }
-    if (b.id === 'near') return locate(b);
-    const choose = () => { state.chip = b.dataset.d; drawChips(); refilter(); };
+    if (b.id === 'drinkBtn') return openDrinks();
+    const choose = () => { state.chip = state.chip === b.dataset.d ? '' : b.dataset.d; drawChips(); refilter(); };
     if (isList(b.dataset.d) && !Social.needUser(choose, 'Sign in to see your lists and your friends.')) return;
     choose();
   });
-  $('#filters').addEventListener('change', e => { if (e.target.id === 'host') { state.host = e.target.value; refilter(); } });
+  $('#filters').addEventListener('change', e => {
+    if (e.target.id === 'host') { state.host = e.target.value; refilter(); }
+    if (e.target.id === 'within') { if (e.target.value === 'off') leave(); else setWithin(+e.target.value); }
+  });
   $('#teams').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     state.team = state.team === b.dataset.team ? '' : b.dataset.team;
@@ -553,17 +572,74 @@
     if (state.team) fit(items().filter(matches).map(x => x.p), 14);
   });
 
-  let meMarker;
-  function locate(btn) {
-    if (!navigator.geolocation) return toast('Location is not available');
-    btn.textContent = 'Locating…';
+  // ── where you are ─────────────────────────────────────────────────────────
+  // Nothing about it is stored or sent anywhere: distances are worked out on this device.
+  const WITHIN = [[0, 'Any distance'], [.25, 'Within ¼ mi'], [.5, 'Within ½ mi'], [1, 'Within 1 mi'], [2, 'Within 2 mi']];
+  const FAR = 25;                                           // miles. Past this the map stays on Philadelphia
+  const nearBtn = $('#nearBtn');
+  let meMarker = null, ring = null;
+  const paintNear = () => { nearBtn.setAttribute('aria-pressed', !!state.me); nearBtn.title = state.me ? 'Back to where you are' : 'Show bars near me'; };
+  const relist = () => { state.limit = PAGE; list.scrollTop = 0; if (!state.mine) { drawChips(); drawHist(); } redraw(); };
+  function setWithin(limit) {
+    state.within = limit;
+    ring?.remove(); ring = null;
+    if (state.within) ring = L.circle(state.me, { radius: state.within * 1609.34, className: 'near-ring', interactive: false }).addTo(map);
+    relist(); showNear();
+  }
+  function showNear() {                                     // you, with the ring or the five nearest bars around you
+    if (ring) { const b = ring.getBounds(); return fit([b.getNorthWest(), b.getSouthEast()], 17); }
+    const spots = (state.mine ? mineRows : items().filter(matches)).map(b => b.p).sort((a, b) => miles(state.me, a) - miles(state.me, b));
+    if (spots.length && miles(state.me, spots[0]) > FAR) return toast(`The nearest bar is ${Math.round(miles(state.me, spots[0]))} mi from you`);
+    fit([state.me, ...spots.slice(0, 5)], 16);
+  }
+  function leave() {
+    state.me = null; state.within = 0;
+    meMarker?.remove(); ring?.remove(); meMarker = ring = null;
+    paintNear(); relist();
+  }
+  function locate() {
+    if (!navigator.geolocation) return toast('This browser cannot share your location');
+    if (nearBtn.classList.contains('busy')) return;
+    nearBtn.classList.add('busy');
     navigator.geolocation.getCurrentPosition(p => {
+      nearBtn.classList.remove('busy');
       state.me = [p.coords.latitude, p.coords.longitude];
       meMarker?.remove();
-      meMarker = L.marker(state.me, { icon: L.divIcon({ className: '', html: '<i class="me" style="display:block"></i>' }) }).addTo(map);
-      map.flyTo(state.me, 15); btn.textContent = 'Near me'; btn.classList.add('on'); redraw();
-    }, () => { btn.textContent = 'Near me'; toast('Could not get your location'); });
+      meMarker = L.marker(state.me, { icon: L.divIcon({ className: '', html: '<i class="me"></i>', iconSize: [16, 16] }), interactive: false, keyboard: false, zIndexOffset: 3000 }).addTo(map);
+      paintNear(); setWithin(state.within);
+    }, err => {
+      nearBtn.classList.remove('busy');
+      toast(err.code === 1 ? 'Location is blocked. Allow it for this site in your browser settings.' : 'Could not find you. Try again.');
+    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
   }
+  nearBtn.addEventListener('click', locate);                // pressing it again finds you again and brings the map back
+  paintNear();
+
+  // ── finding a drink ───────────────────────────────────────────────────────
+  const drinkDialog = $('#drinks'), drinkQ = $('#drinkQ');
+  function paintDrinks() {
+    const q = Drinks.fold(drinkQ.value), all = items(), lists = all.map(b => b.d);
+    const groups = Drinks.menu(lists).map(g => ({ ...g, drinks: g.drinks.filter(d => !q || d.names.some(n => n.includes(q))) })).filter(g => g.drinks.length);
+    const named = groups.some(g => g.drinks.some(d => d.names.includes(q)));
+    const loose = q.length > 2 && !named ? lists.filter(l => Drinks.find(l, q).length).length : 0;
+    const row = (value, label, n) => `<button data-drink="${esc(value)}" class="${value === state.drink ? 'on' : ''}">${esc(label)}${n ? `<b>${n}</b>` : ''}</button>`;
+    const typed = drinkQ.value.trim();
+    $('#drink-list').innerHTML = (state.drink && !q ? `<div class="chips">${row('', 'Any drink')}</div>` : '')
+      + (loose ? `<div class="chips">${row(typed, `Menus with “${typed}”`, loose)}</div>` : '')
+      + groups.map(g => `<h3>${g.group}</h3><div class="chips">${g.drinks.map(d => row(d.label, d.label, d.bars)).join('')}</div>`).join('')
+      + (!loose && !groups.length ? `<p class="soft">No bar lists ${esc(typed)} yet.</p>` : '')
+      + `<p class="soft">The number is how many bars list it. We have menus for ${lists.filter(l => l.length).length} of ${all.length} happy hours, and some prices may be the regular ones.</p>`;
+  }
+  function openDrinks() { drinkQ.value = ''; paintDrinks(); drinkDialog.showModal(); drinkDialog.scrollTop = 0; if (!mobile.matches) drinkQ.focus(); }
+  function setDrink(name) {
+    state.drink = name; relist();
+    const hits = name ? items().filter(matches) : [];
+    if (hits.length) fit(hits.map(b => b.p), 15);
+  }
+  drinkQ.addEventListener('input', paintDrinks);
+  $('#drink-form').addEventListener('submit', e => { e.preventDefault(); $('#drink-list button:not([data-drink=""])')?.click(); });
+  $('#drink-list').addEventListener('click', e => { const b = e.target.closest('[data-drink]'); if (b) { drinkDialog.close(); setDrink(b.dataset.drink); } });
+
   let frame;
   $('#time').addEventListener('input', e => {             // dots follow the finger; the list rebuilds on release
     state.t = +e.target.value; cancelAnimationFrame(frame); frame = requestAnimationFrame(() => render({ rebuild: false }));
@@ -601,7 +677,7 @@
     unfold('when', false);
     Object.values(layers).forEach(l => l.remove());
     state.line = key; def = DEFS[key];
-    Object.assign(state, { chip: '', team: '', host: '', sel: null, limit: PAGE, q: '' });
+    Object.assign(state, { chip: '', team: '', host: '', drink: '', sel: null, limit: PAGE, q: '' });
     document.body.dataset.line = key;
     $('#q').value = ''; $('#q').placeholder = def.search;
     $('#sheet').setAttribute('aria-label', def.name);

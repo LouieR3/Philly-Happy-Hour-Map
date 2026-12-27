@@ -76,3 +76,5 @@ Happy Hour/bakeoff/sample.jsonl
 Happy Hour/bakeoff/sample_meta.json
 Happy Hour/bakeoff/cache/
 Happy Hour/bakeoff/runs/
+# Yelp refresh plans (General Map/yelp_refresh.py)
+General Map/reports/

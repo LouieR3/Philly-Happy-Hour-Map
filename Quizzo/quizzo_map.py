@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import pandas as pd
 from geopy.geocoders import Nominatim
@@ -385,14 +386,10 @@ def quizzo_yelp_data(quizzo_extra):
     quizzo_yelp_df = quizzo_extra[quizzo_extra['Full Address'].isna()]
     print(f"Number of records with missing Full Address: {len(quizzo_yelp_df)}")
 
-    # Actual API Key
-    # yelpapiKey = "DQx0YugiFJ5inYYp8fVvDqLx0R_dVo8yXxRZtpD5jkbNK0WmAqUygKIyXnYHlfL0pYRndGHGmuvn_QCXPVndRCc0VjtZzxCSHE8MhPthoJ4YUygg65DJrhMJLu7OZHYx"
 
-    # Backup API Key
-    # yelpapiKey = "r9ksNtdCcwK8MhsrL9fB5BvOGkC8Habi6-S5Shhh-Xu7CXF5xCBAPRCPS04atHegmf3BOMeW9gqNxA16E32gg4xDhcuWgD0k58m9jp280IpSb5zthhBCvmeXBsnPZHYx"
 
     # Backup backup API Key
-    yelpapiKey = "XEmkEwex5TbqjOitZJ8xtLXTBMQQb7BrtQdzzw-hJVWwnIUysCwCzXT2X2xsMbSXR7uHxWnRkyyFIh1CxfLr6Ilj_n-xClAG_h5aKabBtAjJLVnZ9mMfdKFWlMvPZHYx"
+    yelpapiKey = os.environ["YELP_API_KEY"]  # set it in your shell; keys never go in code
 
     yelp = yelpapi.YelpAPI(yelpapiKey)
     base_url = "https://www.yelp.com/biz/"

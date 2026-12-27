@@ -298,3 +298,20 @@ dialog input:not([type=checkbox]),.rate textarea{width:100%;background:var(--sur
 body:has(#bar[open]) .map-tools{visibility:hidden}   /* the pin shows in that strip */
 .bar-main .photo{height:88px}
 @media (max-width:860px){ #q{font-size:16px} #list .photo{display:none} #list{padding:0 12px 90px} .card{padding:12px 14px} }   /* the photo is in the bar sheet. Under 16px an iPhone zooms in when you type. */
+
+/* Near me: a button that is always on the map, the ring for the chosen distance, and you */
+#nearBtn{display:inline-flex;align-items:center;gap:7px}
+#nearBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round} #nearBtn .core{fill:currentColor;stroke:none}
+.map-tools #nearBtn[aria-pressed=true]{background:var(--surface);color:var(--here)}
+#nearBtn.busy svg{animation:seek 1s ease-in-out infinite alternate} @keyframes seek{to{opacity:.35;transform:scale(.8)}}
+.me{display:block;box-shadow:0 0 0 7px color-mix(in srgb,var(--here) 28%,transparent)}
+.near-ring{stroke:var(--here);stroke-width:2;fill:var(--here);fill-opacity:.07}
+#within{field-sizing:content;width:auto;max-width:132px}
+.chips select.on{border-color:var(--here);color:var(--here);font-weight:700}
+@media (max-width:860px){ #nearBtn{width:32px;padding:0!important;justify-content:center} #nearBtn span{display:none} }
+
+/* Find a drink */
+#drink-form{margin-top:14px}
+#drink-list h3{margin:14px 0 2px;font:700 14px/1.3 var(--body)}
+#drink-list .chips{flex-wrap:wrap;overflow:visible;padding:6px 0} #drink-list .chips b{margin-left:6px;color:var(--muted);font-weight:500} #drink-list .on b{color:inherit}
+#drink-list .soft{margin-top:14px}

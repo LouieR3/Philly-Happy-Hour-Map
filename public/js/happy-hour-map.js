@@ -70,7 +70,11 @@ function hhDealLabel(i) {
 }
 
 function buildHHPopup(bar) {
-  var items = (bar.items || []).slice(0, 10).map(function (i) {
+  var asked = hhAsked(bar).map(function (a) {
+    return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--primary-text);">' +
+           '<span>' + hhEsc(a.name) + '</span><span style="white-space:nowrap;">' + hhEsc(a.price) + '</span></div>';
+  }).join('');
+  var items = asked + (bar.items || []).slice(0, asked ? 4 : 10).map(function (i) {
     var label = i.applies_to === 'category' ? (i.raw_item || i.normalized_item || '')
                                             : (i.normalized_item || i.raw_item || '');
     return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;"' +
@@ -131,17 +135,42 @@ function hhScheduleMatches(bar) {
 }
 function hhDrinkMatches(bar) {
   if (!hhFilters.drink) return true;
-  return (bar.categories || []).indexOf(hhFilters.drink) !== -1;
+  if (hhFilters.drink === 'food') return (bar.categories || []).indexOf('food') !== -1;
+  return MappyDrinks.find(bar._lines, hhFilters.drink).length > 0;
 }
-function hhSearchMatches(bar) {
-  return !hhSearch || (bar.name || '').toLowerCase().indexOf(hhSearch) !== -1;
+function hhSearchMatches(bar) {                    // a bar's name, or something on its menu
+  return !hhSearch || (bar.name || '').toLowerCase().indexOf(hhSearch) !== -1 || MappyDrinks.find(bar._lines, hhSearch).length > 0;
+}
+// The menu lines for the drink that was asked for, so the card and popup can lead with them.
+function hhAsked(bar) {
+  var q = hhFilters.drink && hhFilters.drink !== 'food' ? hhFilters.drink : hhSearch;
+  return q ? MappyDrinks.find(bar._lines, q).slice(0, 4).map(function (l) {
+    return { name: l.deal[0], price: hhDealLabel({ hh_price: l.deal[1], deal_type: l.deal[3], amount: l.deal[4] }) };
+  }) : [];
+}
+// A drink is specific enough to look for across the whole city; anything else starts from a neighborhood.
+function hhReady() { return selectedHoods.size > 0 || !!hhFilters.drink; }
+
+// Both drink menus list only drinks some bar has, with how many bars have it (drinks.js).
+function populateHHDrinks() {
+  var groups = MappyDrinks.menu(hhAllData.map(function (b) { return b._lines; }));
+  ['hh-drink-filter', 'hh-mobile-drink-select'].forEach(function (id) {
+    var sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = '<option value="">Any drink</option>' + groups.map(function (g) {
+      return '<optgroup label="' + hhEsc(g.group) + '">' + g.drinks.map(function (d) {
+        return '<option value="' + hhEsc(d.label) + '">' + hhEsc(d.label) + ' (' + d.bars + ')</option>';
+      }).join('') + '</optgroup>';
+    }).join('') + '<optgroup label="Food"><option value="food">Any food deal</option></optgroup>';
+    sel.value = hhFilters.drink;
+  });
 }
 
 // Bars to actually show = those in a selected neighborhood that pass the filters.
 function getVisibleHH() {
-  if (!selectedHoods.size) return [];
+  if (!hhReady()) return [];
   return hhAllData.filter(function (b) {
-    return selectedHoods.has(b._nh) && hhScheduleMatches(b) &&
+    return (!selectedHoods.size || selectedHoods.has(b._nh)) && hhScheduleMatches(b) &&
            hhDrinkMatches(b) && hhSearchMatches(b);
   });
 }
@@ -193,7 +222,7 @@ function hhFilterSummary() {
 function updateHHStatus(visible) {
   var total = hhAllData.length;
   if (!total) return;                                   // load failed/empty: handled by the loader
-  if (!selectedHoods.size) {
+  if (!hhReady()) {
     // 2026-12-18 (site review #9): the map starts empty until a neighborhood is picked, so
     // the day/time/drink filters looked broken. Say what to do instead of showing nothing.
     hhStatus.update({
@@ -212,7 +241,8 @@ function hhCard(bar) {
   var ph = document.createElement('div');
   ph.className = 'bar-card-thumb-placeholder';
   ph.innerHTML = '<i class="fa-solid fa-martini-glass-citrus"></i>';
-  var tags = (bar.categories || []).slice(0, 4)
+  var asked = hhAsked(bar).map(function (a) { return a.name + ' ' + a.price; });
+  var tags = (asked.length ? asked : (bar.categories || []).slice(0, 4))
     .map(function (c) { return '<span class="bar-card-tag">' + hhEsc(c) + '</span>'; }).join('');
   var body = document.createElement('div');
   body.className = 'bar-card-body';
@@ -233,7 +263,7 @@ function populateHHSidebar(list) {
   var el = document.getElementById('hh-bar-list');
   if (!el) return;
   el.innerHTML = '';
-  if (!selectedHoods.size) {
+  if (!hhReady()) {
     el.innerHTML = '<p style="color:var(--muted);padding:12px;">Tap a neighborhood on the map to load its happy hours.</p>';
     return;
   }
@@ -323,6 +353,7 @@ Promise.all([
   var data = Array.isArray(res[0]) ? res[0] : [];
   var geo = res[1];
   data = data.filter(function (b) { return b.lat != null && b.lng != null; });
+  data.forEach(function (b) { b._lines = MappyDrinks.lines(b.items); });
   if (geo) {
     data.forEach(function (b) { b._nh = assignNeighborhood(b, geo); });
     data = data.filter(function (b) { return b._nh; });   // Philadelphia proper only
@@ -334,6 +365,7 @@ Promise.all([
     hhAllData.forEach(function (b) { ensureMarker(b); hhLayer.addLayer(b._marker); });
   }
   populateHHNeighborhoods();
+  populateHHDrinks();
   renderHHView();
   if (!hhAllData.length) hhStatus.update({ shown: 0, total: 0 });   // loaded fine, but nothing to show
 }).catch(function (err) { console.error('[happy-hour] load failed:', err); hhStatus.error(); });
